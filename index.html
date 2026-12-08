@@ -26,7 +26,11 @@
 <meta name="twitter:title" content="Duckomo™ | The Robot Duck Made of Real Time Data">
 <meta name="twitter:description" content="Duckomo, the robot duck. A personal open source real time lakehouse project where every step and quack becomes live data. Coming soon.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%86%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FF821E'/%3E%3Cstop offset='1' stop-color='%23FFC41E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2314101f'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='url(%23g)'%3ED%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#14101f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -54,168 +58,159 @@
 
 <style>
   :root {
-    --yolk: #FFC928;
-    --yolk-deep: #F5A800;
-    --cream: #FFF8E1;
-    --ink: #2B2118;
-    --muted: #6B5A45;
-    --beak: #FF8A1F;
+    --bg: #0d0b16;
+    --orange: #FF821E;
+    --yellow: #FFC41E;
+    --text: #F4F1FA;
+    --muted: #B7B0C8;
+    --glass: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  html, body { min-height: 100%; }
   body {
-    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
-    background: radial-gradient(ellipse at top, #FFF3C4 0%, var(--cream) 55%, #FFFDF5 100%);
-    color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .aurora span {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .aurora .a1 { width: 60vmax; height: 60vmax; left: -18vmax; top: -22vmax; background: #2a5fa8; }
+  .aurora .a2 { width: 55vmax; height: 55vmax; right: -20vmax; top: -12vmax; background: #5b35b0; animation-delay: -6s; }
+  .aurora .a3 { width: 50vmax; height: 50vmax; left: -10vmax; bottom: -28vmax; background: #a8521e; animation-delay: -12s; opacity: .45; }
+  .aurora .a4 { width: 45vmax; height: 45vmax; right: -12vmax; bottom: -24vmax; background: #8a2f7a; animation-delay: -3s; opacity: .45; }
+  .aurora::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(13,11,22,0) 0%, rgba(13,11,22,.55) 75%);
+  }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(6vmax, 4vmax) scale(1.12); }
   }
   main {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
-    padding: 48px 20px 24px;
-  }
-  .duck {
-    width: 190px;
-    height: 190px;
-    animation: bob 2.6s ease-in-out infinite;
-    filter: drop-shadow(0 14px 18px rgba(245, 168, 0, 0.28));
-  }
-  @keyframes bob {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
-  }
-  .ripple {
-    width: 150px; height: 14px; margin: 6px auto 0;
-    background: radial-gradient(ellipse, rgba(245,168,0,0.25), transparent 70%);
-    border-radius: 50%;
-    animation: ripple 2.6s ease-in-out infinite;
-  }
-  @keyframes ripple {
-    0%, 100% { transform: scaleX(1); opacity: .9; }
-    50% { transform: scaleX(.8); opacity: .5; }
-  }
-  h1 {
-    font-size: clamp(3rem, 11vw, 6rem);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    margin-top: 22px;
-    line-height: 1;
-  }
-  h1 sup { font-size: 0.25em; font-weight: 700; vertical-align: super; color: var(--muted); }
-  .tagline {
-    font-size: clamp(1.1rem, 3.4vw, 1.5rem);
-    color: var(--muted);
-    margin-top: 14px;
-    font-weight: 600;
+    padding: 64px 20px 24px;
   }
   .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 26px;
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--yolk);
-    font-weight: 800;
-    font-size: 0.95rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--line);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted);
   }
-  .dot {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--yolk);
-    animation: pulse 1.4s ease-in-out infinite;
-  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow);
+    box-shadow: 0 0 10px var(--yellow); animation: pulse 1.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
+  h1 {
+    position: relative;
+    margin-top: 30px;
+    font-size: clamp(3.4rem, 14vw, 9rem);
+    font-weight: 800;
+    letter-spacing: .01em;
+    line-height: .95;
+  }
+  h1 .word {
+    background: linear-gradient(100deg, var(--orange) 0%, #FFA21E 45%, var(--yellow) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    position: relative; display: inline-block;
+    filter: drop-shadow(0 8px 30px rgba(255,150,30,.28));
+  }
+  h1 .word::after {
+    content: "DUCKOMO";
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.85) 50%, transparent 60%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sweep 5s ease-in-out infinite;
+  }
+  @keyframes sweep { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -60% 0; } }
+  h1 sup { font-size: .18em; font-weight: 600; color: var(--yellow); vertical-align: top; position: relative; top: .35em; margin-left: .1em; }
+  .sub {
+    margin-top: 16px;
+    font-size: clamp(.85rem, 2.4vw, 1.15rem);
+    font-weight: 500; letter-spacing: .55em; text-indent: .55em;
+    color: var(--text);
+  }
+  .headline {
+    margin-top: 34px;
+    font-size: clamp(1.15rem, 3.6vw, 1.7rem);
+    font-weight: 600; line-height: 1.4;
+  }
+  .headline em { font-style: normal; color: var(--yellow); }
+  .terminal {
+    margin-top: 30px;
+    display: inline-grid; grid-template-columns: auto auto auto; gap: 8px 14px;
+    padding: 14px 22px; border-radius: 14px;
+    background: rgba(10,8,18,.55); border: 1px solid var(--line);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: clamp(.78rem, 2.2vw, .95rem); text-align: left;
+  }
+  .terminal .k { color: var(--muted); }
+  .terminal .v { color: var(--text); }
+  .terminal .s { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+  .terminal .s i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .s.wait { color: var(--yellow); } .s.wait i { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); animation: pulse 1.2s infinite; }
+  .s.ok { color: #5BE49B; } .s.ok i { background: #5BE49B; box-shadow: 0 0 8px #5BE49B; }
   .about {
-    max-width: 560px;
-    margin-top: 26px;
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--ink);
+    max-width: 580px; margin-top: 30px;
+    font-size: 1rem; line-height: 1.75; color: var(--muted);
   }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 32px;
-  }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
   nav a {
-    text-decoration: none;
-    color: var(--ink);
-    background: #fff;
-    border: 2px solid var(--yolk);
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    transition: transform .15s ease, background .15s ease;
+    text-decoration: none; color: var(--text);
+    background: var(--glass); border: 1px solid var(--line);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: 10px 20px; border-radius: 999px;
+    font-weight: 500; font-size: .92rem;
+    transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
   }
   nav a:hover, nav a:focus-visible {
-    background: var(--yolk);
-    transform: translateY(-2px);
-    outline: none;
+    background: linear-gradient(100deg, var(--orange), var(--yellow));
+    color: #1a1208; border-color: transparent;
+    transform: translateY(-2px); outline: none;
   }
   footer {
-    text-align: center;
-    padding: 22px 20px 28px;
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.6;
+    text-align: center; padding: 26px 20px 30px;
+    font-size: .82rem; color: var(--muted); line-height: 1.7;
   }
-  footer a { color: var(--muted); }
+  footer a { color: var(--text); }
+  @media (max-width: 480px) {
+    .terminal { grid-template-columns: auto auto; }
+    .terminal .v { display: none; }
+    .badge { font-size: .66rem; letter-spacing: .08em; padding: 8px 14px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .duck, .ripple, .dot { animation: none; }
+    .aurora span, .dot, h1 .word::after, .s.wait i { animation: none; }
   }
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
 <main>
-  <svg class="duck" viewBox="0 0 200 200" role="img" aria-label="Illustration of Duckomo, a little yellow robot duck">
-    <!-- body -->
-    <ellipse cx="100" cy="132" rx="70" ry="50" fill="#FFC928"/>
-    <ellipse cx="88" cy="140" rx="34" ry="22" fill="#F5A800" opacity=".55"/>
-    <!-- tail -->
-    <path d="M30 118 Q14 100 28 92 Q38 108 46 112 Z" fill="#FFC928"/>
-    <!-- head -->
-    <circle cx="128" cy="72" r="40" fill="#FFC928"/>
-    <!-- antenna -->
-    <line x1="128" y1="32" x2="128" y2="16" stroke="#2B2118" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="128" cy="13" r="6" fill="#FF8A1F"/>
-    <!-- visor eyes -->
-    <rect x="108" y="58" width="44" height="22" rx="11" fill="#2B2118"/>
-    <circle cx="121" cy="69" r="5" fill="#7FF0FF"/>
-    <circle cx="140" cy="69" r="5" fill="#7FF0FF"/>
-    <!-- beak -->
-    <path d="M160 82 Q186 84 182 94 Q170 100 156 94 Z" fill="#FF8A1F"/>
-    <!-- cheek -->
-    <circle cx="146" cy="92" r="5" fill="#FF8A1F" opacity=".35"/>
-    <!-- wing panel -->
-    <path d="M78 122 Q100 110 122 124 Q104 148 78 138 Z" fill="#F5A800"/>
-    <circle cx="92" cy="128" r="2.5" fill="#2B2118"/>
-    <circle cx="102" cy="126" r="2.5" fill="#2B2118"/>
-    <circle cx="112" cy="128" r="2.5" fill="#2B2118"/>
-    <!-- feet -->
-    <path d="M78 178 h20 l-4 8 h-14 Z" fill="#FF8A1F"/>
-    <path d="M110 178 h20 l-4 8 h-14 Z" fill="#FF8A1F"/>
-  </svg>
-  <div class="ripple" aria-hidden="true"></div>
+  <span class="badge"><span class="dot" aria-hidden="true"></span>Personal open source project · Coming soon</span>
 
-  <h1>Duckomo<sup>™</sup></h1>
-  <p class="tagline">A little robot duck. A lot of real time data.</p>
+  <h1><span class="word">DUCKOMO</span><sup>™</sup></h1>
+  <p class="sub">THE ROBOT DUCK</p>
 
-  <span class="badge"><span class="dot" aria-hidden="true"></span>On the way · Coming soon</span>
+  <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
+
+  <div class="terminal" role="img" aria-label="Pipeline status: source robot duck connecting, pipeline ready">
+    <span class="k">source</span><span class="v">robot duck</span><span class="s wait"><i></i>CONNECTING...</span>
+    <span class="k">pipeline</span><span class="v">lakehouse</span><span class="s ok"><i></i>READY</span>
+  </div>
 
   <p class="about">
-    Meet Duckomo, a curious robot duck and the star of an open source data engineering project.
+    Meet Duckomo, the robot duck and the star of an open source data engineering project.
     Every step, every quack and every move becomes live data flowing through a real time lakehouse.
     The full reveal is coming soon. Follow along so you don't miss it.
   </p>
