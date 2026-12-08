@@ -134,6 +134,16 @@
     animation: sweep 5s ease-in-out infinite;
   }
   @keyframes sweep { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -60% 0; } }
+  @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  h1 .o {
+    display: inline-block;
+    --base: #FF9E1E;
+    background: conic-gradient(from var(--spin) at 50% 52%, var(--base) 0deg, var(--base) 230deg, #FFE39A 295deg, #FFF8E6 318deg, var(--base) 360deg);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: spin 2.4s linear infinite;
+  }
+  h1 .o2 { --base: #FFB81E; animation-delay: -1.2s; }
+  @keyframes spin { to { --spin: 360deg; } }
   h1 sup { font-size: .18em; font-weight: 600; color: var(--yellow); vertical-align: top; position: relative; top: .35em; margin-left: .1em; }
   .sub {
     margin-top: 16px;
@@ -190,7 +200,7 @@
     .badge { font-size: .66rem; letter-spacing: .08em; padding: 8px 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .aurora span, .dot, h1 .word::after, .s.wait i { animation: none; }
+    .aurora span, .dot, h1 .word::after, .s.wait i, h1 .o { animation: none; }
   }
 </style>
 </head>
@@ -199,7 +209,7 @@
 <main>
   <span class="badge"><span class="dot" aria-hidden="true"></span>Personal open source project · Coming soon</span>
 
-  <h1><span class="word">DUCKOMO</span><sup>™</sup></h1>
+  <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
   <p class="sub">THE ROBOT DUCK</p>
 
   <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
