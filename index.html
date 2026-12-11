@@ -221,6 +221,26 @@
   .launch { margin: 30px 0 0; width: min(360px, 86vw); }
   .launch video { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; border: 1px solid var(--line); background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
   .launch figcaption { margin-top: 10px; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+
+  /* hero stage: launch video beside the story */
+  main { max-width: 1180px; width: 100%; margin: 0 auto; }
+  .stage { display: grid; grid-template-columns: auto minmax(0, 620px); gap: 56px; align-items: center; justify-content: center; margin-top: 44px; text-align: left; }
+  .stage .launch { margin: 0; width: min(330px, 86vw); }
+  .stage .launch figcaption { text-align: center; }
+  .story .headline { margin-top: 0; }
+  .story .terminal { margin-top: 24px; }
+  .story .about { margin-top: 22px; max-width: none; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+  .actions .cta { margin-top: 0; }
+  .ghost { display: inline-flex; white-space: nowrap; align-items: center; padding: 12px 22px; border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--glass); transition: transform .15s ease, background .15s ease; }
+  .ghost:hover, .ghost:focus-visible { transform: translateY(-2px); background: rgba(255,255,255,.12); outline: none; }
+  footer .legal { display: block; max-width: 760px; margin: 0 auto; }
+  @media (max-width: 880px) {
+    .stage { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 30px; margin-top: 34px; }
+    .story { display: flex; flex-direction: column; align-items: center; }
+    .actions { justify-content: center; }
+  }
+  @media (max-width: 480px) { .cta small { display: none; } }
 </style>
 </head>
 <body>
@@ -231,30 +251,32 @@
   <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
   <p class="sub">THE ROBOT DUCK</p>
 
-  <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
-
-  <div class="terminal" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot in transit">
-    <span class="k">twin</span><span class="v">simulation</span><span class="s ok"><i></i>WALKING</span>
-    <span class="k">pipeline</span><span class="v">Microsoft Fabric</span><span class="s ok"><i></i>LIVE</span>
-    <span class="k">robot</span><span class="v">WonderDuck</span><span class="s wait"><i></i>IN TRANSIT...</span>
-  </div>
-
-  <figure class="launch">
-    <video src="/media/duckomo-launch.mp4" poster="/media/duckomo-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Duckomo launch video"></video>
-    <figcaption>Launch video, December 10, 2026 · Video and edit by me · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me</figcaption>
-  </figure>
-
-  <p class="about">
-    Meet Duckomo, my Hiwonder WonderDuck and the star of an open source data engineering project.
-    While the real duck is on its way, Duckomo learned to walk in simulation, and every step now streams
-    into Microsoft Fabric: an Eventstream, an Eventhouse for live queries and a Bronze lakehouse.
-    Follow along as the real robot joins the pipeline.
-  </p>
-
-  <a class="cta" href="https://www.linkedin.com/newsletters/7536956762021703681/" rel="noopener" target="_blank">📬 Subscribe to Duckumentation <small>· weekly build notes</small></a>
+  <section class="stage">
+    <figure class="launch">
+      <video src="/media/duckomo-launch.mp4" poster="/media/duckomo-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Duckomo launch video"></video>
+      <figcaption>Launch video, December 10, 2026 · Video and edit by me · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me</figcaption>
+    </figure>
+    <div class="story">
+      <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
+      <div class="terminal" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot in transit">
+        <span class="k">twin</span><span class="v">simulation</span><span class="s ok"><i></i>WALKING</span>
+        <span class="k">pipeline</span><span class="v">Microsoft Fabric</span><span class="s ok"><i></i>LIVE</span>
+        <span class="k">robot</span><span class="v">WonderDuck</span><span class="s wait"><i></i>IN TRANSIT...</span>
+      </div>
+      <p class="about">
+        Meet Duckomo, my Hiwonder WonderDuck and the star of an open source data engineering project.
+        While the real duck is on its way, Duckomo learned to walk in simulation, and every step now streams
+        into Microsoft Fabric: an Eventstream, an Eventhouse for live queries and a Bronze lakehouse.
+        Follow along as the real robot joins the pipeline.
+      </p>
+      <div class="actions">
+        <a class="cta" href="https://www.linkedin.com/newsletters/7536956762021703681/" rel="noopener" target="_blank">📬 Subscribe to Duckumentation <small>· weekly build notes</small></a>
+        <a class="ghost" href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse" rel="noopener" target="_blank">See the code</a>
+      </div>
+    </div>
+  </section>
 
   <nav aria-label="Duckomo on social media">
-    <a href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse" rel="noopener" target="_blank">See the code</a>
     <a href="https://www.linkedin.com/in/vnarendrasykam/" rel="noopener" target="_blank">LinkedIn</a>
     <a href="https://www.youtube.com/@theduckomo" rel="me noopener" target="_blank">YouTube</a>
     <a href="https://x.com/theduckomo" rel="me noopener" target="_blank">X</a>
@@ -270,7 +292,7 @@
   <a href="https://www.linkedin.com/in/vnarendrasykam/" rel="author noopener" target="_blank">Narendra Sykam</a>, Senior Azure Data Engineer · Portfolio: <a href="https://sykamsolutions.com/portfolio/" rel="noopener" target="_blank">sykamsolutions.com</a><br>
   Weekly build notes: <a href="https://www.linkedin.com/newsletters/7536956762021703681/" rel="noopener" target="_blank">Duckumentation</a> on LinkedIn<br>
   © 2026 Narendra Sykam. All rights reserved.<br>
-  Duckomo is built on a <a href="https://www.hiwonder.com" rel="noopener" target="_blank">Hiwonder</a> WonderDuck. Robot, runtime and simulation by Hiwonder.
+  <span class="legal">Duckomo is built on a <a href="https://www.hiwonder.com" rel="noopener" target="_blank">Hiwonder</a> WonderDuck. Robot, runtime and simulation by Hiwonder.</span>
   Unofficial community project, not affiliated with or endorsed by Hiwonder. WonderDuck is a trademark of Hiwonder.
 </footer>
 </body>
