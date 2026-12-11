@@ -217,6 +217,10 @@
   }
   .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(15,165,151,.5); outline: none; }
   .cta small { font-weight: 500; opacity: .8; }
+
+  .launch { margin: 30px 0 0; width: min(360px, 86vw); }
+  .launch video { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; border: 1px solid var(--line); background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  .launch figcaption { margin-top: 10px; font-size: .75rem; line-height: 1.5; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -234,6 +238,11 @@
     <span class="k">pipeline</span><span class="v">Microsoft Fabric</span><span class="s ok"><i></i>LIVE</span>
     <span class="k">robot</span><span class="v">WonderDuck</span><span class="s wait"><i></i>IN TRANSIT...</span>
   </div>
+
+  <figure class="launch">
+    <video src="/media/duckomo-launch.mp4" poster="/media/duckomo-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Duckomo launch video"></video>
+    <figcaption>Launch video, December 10, 2026 · Video and edit by me · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me</figcaption>
+  </figure>
 
   <p class="about">
     Meet Duckomo, my Hiwonder WonderDuck and the star of an open source data engineering project.
