@@ -206,6 +206,16 @@
   @media (prefers-reduced-motion: reduce) {
     .aurora span, .dot, h1 .word::after, .s.wait i, h1 .o { animation: none; }
   }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 30px;
+    text-decoration: none; color: #06201d; font-weight: 600; font-size: .98rem;
+    background: linear-gradient(100deg, var(--teal), var(--teal-lt));
+    padding: 12px 24px; border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(15,165,151,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(15,165,151,.5); outline: none; }
+  .cta small { font-weight: 500; opacity: .8; }
 </style>
 </head>
 <body>
@@ -231,6 +241,8 @@
     Follow along as the real robot joins the pipeline.
   </p>
 
+  <a class="cta" href="https://www.linkedin.com/newsletters/7536956762021703681/" rel="noopener" target="_blank">📬 Subscribe to Duckumentation <small>· weekly build notes</small></a>
+
   <nav aria-label="Duckomo on social media">
     <a href="https://github.com/SykamVenkata/wonderduck-realtime-lakehouse" rel="noopener" target="_blank">See the code</a>
     <a href="https://www.linkedin.com/in/vnarendrasykam/" rel="noopener" target="_blank">LinkedIn</a>
@@ -246,6 +258,7 @@
 <footer>
   Duckomo™ is a character created by
   <a href="https://www.linkedin.com/in/vnarendrasykam/" rel="author noopener" target="_blank">Narendra Sykam</a>, Senior Azure Data Engineer · Portfolio: <a href="https://sykamsolutions.com/portfolio/" rel="noopener" target="_blank">sykamsolutions.com</a><br>
+  Weekly build notes: <a href="https://www.linkedin.com/newsletters/7536956762021703681/" rel="noopener" target="_blank">Duckumentation</a> on LinkedIn<br>
   © 2026 Narendra Sykam. All rights reserved.<br>
   Duckomo is built on a <a href="https://www.hiwonder.com" rel="noopener" target="_blank">Hiwonder</a> WonderDuck. Robot, runtime and simulation by Hiwonder.
   Unofficial community project, not affiliated with or endorsed by Hiwonder. WonderDuck is a trademark of Hiwonder.
