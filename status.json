@@ -1,0 +1,6 @@
+{
+  "updated": "2026-12-13",
+  "twin": { "label": "simulation", "state": "WALKING", "ok": true },
+  "pipeline": { "label": "Microsoft Fabric", "state": "LIVE", "ok": true },
+  "robot": { "label": "WonderDuck", "state": "IN TRANSIT...", "ok": false }
+}
