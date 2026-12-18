@@ -14,5 +14,28 @@
     "label": "real duck",
     "state": "IN TRANSIT...",
     "ok": false
-  }
+  },
+  "road_stage": 1,
+  "phases": [
+    {
+      "name": "Local pipeline",
+      "state": "done"
+    },
+    {
+      "name": "Azure and Fabric",
+      "state": "now"
+    },
+    {
+      "name": "Real duck live",
+      "state": "next"
+    },
+    {
+      "name": "Data products",
+      "state": "next"
+    },
+    {
+      "name": "AI on top",
+      "state": "next"
+    }
+  ]
 }

@@ -274,6 +274,97 @@
   }
   @media (max-width: 480px) { .cta small { display: none; } }
 
+  /* mission control: hourly live status */
+  .mc-live { margin-top: 16px; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .mc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: .78rem; font-weight: 600; letter-spacing: .04em; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--muted); }
+  .mc-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .mc-pill.ok { color: #A7F3D0; border-color: rgba(94,234,212,.45); }
+  .mc-pill.ok i { background: #34D399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: mcpulse 1.8s infinite; }
+  .mc-pill.bad { color: #FECDD3; border-color: rgba(251,113,133,.5); }
+  .mc-pill.bad i { background: #FB7185; }
+  @keyframes mcpulse { 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+  .mc-sub { font-size: .78rem; color: var(--muted); }
+  .mc-card { display: block; text-align: left; padding: 16px 18px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: inherit; text-decoration: none; transition: border-color .3s, transform .3s; }
+  a.mc-card:hover { border-color: rgba(94,234,212,.6); transform: translateY(-2px); }
+  .mc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 26px; }
+  .mc-kpi { display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
+  .mc-lbl { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .mc-big { font-size: 2.1rem; font-weight: 800; line-height: 1.1; color: var(--text); }
+  .mc-foot { font-size: .8rem; color: var(--muted); margin-top: auto; }
+  .mc-ring-wrap { position: relative; width: 86px; height: 86px; }
+  .mc-ring { width: 86px; height: 86px; transform: rotate(-90deg); }
+  .mc-ring circle { fill: none; stroke-width: 11; }
+  .mc-ring .bg { stroke: rgba(255,255,255,.08); }
+  .mc-ring .fg { stroke: var(--teal-lt); stroke-linecap: round; stroke-dasharray: 314.2; stroke-dashoffset: 314.2; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px rgba(94,234,212,.6)); }
+  .mc-in { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.05rem; }
+  .mc-strip-card { margin-top: 14px; }
+  .mc-row-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .85rem; font-weight: 600; margin-bottom: 12px; }
+  .mc-row-h b { color: var(--teal-lt); font-weight: 700; }
+  .mc-legend { font-size: .72rem; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .mc-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; background: #34D399; }
+  .mc-legend i.bad { background: #FB7185; margin-left: 6px; }
+  .mc-strip { display: flex; gap: 3px; height: 34px; }
+  .mc-strip a, .mc-strip span { flex: 1; border-radius: 4px; background: rgba(255,255,255,.07); transition: transform .2s; }
+  .mc-strip a.ok { background: linear-gradient(#34D399,#0FA597); }
+  .mc-strip a.bad { background: linear-gradient(#FB7185,#BE123C); }
+  .mc-strip a:hover { transform: scaleY(1.18); }
+  .mc-sparks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+  .mc-sparks svg { width: 100%; height: 48px; display: block; margin-top: 6px; }
+  .mc-sparks .l { fill: none; stroke: var(--teal-lt); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .mc-sparks .a { fill: rgba(94,234,212,.14); }
+  .mc-sparks .l.y { stroke: var(--yellow); } .mc-sparks .a.y { fill: rgba(255,196,30,.12); }
+  .mc-cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; margin-top: 14px; }
+  .mc-mt { margin-top: 18px; }
+  .mc-gates, .mc-bars { list-style: none; display: grid; gap: 8px; }
+  .mc-gates li { display: flex; gap: 10px; align-items: flex-start; font-size: .84rem; line-height: 1.35; }
+  .mc-gates li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; background: #34D399 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230d0b16' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .mc-gates li.bad::before { background: #FB7185; }
+  .mc-gates li.mc-wait::before { background: rgba(255,255,255,.15); }
+  .mc-bars li { font-size: .8rem; }
+  .mc-bars .t { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 4px; }
+  .mc-bars .t b { color: var(--text); font-weight: 600; }
+  .mc-bars .b { height: 7px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .mc-bars .b i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg,#FB7185,#FFC41E); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .mc-tag { font-size: .7rem; font-weight: 500; color: var(--teal-lt); border: 1px solid rgba(94,234,212,.35); padding: 2px 8px; border-radius: 999px; }
+  .mc-vitals { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px 16px; }
+  .mc-v { display: flex; flex-direction: column; gap: 4px; }
+  .mc-v b { font-size: 1.35rem; font-weight: 800; }
+  .mc-v small { font-size: .72rem; color: var(--muted); line-height: 1.3; }
+  .mc-meter { height: 6px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .mc-meter i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg,var(--teal),var(--teal-lt)); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .mc-meter i.warn { background: linear-gradient(90deg,#FFC41E,#FB7185); }
+  .mc-eng { display: grid; grid-template-columns: 1fr 2fr 1fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .mc-e { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .mc-e b { font-size: 1.15rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mc-wide b { font-size: .95rem; font-weight: 600; }
+  .mc-e small { font-size: .74rem; color: var(--muted); }
+  .mc-road { margin-top: 14px; }
+  .mc-steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; margin: 6px 0 4px; }
+  .mc-steps::before { content: ""; position: absolute; left: 10%; right: 10%; top: 9px; height: 2px; background: rgba(255,255,255,.12); }
+  .mc-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); text-align: center; }
+  .mc-steps li i { width: 20px; height: 20px; border-radius: 50%; background: #1a1726; border: 2px solid rgba(255,255,255,.2); z-index: 1; }
+  .mc-steps li.done { color: var(--text); } .mc-steps li.done i { background: var(--teal); border-color: var(--teal-lt); }
+  .mc-steps li.now { color: var(--yellow); } .mc-steps li.now i { background: var(--yellow); border-color: #FFE08A; box-shadow: 0 0 0 0 rgba(255,196,30,.6); animation: mcpulsey 1.8s infinite; }
+  @keyframes mcpulsey { 70% { box-shadow: 0 0 0 10px rgba(255,196,30,0); } 100% { box-shadow: 0 0 0 0 rgba(255,196,30,0); } }
+  .mc-phases { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+  .mc-ph { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .76rem; color: var(--muted); }
+  .mc-ph b { display: block; color: var(--text); font-size: .82rem; margin-bottom: 3px; }
+  .mc-ph.done { border-color: rgba(94,234,212,.45); } .mc-ph.done em { color: var(--teal-lt); }
+  .mc-ph.now { border-color: rgba(255,196,30,.55); } .mc-ph.now em { color: var(--yellow); }
+  .mc-ph em { font-style: normal; font-weight: 600; }
+  .mc-src { margin-top: 14px; font-size: .76rem; color: var(--muted); }
+  .mc-src a { color: var(--teal-lt); }
+  @media (max-width: 900px) {
+    .mc-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .mc-cols { grid-template-columns: 1fr; }
+    .mc-vitals { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .mc-eng { grid-template-columns: 1fr 1fr; } .mc-wide { grid-column: 1 / -1; }
+    .mc-phases { grid-template-columns: 1fr 1fr; }
+    .mc-sparks { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .mc-strip { gap: 2px; } .mc-steps li { font-size: .7rem; } }
+  @media (prefers-reduced-motion: reduce) { .mc-pill.ok i, .mc-steps li.now i { animation: none; } .mc-ring .fg, .mc-bars .b i, .mc-meter i { transition: none; } }
+
   /* status updated line */
   .t-upd { grid-column: 1 / -1; margin-top: 2px; font-size: .72rem; color: var(--muted); opacity: .8; }
 
@@ -377,6 +468,87 @@
     </div>
   </section>
 
+
+  <section class="sec" id="mission" aria-labelledby="mission-h">
+    <h2 id="mission-h">Mission <em>control</em></h2>
+    <p class="lede">Every hour a fresh pipeline run streams a simulated hour of Duckomo™ through Bronze, the data contract, Silver and Gold. These numbers come straight from that run.</p>
+    <div class="mc-live"><span class="mc-pill" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="mc-sub" id="mc-sub">simulated telemetry until the real duck streams</span></div>
+
+    <div class="mc-kpis">
+      <a class="mc-card mc-kpi" id="mc-k-health" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
+        <span class="mc-lbl">Pipeline health</span>
+        <b class="mc-big" id="mc-health">--</b>
+        <span class="mc-foot" id="mc-health-f">healthy hourly runs</span>
+      </a>
+      <div class="mc-card mc-kpi">
+        <span class="mc-lbl">Data contract pass rate</span>
+        <div class="mc-ring-wrap"><svg class="mc-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="mc-ring"/></svg><b class="mc-big mc-in" id="mc-pass">--</b></div>
+        <span class="mc-foot" id="mc-pass-f">of frames clean</span>
+      </div>
+      <div class="mc-card mc-kpi">
+        <span class="mc-lbl">Frames last run</span>
+        <b class="mc-big" id="mc-frames">--</b>
+        <span class="mc-foot" id="mc-frames-f">processed</span>
+      </div>
+      <a class="mc-card mc-kpi" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener">
+        <span class="mc-lbl">Shipping</span>
+        <b class="mc-big" id="mc-prs">--</b>
+        <span class="mc-foot" id="mc-prs-f">pull requests merged this week</span>
+      </a>
+    </div>
+
+    <div class="mc-card mc-strip-card">
+      <div class="mc-row-h"><span>Pipeline health, last 48 hourly runs</span><span class="mc-legend"><i class="ok"></i>pass <i class="bad"></i>fail</span></div>
+      <div class="mc-strip" id="mc-strip" role="img" aria-label="Health of recent pipeline runs"></div>
+      <div class="mc-sparks">
+        <div><span class="mc-lbl">Contract pass rate</span><svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path id="mc-sp-pass-a" class="a"/><path id="mc-sp-pass" class="l"/></svg></div>
+        <div><span class="mc-lbl">Throughput, frames per second</span><svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path id="mc-sp-fps-a" class="a y"/><path id="mc-sp-fps" class="l y"/></svg></div>
+      </div>
+    </div>
+
+    <div class="mc-cols">
+      <div class="mc-card">
+        <div class="mc-row-h"><span>Quality gates, last run</span><b id="mc-gates-n"></b></div>
+        <ul class="mc-gates" id="mc-gates"><li class="mc-wait">Waiting for the first hourly run</li></ul>
+        <div class="mc-row-h mc-mt"><span>Caught by the data contract</span><b id="mc-flag-n"></b></div>
+        <ul class="mc-bars" id="mc-issues"></ul>
+      </div>
+      <div class="mc-card">
+        <div class="mc-row-h"><span>Robot vitals, simulated</span><span class="mc-tag">clean frames only</span></div>
+        <div class="mc-vitals" id="mc-vitals">
+          <div class="mc-v"><span class="mc-lbl">Lowest battery</span><b id="v-volt">--</b><div class="mc-meter"><i id="m-volt"></i></div><small>alert below 7.0 V</small></div>
+          <div class="mc-v"><span class="mc-lbl">Hottest servo</span><b id="v-temp">--</b><div class="mc-meter"><i id="m-temp"></i></div><small>alert above 65 °C</small></div>
+          <div class="mc-v"><span class="mc-lbl">Max tilt</span><b id="v-tilt">--</b><div class="mc-meter"><i id="m-tilt"></i></div><small>warning past 45°</small></div>
+          <div class="mc-v"><span class="mc-lbl">Control loop</span><b id="v-hz">--</b><div class="mc-meter"><i id="m-hz"></i></div><small id="v-miss">target 50 Hz</small></div>
+          <div class="mc-v mc-n"><span class="mc-lbl">Falls caught</span><b id="v-falls">--</b><small>the simulator trips the duck on purpose to test alerts</small></div>
+          <div class="mc-v mc-n"><span class="mc-lbl">Walks in Gold</span><b id="v-walks">--</b><small id="v-walks-f">walk sessions built</small></div>
+          <div class="mc-v mc-n"><span class="mc-lbl">Distance walked</span><b id="v-dist">--</b><small>from odometry</small></div>
+          <div class="mc-v mc-n"><span class="mc-lbl">Duplicates removed</span><b id="v-dup">--</b><small>by Silver dedupe</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mc-eng">
+      <a class="mc-card mc-e" id="mc-rel" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/releases" target="_blank" rel="noopener"><span class="mc-lbl">Latest release</span><b id="e-rel">--</b><small id="e-rel-d"></small></a>
+      <a class="mc-card mc-e mc-wide" id="mc-commit" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/commits/main" target="_blank" rel="noopener"><span class="mc-lbl">Last commit to main</span><b id="e-commit">--</b><small id="e-commit-d"></small></a>
+      <div class="mc-card mc-e"><span class="mc-lbl">Checks on main</span><b id="e-checks">--</b><small>passing</small></div>
+      <div class="mc-card mc-e"><span class="mc-lbl">Automated tests</span><b id="e-tests">--</b><small id="e-tests-d">in the suite</small></div>
+      <div class="mc-card mc-e"><span class="mc-lbl">Pull requests merged</span><b id="e-prs-all">--</b><small id="e-open">since day one</small></div>
+    </div>
+
+    <div class="mc-card mc-road">
+      <div class="mc-row-h"><span>Road to live telemetry</span><span id="mc-road-now"></span></div>
+      <ol class="mc-steps" id="mc-steps">
+        <li data-i="0"><i></i><b>Ordered</b></li>
+        <li data-i="1"><i></i><b>In transit</b></li>
+        <li data-i="2"><i></i><b>Unboxed</b></li>
+        <li data-i="3"><i></i><b>First real walk</b></li>
+        <li data-i="4"><i></i><b>Live telemetry</b></li>
+      </ol>
+      <div class="mc-phases" id="mc-phases"></div>
+    </div>
+    <p class="mc-src">Source: the hourly <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">live-status workflow</a>, open for anyone to inspect. Click a bar to open that run.</p>
+  </section>
 
   <section class="sec" id="pipeline" aria-labelledby="pipeline-h">
     <h2 id="pipeline-h">Follow a <em>step</em> through the pipeline</h2>
@@ -515,6 +687,86 @@
   addEventListener('resize', layout); addEventListener('load', layout); layout();
   for (var k = 0; k < 10; k++){ var e = next(); speeds.push(+e.speed); rows++; log(e); }
   $('pf-steps').textContent = step; $('pf-rows').textContent = rows; spark();
+})();
+(function(){
+  var RAW='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/';
+  function $(id){return document.getElementById(id)}
+  function set(id,v){var e=$(id); if(e&&v!==undefined&&v!==null&&v!=='') e.textContent=v}
+  function n(v){return (v===null||v===undefined)?null:Number(v).toLocaleString('en-US')}
+  function ago(iso){var s=(Date.now()-new Date(iso))/1000; if(isNaN(s)) return ''; if(s<90) return 'just now'; var m=Math.round(s/60); if(m<60) return m+' min ago'; var h=Math.round(m/60); if(h<48) return h+' h ago'; return Math.round(h/24)+' days ago'}
+  function meter(id,pct,warn){var e=$(id); if(!e) return; e.style.width=Math.max(3,Math.min(100,pct))+'%'; if(warn) e.className='warn'}
+  function spark(lineId,areaId,vals){
+    var l=$(lineId),a=$(areaId); vals=vals.filter(function(v){return typeof v==='number'}); if(!l||vals.length<2) return;
+    var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=(hi-lo)*.15||1; lo-=pad; hi+=pad;
+    var pts=vals.map(function(v,i){return [i*300/(vals.length-1),46-(v-lo)/(hi-lo)*42]});
+    var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+    l.setAttribute('d',d); a.setAttribute('d',d+' L300 48 L0 48 Z');
+  }
+  function road(site){
+    var st=(site&&typeof site.road_stage==='number')?site.road_stage:1;
+    document.querySelectorAll('#mc-steps li').forEach(function(li){var i=+li.dataset.i; li.className=i<st?'done':(i===st?'now':'')});
+    var ph=(site&&site.phases)||[], box=$('mc-phases'); box.innerHTML='';
+    ph.forEach(function(p){var d=document.createElement('div'); d.className='mc-ph '+(p.state||''); var b=document.createElement('b'); b.textContent=p.name; var em=document.createElement('em'); em.textContent=p.state==='done'?'Done':p.state==='now'?'In progress':'Next'; d.appendChild(b); d.appendChild(em); box.appendChild(d)});
+  }
+  fetch('/status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(road).catch(function(){road(null)});
+  function load(){ var q='?t='+Math.floor(Date.now()/60000);
+  return Promise.all([
+    fetch(RAW+'status.json'+q,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}),
+    fetch(RAW+'history.json'+q,{cache:'no-store'}).then(function(r){return r.ok?r.json():[]})
+  ]).then(function(res){
+    var s=res[0],h=res[1]||[]; if(!s) throw 0;
+    var fresh=(Date.now()-new Date(s.updated))<3*3600e3;
+    $('mc-pill').className='mc-pill '+(s.run.ok&&fresh?'ok':'bad');
+    set('mc-pill-t',(fresh?'LIVE':'STALE')+' · updated '+ago(s.updated));
+    var hs=s.history_summary||{runs:h.length,healthy:h.filter(function(x){return x.ok}).length};
+    set('mc-health',hs.runs?Math.round(100*hs.healthy/hs.runs)+'%':'--');
+    set('mc-health-f',hs.healthy+' of '+hs.runs+' hourly runs passed every gate');
+    var q=s.quality||{};
+    if(q.pass_rate!=null){ set('mc-pass',q.pass_rate.toFixed(1)+'%'); setTimeout(function(){$('mc-ring').style.strokeDashoffset=(314.2*(1-q.pass_rate/100)).toFixed(1)},150) }
+    set('mc-pass-f',n(q.clean_frames)+' clean of '+n(q.bronze_lines)+' Bronze rows');
+    set('mc-frames',n(s.run.frames));
+    set('mc-frames-f',s.run.sim_minutes+' simulated minutes in '+s.run.elapsed_s+' s, '+n(s.run.frames_per_s)+' frames per second');
+    var e=s.engineering||{};
+    set('mc-prs',e.merged_prs_7d!=null?e.merged_prs_7d:'--');
+    // strip
+    var strip=$('mc-strip'); strip.innerHTML='';
+    for(var i=0;i<48-h.length;i++) strip.appendChild(document.createElement('span'));
+    h.forEach(function(x){var a=document.createElement(x.url?'a':'span'); a.className=x.ok?'ok':'bad'; if(x.url){a.href=x.url;a.target='_blank';a.rel='noopener'} a.title=new Date(x.t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+(x.ok?'all gates passed':'a gate failed')+(x.pass!=null?' · '+x.pass+'% clean':''); strip.appendChild(a)});
+    spark('mc-sp-pass','mc-sp-pass-a',h.map(function(x){return x.pass}));
+    spark('mc-sp-fps','mc-sp-fps-a',h.map(function(x){return x.fps}));
+    // gates
+    var g=$('mc-gates'); g.innerHTML='';
+    (s.run.gates||[]).forEach(function(x){var li=document.createElement('li'); li.textContent=x.name; if(!x.passed) li.className='bad'; g.appendChild(li)});
+    set('mc-gates-n',s.run.gates_passed+' / '+s.run.gates_total);
+    set('mc-flag-n',n(q.flagged)+' frames');
+    var iss=q.issues||{}, keys=Object.keys(iss), mx=Math.max.apply(null,keys.map(function(k){return iss[k]}).concat([1])), ul=$('mc-issues'); ul.innerHTML='';
+    keys.forEach(function(k){var li=document.createElement('li'); li.innerHTML='<div class="t"><span></span><b></b></div><div class="b"><i></i></div>'; li.querySelector('span').textContent=k.replace(/_/g,' '); li.querySelector('b').textContent=n(iss[k]); ul.appendChild(li); setTimeout(function(){li.querySelector('.b i').style.width=(100*iss[k]/mx)+'%'},200)});
+    if(q.repeated){var li=document.createElement('li'); li.innerHTML='<div class="t"><span>repeated frames</span><b></b></div><div class="b"><i></i></div>'; li.querySelector('b').textContent=n(q.repeated); ul.appendChild(li); setTimeout(function(){li.querySelector('.b i').style.width=(100*q.repeated/mx)+'%'},200)}
+    // vitals
+    var t=s.telemetry||{}, sv=s.silver||{};
+    if(t.min_supply_v!=null){ set('v-volt',t.min_supply_v.toFixed(2)+' V'); meter('m-volt',(t.min_supply_v-6)/(8.4-6)*100,t.min_supply_v<7) }
+    if(t.max_servo_c!=null){ set('v-temp',t.max_servo_c+' °C'); meter('m-temp',t.max_servo_c/80*100,t.max_servo_c>65) }
+    if(t.max_tilt_deg!=null){ set('v-tilt',Math.round(t.max_tilt_deg)+'°'); meter('m-tilt',t.max_tilt_deg/90*100,t.max_tilt_deg>45) }
+    if(t.avg_loop_hz!=null){ set('v-hz',t.avg_loop_hz.toFixed(1)+' Hz'); meter('m-hz',t.avg_loop_hz/50*100,t.avg_loop_hz<45); set('v-miss',n(t.missed_ticks)+' missed ticks, target 50 Hz') }
+    set('v-falls',n(t.falls));
+    set('v-walks',sv.walks!=null?n(sv.walks):'--');
+    if(sv.longest_walk_s!=null) set('v-walks-f','longest '+Math.round(sv.longest_walk_s)+' s');
+    if(t.distance_m!=null) set('v-dist',n(Math.round(t.distance_m))+' m');
+    set('v-dup',sv.duplicates_removed!=null?n(sv.duplicates_removed):'--');
+    // engineering
+    if(e.latest_release){ set('e-rel',e.latest_release.tag); set('e-rel-d',new Date(e.latest_release.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})); $('mc-rel').href=e.latest_release.url }
+    if(e.last_commit){ set('e-commit',e.last_commit.message); set('e-commit-d',e.last_commit.sha+' · '+ago(e.last_commit.date)); $('mc-commit').href=e.last_commit.url }
+    if(e.main_checks) set('e-checks',e.main_checks.passed+' / '+e.main_checks.total);
+    set('e-tests',n(e.tests));
+    set('e-prs-all',n(e.merged_prs_total));
+    if(e.open_prs!=null) set('e-open',e.open_prs+' open now');
+  }).catch(function(){
+    set('mc-pill-t','First hourly run coming soon');
+    var strip=$('mc-strip'); if(!strip.children.length) for(var i=0;i<48;i++) strip.appendChild(document.createElement('span'));
+  });
+  }
+  load();
+  setInterval(function(){ if(!document.hidden) load() },300000);
 })();
 </script>
 </body>
