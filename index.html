@@ -863,6 +863,26 @@
     .vd-chips button { padding: 6px 12px; font-size: .76rem; }
     .vd-shelf { width: 100%; grid-auto-columns: calc(50% - 7px); }
   }
+  /* walking Duckomo on the pipeline */
+  .how-cap { max-width: 860px; margin: 18px auto 0; min-height: 3.3em; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .how-step { display: inline-block; margin-right: 10px; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .02em; color: #06201d; background: var(--teal-lt); vertical-align: 1px; }
+  .pf { padding-top: 56px; margin-top: 8px; }
+  .dk { position: absolute; left: 0; top: 0; z-index: 4; width: 46px; height: 56px; pointer-events: none; will-change: transform; }
+  .dk-in { width: 100%; height: 100%; transition: transform .25s; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+  .dk.left .dk-in { transform: scaleX(-1); }
+  .dk svg { display: block; overflow: visible; }
+  .dk-leg { transform-box: fill-box; transform-origin: 50% 0; }
+  .dk.walk .dk-l { animation: dkleg .34s ease-in-out infinite alternate; }
+  .dk.walk .dk-r { animation: dkleg .34s ease-in-out infinite alternate-reverse; }
+  .dk.walk .dk-body { animation: dkbob .34s ease-in-out infinite alternate; }
+  .dk:not(.walk) .dk-body { animation: dkidle 2.4s ease-in-out infinite; }
+  .dk-eye { animation: dkblink 4s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes dkleg { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+  @keyframes dkbob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+  @keyframes dkidle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+  @keyframes dkblink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.15); } }
+  @media (max-width: 720px) { .pf { row-gap: 62px; padding-top: 58px; } }
+  @media (prefers-reduced-motion: reduce) { .dk-body, .dk-leg, .dk-eye { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1062,18 +1082,25 @@
 
   <section class="sec" id="pipeline" aria-labelledby="pipeline-h">
     <h2 id="pipeline-h">How it <em>works</em></h2>
-    <p class="lede">Three steps from a robot duck to trusted data. Follow a step through the pipeline below.</p>
-    <div class="how" id="how">
-      <div class="how-tabs" role="tablist" aria-label="How Duckomo works">
-        <button role="tab" aria-selected="true" data-i="0"><span class="how-n">01</span><b>The duck moves</b><i class="how-bar"><i></i></i></button>
-        <button role="tab" aria-selected="false" data-i="1"><span class="how-n">02</span><b>Every step streams</b><i class="how-bar"><i></i></i></button>
-        <button role="tab" aria-selected="false" data-i="2"><span class="how-n">03</span><b>Checked and served</b><i class="how-bar"><i></i></i></button>
-      </div>
-      <p class="how-txt" id="how-txt" aria-live="polite"></p>
-    </div>
+    <p class="lede">Three steps from a robot duck to trusted data. Follow Duckomo™ through the pipeline, or tap any step to send it there.</p>
+    <p class="how-cap" aria-live="polite"><b class="how-step" id="how-step">1 · The duck moves</b><span id="how-line">Duckomo™ walks with a trained AI policy. Every control tick becomes one JSON frame.</span></p>
     <div class="pf" id="pf">
       <svg class="pf-wires" id="pf-wires" aria-hidden="true"></svg>
       <div class="pf-dots" id="pf-dots" aria-hidden="true"></div>
+      <div class="dk" id="dk" aria-hidden="true"><div class="dk-in"><svg viewBox="0 0 48 58" width="46" height="56">
+        <g class="dk-leg dk-l"><rect x="17" y="38" width="5" height="13" rx="2.5" fill="#1d1b24"/><ellipse cx="18.5" cy="52" rx="5" ry="2.6" fill="#F5C518"/></g>
+        <g class="dk-leg dk-r"><rect x="26" y="38" width="5" height="13" rx="2.5" fill="#1d1b24"/><ellipse cx="29.5" cy="52" rx="5" ry="2.6" fill="#F5C518"/></g>
+        <g class="dk-body">
+          <rect x="13" y="27" width="22" height="15" rx="6" fill="#F5C518"/>
+          <rect x="17" y="31" width="14" height="6" rx="3" fill="#1d1b24" opacity=".85"/>
+          <path d="M9 18a15 15 0 0 1 30 0" fill="none" stroke="#0FA597" stroke-width="3" stroke-linecap="round"/>
+          <rect x="10" y="5" width="28" height="25" rx="11" fill="#F5C518"/>
+          <rect x="15" y="11" width="18" height="13" rx="5" fill="#15131b"/>
+          <circle class="dk-eye" cx="24" cy="17.5" r="3" fill="#5EEAD4"/>
+          <rect x="5.5" y="13" width="7" height="11" rx="3.5" fill="#0FA597"/>
+          <rect x="35.5" y="13" width="7" height="11" rx="3.5" fill="#0FA597"/>
+        </g>
+      </svg></div></div>
       <div class="pf-node src"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M9 7V5h6v2M9 12h.01M15 12h.01M9 18v2M15 18v2"/></svg></div><b>Duckomo™ twin</b><small>walking in simulation</small><div class="pf-m"><b id="pf-steps">0</b><span>steps taken</span></div><span class="pf-st"><i></i>LIVE</span></div>
       <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/><path d="M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/></svg></div><b>Eventstream</b><small>captures every step</small><div class="pf-m"><b id="pf-rate">0.0</b><span>events per second</span></div><span class="pf-st"><i></i>LIVE</span></div>
       <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>Eventhouse</b><small>live queries in KQL</small><div class="pf-m"><b id="pf-speed">0.00</b><span>m/s walking speed</span></div><svg class="pf-spark" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><path id="pf-spark-a" fill="rgba(15,165,151,.2)"/><path id="pf-spark-l" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="pf-st"><i></i>LIVE</span></div>
@@ -1525,26 +1552,45 @@ RobotState(1h)
     if(s.run.gates_total) big('pc-gates',String(s.run.gates_passed),'/'+s.run.gates_total);
     var e=s.engineering||{}; if(e.merged_prs_7d!=null) big('pc-prs',String(e.merged_prs_7d));
   }).catch(function(){});
-  // how it works, three steps that advance on their own
-  var steps=[
-    {t:'Duckomo™ walks with a trained AI policy, in simulation today and on the real robot soon. Every control tick becomes one JSON frame: joints, servo temperatures, balance and falls.', n:[0]},
-    {t:'The edge publisher wraps each frame in an envelope with a sequence number and time, then streams it into Microsoft Fabric: Eventstream, Eventhouse for live KQL, and a Bronze lakehouse.', n:[1,2,3]},
-    {t:'Spark checks every frame against the data contract, quarantines the bad ones, dedupes into Silver and builds Gold walk sessions and alerts for the dashboard. The whole path is tested every hour.', n:[4,5]}
-  ];
-  var tabs=[].slice.call(document.querySelectorAll('.how-tabs button')), txt=document.getElementById('how-txt'), pf=document.getElementById('pf');
-  var nodes=pf?[].slice.call(pf.querySelectorAll('.pf-node')):[], cur=0, timer=null, MS=6500, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false, manual=false;
-  document.documentElement.style.setProperty('--how-ms',MS+'ms');
-  function show(i){
-    cur=i; txt.textContent=steps[i].t;
-    tabs.forEach(function(b,j){ b.setAttribute('aria-selected',String(j===i)); b.classList.remove('run'); b.classList.toggle('done',j<i&&!manual); });
-    void tabs[i].offsetWidth; if(!manual&&!reduce&&seen) tabs[i].classList.add('run');
-    if(pf){ pf.classList.add('how-on'); nodes.forEach(function(n,k){ n.classList.toggle('how-hl',steps[i].n.indexOf(k)>-1) }) }
-    clearTimeout(timer); if(!manual&&!reduce&&seen) timer=setTimeout(function(){ show((cur+1)%steps.length) },MS);
-  }
-  tabs.forEach(function(b,j){ b.addEventListener('click',function(){ manual=true; show(j) }) });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!seen){ seen=true; show(cur) } else if(!v){ seen=false; clearTimeout(timer); tabs.forEach(function(b){b.classList.remove('run')}) } },{threshold:.35}).observe(document.getElementById('pipeline')) }
-  show(0);
+  // how it works: Duckomo walks the pipeline card by card
+  (function(){
+    var pf=document.getElementById('pf'), dk=document.getElementById('dk'); if(!pf||!dk) return;
+    var nodes=[].slice.call(pf.querySelectorAll('.pf-node'));
+    var GROUP=['1 · The duck moves','2 · Every step streams','2 · Every step streams','2 · Every step streams','3 · Checked and served','3 · Checked and served'];
+    var LINE=[
+      'Duckomo™ walks with a trained AI policy, in simulation today and on the real robot soon. Every control tick becomes one JSON frame.',
+      'The edge publisher wraps each frame in an envelope with a sequence number and time, and streams it into Fabric Eventstream.',
+      'Eventhouse runs live KQL on every frame, so falls, tilt, overheating and low voltage show up as alerts within seconds.',
+      'Every raw frame is kept in a Bronze Delta lakehouse, so nothing is lost and any hour can be replayed.',
+      'Spark checks each frame against the data contract, quarantines the bad ones and builds clean Silver rows and Gold walks and alerts. It runs hourly on GitHub today and moves into Fabric next.',
+      'Next up: a live dashboard that shows walks, falls, servo heat and battery as they happen.'
+    ];
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, cur=0, timer=null, walkT=null, onScreen=false, pausedUntil=0, x0=null, DWELL=3400;
+    function spot(i){ var n=nodes[i], fr=pf.getBoundingClientRect(), r=n.getBoundingClientRect(); return {x:r.left-fr.left+r.width/2-23, y:r.top-fr.top-50}; }
+    function caption(i){ document.getElementById('how-step').textContent=GROUP[i]; document.getElementById('how-line').textContent=LINE[i]; }
+    function light(i){ pf.classList.add('how-on'); nodes.forEach(function(n,k){ n.classList.toggle('how-hl',k===i) }); }
+    function place(i,animate){
+      var p=spot(i), from=x0==null?p.x:x0, dist=Math.hypot(p.x-from, 0)+Math.abs(p.y-(dk._y==null?p.y:dk._y));
+      var dur=(!animate||reduce)?0:Math.max(450, dist/0.32);
+      dk.classList.toggle('left', p.x<from-2);
+      dk.style.transition=dur?('transform '+dur+'ms linear'):'none';
+      dk.style.transform='translate('+p.x+'px,'+p.y+'px)';
+      x0=p.x; dk._y=p.y;
+      clearTimeout(walkT);
+      if(dur){ dk.classList.add('walk'); walkT=setTimeout(function(){ dk.classList.remove('walk'); light(i); caption(i) }, dur); }
+      else { dk.classList.remove('walk'); light(i); caption(i) }
+      return dur;
+    }
+    function go(i,animate){ cur=i; var d=place(i,animate); schedule(d+DWELL); }
+    function schedule(ms){ clearTimeout(timer); if(!onScreen) return; timer=setTimeout(function(){ if(Date.now()<pausedUntil){ schedule(pausedUntil-Date.now()); return } go((cur+1)%nodes.length,true) }, ms); }
+    nodes.forEach(function(n,i){ n.style.cursor='pointer'; n.addEventListener('click',function(){ pausedUntil=Date.now()+12000; go(i,true) }) });
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; if(onScreen) schedule(DWELL); else clearTimeout(timer) },{threshold:.3}).observe(pf) } else { onScreen=true; schedule(DWELL) }
+    addEventListener('resize',function(){ place(cur,false) });
+    addEventListener('load',function(){ place(cur,false) });
+    place(0,false);
+  })();
   // gentle reveal on scroll
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rv=[].slice.call(document.querySelectorAll('.sec, .proof, .endcta'));
   if('IntersectionObserver' in window&&!reduce){
     document.documentElement.classList.add('js');
