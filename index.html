@@ -573,6 +573,94 @@
   @media (prefers-reduced-motion: reduce) {
     .pf-st i, .pf-log li, .journey li.now::before { animation: none; }
   }
+  /* ===== redesign: one dark premium system ===== */
+  main { padding-top: 84px; }
+  .sec { margin-top: 110px; max-width: 1120px; }
+  .sec h2 { font-size: clamp(1.6rem, 3.8vw, 2.3rem); }
+  /* hero */
+  .hero { width: 100%; max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 56px; align-items: center; text-align: left; margin-top: 18px; }
+  .hero-txt { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero h1 { margin-top: 22px; font-size: clamp(3.2rem, 8.4vw, 6.6rem); }
+  .hero .sub { margin-top: 10px; text-indent: 0; letter-spacing: .5em; font-size: clamp(.8rem, 1.6vw, 1rem); color: var(--muted); }
+  .hero .headline { margin-top: 26px; font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
+  .hero .about { margin-top: 14px; max-width: 560px; font-size: .98rem; }
+  .hero .terminal { margin-top: 22px; }
+  .hero .actions { margin-top: 26px; }
+  .hero-media { margin: 0; width: 100%; max-width: 380px; justify-self: center; position: relative; }
+  .hero-media::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; background: radial-gradient(circle at 50% 45%, rgba(15,165,151,.45), transparent 62%); filter: blur(30px); }
+  .hero-media video { border-radius: 26px; border: 1px solid rgba(94,234,212,.35); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 8px rgba(255,255,255,.03); }
+  .hero-media figcaption { text-align: center; }
+  /* videos */
+  .vd-shelf { width: max-content; max-width: 100%; margin: 4px auto 0; }
+  .vd-bar { max-width: 760px; margin-left: auto; margin-right: auto; }
+  /* mission control, dark glass */
+  .ov { color: var(--text); background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.02)); border: 1px solid var(--line); box-shadow: 0 50px 100px -50px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .ov-top { justify-content: space-between; }
+  .ov-note { font-size: .74rem; color: var(--muted); }
+  .ov-live { background: rgba(255,255,255,.05); border-color: var(--line); color: var(--muted); }
+  .ov-live.ok { color: #A7F3D0; border-color: rgba(94,234,212,.4); } .ov-live.bad { color: #FECDD3; border-color: rgba(251,113,133,.45); }
+  .ov-h { color: var(--text); }
+  .ov-say { color: var(--muted); }
+  .ov-acts a { background: rgba(255,255,255,.05); border-color: var(--line); color: var(--text); }
+  .ov-acts a:hover { background: rgba(255,255,255,.1); border-color: var(--teal-lt); }
+  .ov .ov-card, .ov a.ov-card { box-shadow: 0 30px 50px -30px rgba(0,0,0,.9); color: #15131b; }
+  .ov-card .ov-go { color: #15131b; }
+  .ov-w { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--text); }
+  .ov-w .ov-go { background: rgba(255,255,255,.06); border-color: var(--line); color: var(--text); }
+  .ov-wb .pv { stroke: rgba(255,255,255,.55); }
+  .ov-wb .cu { stroke: #5EEAD4; } .ov-wb .cu.o { stroke: #FB923C; } .ov-wb .cu.g { stroke: #FFC41E; }
+  .ov-lg i { background: rgba(255,255,255,.6); } .ov-lg i.cu { background: #5EEAD4; } .ov-lg i.cu.o { background: #FB923C; } .ov-lg i.cu.g { background: #FFC41E; }
+  .ov-lg i.ok { background: #34D399; } .ov-lg i.bad { background: #FB7185; }
+  .ov-d { background: rgba(255,255,255,.08); color: var(--muted); }
+  .ov-d.up { background: rgba(52,211,153,.16); color: #6EE7B7; } .ov-d.down { background: rgba(251,113,133,.16); color: #FDA4AF; }
+  .ov-wf, .ov-lg { color: var(--muted); }
+  .ov-sec { background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+  .ov-sh small { color: var(--muted); }
+  .ov-sh b { color: #FDA4AF; }
+  .ov-pillg { background: rgba(52,211,153,.16); color: #6EE7B7; }
+  .ov .mc-strip span { background: rgba(255,255,255,.08); }
+  .ov .mc-gates li { color: var(--text); }
+  .ov .mc-gates li::before { background-color: #19b38f; }
+  .ov .mc-bars .t { color: var(--muted); } .ov .mc-bars .t b { color: var(--text); }
+  .ov .mc-bars .b { background: rgba(255,255,255,.08); }
+  .ov-e { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--text); }
+  .ov-e span, .ov-e small { color: var(--muted); }
+  .ov-more { margin-top: 14px; }
+  .ov-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 13px 16px; border-radius: 16px; border: 1px dashed rgba(255,255,255,.22); font-size: .86rem; font-weight: 600; color: var(--teal-lt); transition: background .2s, border-color .2s; }
+  .ov-more summary::-webkit-details-marker { display: none; }
+  .ov-more summary:hover { background: rgba(255,255,255,.04); border-color: var(--teal-lt); }
+  .ov-more summary small { font-weight: 400; font-size: .74rem; color: var(--muted); }
+  .ov-more summary::after { content: ""; width: 8px; height: 8px; border: solid var(--teal-lt); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .25s; }
+  .ov-more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .ov-more .ov-more-c, .ov-more[open] .ov-more-o { display: none; }
+  .ov-more[open] .ov-more-c { display: inline; }
+  .ov-more[open] summary { border-style: solid; }
+  /* journey as a compact grid */
+  .journey { max-width: 1120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .journey::before { display: none; }
+  .journey li { padding: 18px 18px 18px 52px; border-radius: 18px; background: var(--glass); border: 1px solid var(--line); }
+  .journey li:last-child { padding-bottom: 18px; }
+  .journey li::before { left: 18px; top: 20px; }
+  .journey li.done::after { left: 23px; top: 23px; }
+  .journey li.now { border-color: rgba(255,196,30,.5); box-shadow: 0 0 40px -18px rgba(255,196,30,.6); }
+  /* newsletter single subscribe */
+  .nl-next { text-decoration: none; color: inherit; transition: border-color .25s, background .25s; }
+  .nl-next:hover { border-color: var(--teal-lt); background: rgba(255,255,255,.03); }
+  .nl-next em { font-style: normal; font-weight: 600; color: var(--yellow); margin-top: 6px; }
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; text-align: center; }
+    .hero-txt { align-items: center; }
+    .hero .actions { justify-content: center; }
+    .hero-media { max-width: 300px; }
+    .journey { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    main { padding-top: 76px; }
+    .sec { margin-top: 84px; }
+    .hero-media { max-width: 240px; }
+    .journey { grid-template-columns: 1fr; }
+    .ov-note { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -606,35 +694,28 @@
   </div>
 </header>
 <main id="top">
-  <span class="badge"><span class="dot" aria-hidden="true"></span>Born December 10, 2026 · Open source</span>
-
-  <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
-  <p class="sub">THE ROBOT DUCK</p>
-
-  <section class="stage">
-    <figure class="launch">
-      <video src="/media/duckomo-launch.mp4" poster="/media/duckomo-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Duckomo launch video"></video>
-      <figcaption>Launch video, December 10, 2026 · Video and edit by me · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me</figcaption>
-    </figure>
-    <div class="story">
+  <section class="hero" aria-label="Duckomo">
+    <div class="hero-txt">
+    <span class="badge"><span class="dot" aria-hidden="true"></span>Born December 10, 2026 · Open source</span>
+    <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
+      <p class="sub">THE ROBOT DUCK</p>
       <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
+      <p class="about">Duckomo™ is my robot duck and the star of an open source data engineering project. Every step it takes becomes data, streamed in real time into Microsoft Fabric and checked by the same pipeline every hour.</p>
       <div class="terminal" id="status" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot in transit">
         <span class="k">twin</span><span class="v" data-v="twin">simulation</span><span class="s ok" data-s="twin"><i></i><span>WALKING</span></span>
         <span class="k">pipeline</span><span class="v" data-v="pipeline">Microsoft Fabric</span><span class="s ok" data-s="pipeline"><i></i><span>LIVE</span></span>
         <span class="k">robot</span><span class="v" data-v="robot">real duck</span><span class="s wait" data-s="robot"><i></i><span>IN TRANSIT...</span></span>
         <span class="t-upd" id="status-upd">Status updated December 13, 2026</span>
       </div>
-      <p class="about">
-        Meet Duckomo™, my robot duck and the star of an open source data engineering project.
-        While the real duck is on its way, Duckomo™ learned to walk in simulation, and every step now streams
-        into Microsoft Fabric: an Eventstream, an Eventhouse for live queries and a Bronze lakehouse.
-        Follow along as the real robot joins the pipeline.
-      </p>
       <div class="actions">
-        <a class="cta" href="https://www.linkedin.com/newsletters/7536956762021703681/" rel="noopener" target="_blank">Subscribe to Duckumentation <small>· weekly build notes</small></a>
+        <a class="cta" href="#videos">Watch the build</a>
         <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code</a>
       </div>
     </div>
+    <figure class="launch hero-media">
+      <video src="/media/duckomo-launch.mp4" poster="/media/duckomo-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Duckomo launch video"></video>
+      <figcaption>Launch video, December 10, 2026 · Video and edit by me · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me</figcaption>
+    </figure>
   </section>
 
 
@@ -665,13 +746,7 @@
     <p class="lede">Every hour a fresh pipeline run streams a simulated hour of Duckomo™ through Bronze, the data contract, Silver and Gold. These numbers come straight from that run.</p>
 
     <div class="ov">
-      <div class="ov-top">
-        <span class="ov-brand"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>Duckomo™ ops</span>
-        <div class="ov-chips">
-          <span class="ov-chip">Hourly runs</span><span class="ov-chip">Simulated telemetry</span><span class="ov-chip">Open source</span>
-        </div>
-        <span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span>
-      </div>
+      <div class="ov-top"><span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="ov-note">Simulated telemetry until the real duck streams</span></div>
 
       <div class="ov-grid">
         <div class="ov-main">
@@ -717,6 +792,8 @@
         <div class="mc-strip" id="mc-strip" role="img" aria-label="Health of recent pipeline runs"></div>
       </div>
 
+      <details class="ov-more">
+        <summary><span class="ov-more-o">Show run details</span><span class="ov-more-c">Hide run details</span><small>robot vitals, quality gates, what the contract caught, engineering</small></summary>
       <div class="ov-sec">
         <div class="ov-sh"><span>Robot vitals <small>simulated, clean frames only</small></span><span id="mc-gates-n" class="ov-pillg"></span></div>
         <div class="ov-tiles">
@@ -746,18 +823,8 @@
         <a class="ov-e" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener"><span>Merged this week</span><b id="mc-prs">--</b><small id="e-prs-all"></small></a>
         <div class="ov-e"><span>Automated tests</span><b id="e-tests">--</b><small id="e-checks"></small></div>
       </div>
+      </details>
 
-      <div class="ov-sec">
-        <div class="ov-sh"><span>Road to live telemetry</span></div>
-        <ol class="mc-steps" id="mc-steps">
-          <li data-i="0"><i></i><b>Ordered</b></li>
-          <li data-i="1"><i></i><b>In transit</b></li>
-          <li data-i="2"><i></i><b>Unboxed</b></li>
-          <li data-i="3"><i></i><b>First real walk</b></li>
-          <li data-i="4"><i></i><b>Live telemetry</b></li>
-        </ol>
-        <div class="mc-phases" id="mc-phases"></div>
-      </div>
     </div>
     <p class="mc-src">Source: the hourly <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">live-status workflow</a>, open for anyone to inspect. Click a bar to open that run.</p>
   </section>
@@ -797,8 +864,7 @@
       </a>
       <div class="nl-side">
         <ol class="nl-list" id="nl-list"></ol>
-        <div class="nl-next"><b>Next issue Thursday</b><span id="nl-cad">New issues every Thursday on LinkedIn</span></div>
-        <a class="cta nl-cta" id="nl-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
+        <a class="nl-next" id="nl-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener"><b>Next issue Thursday</b><span id="nl-cad">New issues every Thursday on LinkedIn</span><em>Subscribe on LinkedIn →</em></a>
       </div>
     </div>
   </section>
@@ -960,6 +1026,7 @@
   }
   var key2id={pass:'pass',flagged:'flag',fps:'fps'};
   function road(site){
+    if(!document.getElementById('mc-phases')) return;
     var st=(site&&typeof site.road_stage==='number')?site.road_stage:1;
     document.querySelectorAll('#mc-steps li').forEach(function(li){var i=+li.dataset.i; li.className=i<st?'done':(i===st?'now':'')});
     var ph=(site&&site.phases)||[], box=$('mc-phases'); box.innerHTML='';
@@ -1067,9 +1134,9 @@
     document.querySelectorAll('.vd-chips button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.f===f))});
   }
   document.querySelectorAll('.vd-chips button').forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.f)})});
-  render(FALLBACK.concat([LAUNCH]));
+  render(FALLBACK);
   fetch(RAW+'?t='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(d&&d.videos&&d.videos.length) render(d.videos.concat([LAUNCH]));
+    if(d&&d.videos&&d.videos.length) render(d.videos);
   }).catch(function(){});
   // newsletter
   function nl(d){
