@@ -1105,8 +1105,8 @@
       <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/><path d="M3 14c3 0 3 3 6 3s3-3 6-3 3 3 6 3"/></svg></div><b>Eventstream</b><small>captures every step</small><div class="pf-m"><b id="pf-rate">0.0</b><span>events per second</span></div><span class="pf-st"><i></i>LIVE</span></div>
       <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>Eventhouse</b><small>live queries in KQL</small><div class="pf-m"><b id="pf-speed">0.00</b><span>m/s walking speed</span></div><svg class="pf-spark" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><path id="pf-spark-a" fill="rgba(15,165,151,.2)"/><path id="pf-spark-l" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="pf-st"><i></i>LIVE</span></div>
       <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><b>Bronze lakehouse</b><small>raw history in Delta</small><div class="pf-m"><b id="pf-rows">0</b><span>rows stored</span></div><span class="pf-st"><i></i>LIVE</span></div>
-      <div class="pf-node next"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><b>Silver and Gold</b><small>clean, modeled data</small><span class="pf-st"><i></i>NEXT</span></div>
-      <div class="pf-node next"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>Live dashboard</b><small>Power BI view of every step</small><span class="pf-st"><i></i>NEXT</span></div>
+      <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><b>Silver and Gold</b><small>clean, modeled data in Spark</small><div class="pf-m"><b id="pf-gold">0</b><span>walks built</span></div><span class="pf-st"><i></i>HOURLY</span></div>
+      <div class="pf-node"><div class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>Live dashboard</b><small>Fabric Real-Time Dashboard</small><div class="pf-m"><b id="pf-alerts">0</b><span>alerts raised</span></div><span class="pf-st"><i></i>LIVE</span></div>
     </div>
     <div class="pf-feed" aria-label="Example event feed">
       <div class="pf-feed-h"><span><b>Eventstream</b> · latest events</span><span class="n" id="pf-count">0 events</span></div>
@@ -1194,9 +1194,9 @@ RobotState(1h)
       <li class="done"><span class="when">Done</span><b>Walking in simulation</b><p>The digital twin takes its first steps.</p></li>
       <li class="done"><span class="when">Done</span><b>Streaming into Microsoft Fabric</b><p>Every step lands in an Eventstream, an Eventhouse and a Bronze lakehouse.</p></li>
       <li class="done"><span class="when">December 10, 2026</span><b>Launch day</b><p>Duckomo™ goes public with its launch video.</p></li>
+      <li class="done"><span class="when">Done</span><b>Silver, Gold and a live dashboard</b><p>Hourly Spark runs build clean data, and a Fabric Real-Time Dashboard shows it live.</p></li>
       <li class="now"><span class="when">Now</span><b>The real duck is on its way</b><p>Shipped on December 11.</p></li>
       <li class="next"><span class="when">Next</span><b>First real steps</b><p>The real robot streams into the same pipeline.</p></li>
-      <li class="next"><span class="when">Next</span><b>Silver, Gold and a live dashboard</b><p>Clean, modeled data and a live Power BI view.</p></li>
     </ol>
   </section>
 
@@ -1260,7 +1260,7 @@ RobotState(1h)
   var flow = document.getElementById('pf'); if (!flow) return;
   var wires = document.getElementById('pf-wires'), layer = document.getElementById('pf-dots');
   var nodes = [].slice.call(flow.querySelectorAll('.pf-node'));
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, LAST = 3;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, LAST = 5;
   function $(id){ return document.getElementById(id); }
   var pts = [], vertical = false;
   function layout(){
@@ -1276,7 +1276,7 @@ RobotState(1h)
     return vertical ? [{x: a.x, y: a.b}, {x: b.x, y: b.t}] : [{x: a.r, y: a.y}, {x: b.l, y: b.y}]; }
 
   // twin replay: same fields the pipeline receives
-  var step = 0, rows = 0, speed = 0.22, battery = 96, x = 0, y = 0, hd = 0, speeds = [], seen = [];
+  var step = 0, rows = 0, walks = 0, alerts = 0, speed = 0.22, battery = 96, x = 0, y = 0, hd = 0, speeds = [], seen = [];
   function next(){
     step++; speed = Math.max(0.08, Math.min(0.38, speed + (Math.random() - 0.5) * 0.04));
     hd += (Math.random() - 0.5) * 0.25; x += Math.cos(hd) * speed * 0.6; y += Math.sin(hd) * speed * 0.6; battery = Math.max(5, battery - 0.01);
@@ -1289,6 +1289,8 @@ RobotState(1h)
     if (i === 1){ seen.push(performance.now()); log(ev); }
     if (i === 2){ $('pf-speed').textContent = ev.speed; speeds.push(+ev.speed); if (speeds.length > 30) speeds.shift(); spark(); }
     if (i === 3){ rows++; $('pf-rows').textContent = rows.toLocaleString(); }
+    if (i === 4 && ev.step % 20 === 0){ walks++; $('pf-gold').textContent = walks; }
+    if (i === 5 && ev.step % 37 === 0){ alerts++; $('pf-alerts').textContent = alerts; }
   }
   function travel(ev, i){
     arrive(i, ev); if (i >= LAST) return;
@@ -1562,8 +1564,8 @@ RobotState(1h)
       'The edge publisher wraps each frame in an envelope with a sequence number and time, and streams it into Fabric Eventstream.',
       'Eventhouse runs live KQL on every frame, so falls, tilt, overheating and low voltage show up as alerts within seconds.',
       'Every raw frame is kept in a Bronze Delta lakehouse, so nothing is lost and any hour can be replayed.',
-      'Spark checks each frame against the data contract, quarantines the bad ones and builds clean Silver rows and Gold walks and alerts. It runs hourly on GitHub today and moves into Fabric next.',
-      'Next up: a live dashboard that shows walks, falls, servo heat and battery as they happen.'
+      'Every hour Spark checks each frame against the data contract, quarantines the bad ones and builds clean Silver rows plus Gold walks, alerts and servo health.',
+      'A Fabric Real-Time Dashboard shows walks, falls, servo heat and battery as they happen, and an alert fires on every fall.'
     ];
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, cur=0, timer=null, walkT=null, onScreen=false, pausedUntil=0, x0=null, DWELL=3400;
     function spot(i){ var n=nodes[i], fr=pf.getBoundingClientRect(), r=n.getBoundingClientRect(); return {x:r.left-fr.left+r.width/2-23, y:r.top-fr.top-50}; }
