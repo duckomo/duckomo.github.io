@@ -1481,6 +1481,8 @@ RobotState(1h)
     fetch(URL+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(f){
       if(!f||!f.configured||!f.stream) return;
       var s=f.stream, stale=!!f.stale_since, paused=f.capacity==='paused';
+      // freshness from now, not from the hourly snapshot
+      if(s.last_event){ var lm=Math.max(0,Math.round((Date.now()-new Date(s.last_event))/60000)); if(isFinite(lm)){ s.minutes_since=lm; s.state=lm<=5?'live':(lm<=60?'recent':'idle'); } }
       var st=paused?'paused':s.state;
       var pillTxt={live:'Streaming now',recent:'Streamed '+ago(s.minutes_since),idle:'Idle, last event '+ago(s.minutes_since),no_data:'No data yet',paused:'Capacity paused'}[st]||st;
       var pill=document.getElementById('fab-pill'); pill.className='fab-pill '+({live:'live',recent:'recent',idle:'idle',paused:'bad',no_data:'idle'}[st]||'');
