@@ -661,20 +661,124 @@
     .journey { grid-template-columns: 1fr; }
     .ov-note { display: none; }
   }
+  /* ===== features: announcement, proof, how, bento, closing, reveal ===== */
+  .ann { display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 44px; position: relative; background: linear-gradient(90deg, rgba(11,125,115,.55), rgba(91,53,176,.45)); border-bottom: 1px solid var(--line); font-size: .8rem; transition: height .3s, opacity .3s; overflow: hidden; }
+  .ann a { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; min-width: 0; }
+  .ann a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ann b { flex: none; font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--yellow); color: #1a1400; }
+  .ann em { flex: none; font-style: normal; font-weight: 600; color: var(--teal-lt); }
+  .ann a:hover span { text-decoration: underline; }
+  .ann-x { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: var(--text); cursor: pointer; font-size: 1rem; line-height: 1; }
+  .nav.solid .ann, .ann.gone { height: 0; opacity: 0; border-bottom-width: 0; }
+  body.has-ann main { padding-top: 120px; }
+  body.has-ann .nav-sheet { top: 100px; }
+  .proof { width: 100%; max-width: 1120px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 64px; text-align: left; }
+  .pc { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 230px; padding: 22px 20px 18px; border-radius: 22px; color: #13111a; text-decoration: none; overflow: hidden; transition: transform .3s; }
+  .pc:hover { transform: translateY(-4px); }
+  .pc b { font-size: clamp(2.6rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pc b small { font-size: .45em; letter-spacing: 0; margin-left: 2px; }
+  .pc span { font-size: .86rem; line-height: 1.45; }
+  .pc em { margin-top: auto; font-style: normal; font-weight: 600; font-size: .8rem; }
+  .pc.p1 { background: linear-gradient(160deg, #a7f3d0, #5eead4 60%, #2dd4bf); }
+  .pc.p2 { background: linear-gradient(160deg, #fde68a, #fbbf24); }
+  .pc.p3 { background: linear-gradient(160deg, #c7d2fe, #a5b4fc 60%, #c4b5fd); }
+  .pc.p4 { background: linear-gradient(160deg, #fecdd3, #fda4af 60%, #fb923c); }
+  .how { max-width: 860px; margin: 28px auto 0; }
+  .how-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .how-tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); font: inherit; text-align: left; cursor: pointer; transition: border-color .25s, color .25s, background .25s; }
+  .how-tabs button[aria-selected="true"] { color: var(--text); border-color: rgba(94,234,212,.5); background: rgba(15,165,151,.1); }
+  .how-n { font: 600 .7rem "JetBrains Mono", ui-monospace, monospace; color: var(--teal-lt); }
+  .how-tabs b { font-size: .92rem; font-weight: 600; }
+  .how-bar { display: block; width: 100%; height: 3px; margin-top: 8px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .how-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--teal-lt)); }
+  .how-tabs button.run .how-bar i { animation: howfill var(--how-ms, 6000ms) linear forwards; }
+  .how-tabs button.done .how-bar i { width: 100%; }
+  @keyframes howfill { to { width: 100%; } }
+  .how-txt { margin-top: 14px; min-height: 3.2em; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .pf.how-on .pf-node { transition: opacity .4s, filter .4s, border-color .35s, box-shadow .35s; }
+  .pf.how-on .pf-node:not(.how-hl) { opacity: .38; filter: saturate(.5); }
+  .pf .pf-node.how-hl { border-color: rgba(94,234,212,.7); box-shadow: 0 0 34px -10px rgba(15,165,151,.9); }
+  .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 14px; margin-top: 30px; text-align: left; }
+  .bt { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid var(--line); color: var(--text); text-decoration: none; overflow: hidden; transition: border-color .3s, transform .3s; }
+  .bt:hover { border-color: rgba(94,234,212,.55); transform: translateY(-3px); }
+  .bt-h { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-lt); }
+  .bt p { margin-top: auto; font-size: .84rem; line-height: 1.5; color: var(--muted); }
+  .b-contract { grid-column: span 2; }
+  .b-kql { grid-column: span 2; grid-row: span 2; }
+  .b-ci { grid-column: span 1; grid-row: span 2; }
+  .b-medal { grid-column: span 1; grid-row: span 2; }
+  .b-twin { grid-column: span 2; }
+  .b-ops, .b-oss { grid-column: span 2; }
+  .bt-meters { display: grid; gap: 10px; }
+  .bt-meters div { display: grid; grid-template-columns: 64px 1fr 44px; gap: 10px; align-items: center; font-size: .8rem; }
+  .bt-meters span { color: var(--muted); }
+  .bt-meters > div > i { height: 8px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .bt-meters > div > i > i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--teal), var(--teal-lt)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .rv.in .bt-meters > div > i > i, .no-rv .bt-meters > div > i > i { width: var(--w); }
+  .bt-meters b { font-size: .78rem; color: #6EE7B7; text-align: right; }
+  .b-kql pre { margin: 0; padding: 14px 16px; border-radius: 14px; background: rgba(5,4,12,.65); border: 1px solid var(--line); overflow-x: auto; font: .78rem/1.6 "JetBrains Mono", ui-monospace, monospace; color: #E5E7EB; }
+  .b-kql .c { color: #7d7a8c; } .b-kql .k { color: #5EEAD4; } .b-kql .s { color: #FDE68A; }
+  .bt-checks { list-style: none; display: grid; gap: 9px; font-size: .84rem; }
+  .bt-checks li { display: flex; gap: 9px; align-items: center; }
+  .bt-checks li::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; background: #19b38f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .bt-flow { display: flex; flex-direction: column; gap: 6px; }
+  .bt-flow span { padding: 10px 12px; border-radius: 12px; font-size: .86rem; font-weight: 700; color: #15131b; text-align: center; }
+  .bt-flow i { align-self: center; width: 2px; height: 12px; background: rgba(255,255,255,.3); }
+  .bt-flow .br { background: linear-gradient(135deg, #fdba74, #fb923c); }
+  .bt-flow .sv { background: linear-gradient(135deg, #e2e8f0, #94a3b8); }
+  .bt-flow .gd { background: linear-gradient(135deg, #fde68a, #fbbf24); }
+  .bt-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bt-tags span { padding: 6px 12px; border-radius: 999px; font-size: .8rem; border: 1px solid rgba(196,181,253,.45); color: #DDD6FE; background: rgba(139,92,246,.12); }
+  .bt-big { display: flex; align-items: flex-end; gap: 12px; margin-top: auto; }
+  .bt-big b { font-size: 2.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; background: linear-gradient(100deg, var(--teal), var(--teal-lt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bt-big span { font-size: .78rem; color: var(--muted); line-height: 1.35; padding-bottom: 4px; }
+  .endcta { width: 100%; max-width: 1120px; margin-top: 110px; padding: 56px 24px; border-radius: 30px; text-align: center; background: radial-gradient(circle at 15% 20%, rgba(94,234,212,.28), transparent 50%), radial-gradient(circle at 85% 80%, rgba(255,196,30,.22), transparent 50%), linear-gradient(135deg, rgba(11,125,115,.35), rgba(91,53,176,.3)); border: 1px solid rgba(255,255,255,.14); }
+  .endcta h2 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); font-weight: 800; line-height: 1.2; }
+  .endcta h2 em { font-style: normal; color: var(--yellow); }
+  .endcta p { margin-top: 12px; color: var(--muted); }
+  .end-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .end-actions .cta { margin-top: 0; }
+  html.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  html.js .rv.in { opacity: 1; transform: none; }
+  @media (max-width: 920px) {
+    .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-kql, .b-contract, .b-twin { grid-column: span 2; }
+    .b-kql, .b-ci, .b-medal { grid-row: auto; }
+  }
+  @media (max-width: 560px) {
+    .ann { font-size: .72rem; padding: 0 40px 0 12px; justify-content: flex-start; }
+    .ann em { display: none; }
+    .proof { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; }
+    .pc { flex: 0 0 78%; scroll-snap-align: start; min-height: 200px; }
+    .how-tabs b { font-size: .8rem; }
+    .bento { grid-template-columns: 1fr; }
+    .bento > * { grid-column: auto !important; }
+    .endcta { padding: 40px 18px; border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .rv { opacity: 1; transform: none; transition: none; }
+    .how-tabs button.run .how-bar i { animation: none; width: 100%; }
+    .bt-meters > div > i > i { transition: none; }
+  }
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
 <a class="skip" href="#videos">Skip to content</a>
 <header class="nav" id="nav">
+  <div class="ann" id="ann" role="region" aria-label="Announcement">
+    <a href="https://www.linkedin.com/pulse/duckomo-gets-envelope-dashboard-fall-alarm-narendra-sykam-xymuf" target="_blank" rel="noopener"><b>New</b><span>Duckumentation #2: Duckomo™ gets an envelope, a dashboard and a fall alarm</span><em>Read →</em></a>
+    <button class="ann-x" id="ann-x" aria-label="Dismiss announcement">×</button>
+  </div>
   <div class="nav-in">
     <a class="nav-brand" href="#top" aria-label="Duckomo, back to top">DUCKOMO<sup>™</sup></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#videos" data-s="videos">Watch</a>
       <a href="#mission" data-s="mission">Mission control</a>
-      <a href="#pipeline" data-s="pipeline">Pipeline</a>
+      <a href="#pipeline" data-s="pipeline">How it works</a>
+      <a href="#stack" data-s="stack">Under the hood</a>
       <a href="#newsletter" data-s="newsletter">Newsletter</a>
-      <a href="#journey" data-s="journey">Journey</a>
     </nav>
     <div class="nav-right">
       <a class="nav-live" id="nav-live" href="#mission" title="Live pipeline status"><i></i><span>Live</span></a>
@@ -686,7 +790,8 @@
   <div class="nav-sheet" id="nav-sheet" hidden>
     <a href="#videos" data-s="videos">Watch</a>
     <a href="#mission" data-s="mission">Mission control</a>
-    <a href="#pipeline" data-s="pipeline">Pipeline</a>
+    <a href="#pipeline" data-s="pipeline">How it works</a>
+    <a href="#stack" data-s="stack">Under the hood</a>
     <a href="#newsletter" data-s="newsletter">Newsletter</a>
     <a href="#journey" data-s="journey">Journey</a>
     <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code ↗</a>
@@ -718,6 +823,13 @@
     </figure>
   </section>
 
+
+  <section class="proof" aria-label="Duckomo in numbers">
+    <a class="pc p1" href="#mission"><b id="pc-frames">36,000</b><span>frames of robot data through the pipeline every hour</span><em>See the live run →</em></a>
+    <a class="pc p2" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener"><b id="pc-pass">97<small>%</small></b><span>of frames pass the data contract; the rest are caught, never dropped</span><em>Read the contract →</em></a>
+    <a class="pc p3" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener"><b id="pc-gates">8<small>/8</small></b><span>quality gates checked on every hourly run, from Bronze to Gold</span><em>Open the run logs →</em></a>
+    <a class="pc p4" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener"><b id="pc-prs">19</b><span>pull requests merged this week, each through QA checks</span><em>Browse the work →</em></a>
+  </section>
 
   <section class="sec" id="videos" aria-labelledby="videos-h">
     <h2 id="videos-h">Watch <em>Duckomo™</em></h2>
@@ -830,8 +942,16 @@
   </section>
 
   <section class="sec" id="pipeline" aria-labelledby="pipeline-h">
-    <h2 id="pipeline-h">Follow a <em>step</em> through the pipeline</h2>
-    <p class="lede">Every step Duckomo™ takes becomes an event. Here is where it travels today, and what comes next.</p>
+    <h2 id="pipeline-h">How it <em>works</em></h2>
+    <p class="lede">Three steps from a robot duck to trusted data. Follow a step through the pipeline below.</p>
+    <div class="how" id="how">
+      <div class="how-tabs" role="tablist" aria-label="How Duckomo works">
+        <button role="tab" aria-selected="true" data-i="0"><span class="how-n">01</span><b>The duck moves</b><i class="how-bar"><i></i></i></button>
+        <button role="tab" aria-selected="false" data-i="1"><span class="how-n">02</span><b>Every step streams</b><i class="how-bar"><i></i></i></button>
+        <button role="tab" aria-selected="false" data-i="2"><span class="how-n">03</span><b>Checked and served</b><i class="how-bar"><i></i></i></button>
+      </div>
+      <p class="how-txt" id="how-txt" aria-live="polite"></p>
+    </div>
     <div class="pf" id="pf">
       <svg class="pf-wires" id="pf-wires" aria-hidden="true"></svg>
       <div class="pf-dots" id="pf-dots" aria-hidden="true"></div>
@@ -847,6 +967,58 @@
       <ul class="pf-log" id="pf-log"></ul>
     </div>
     <p class="pf-note">Replaying the digital twin's walk in your browser, in the same event format the pipeline uses.</p>
+  </section>
+
+  <section class="sec" id="stack" aria-labelledby="stack-h">
+    <h2 id="stack-h">Under the <em>hood</em></h2>
+    <p class="lede">The same building blocks a production data platform uses, all open source and running every hour.</p>
+    <div class="bento">
+      <a class="bt b-contract" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">
+        <span class="bt-h">Data contract</span>
+        <div class="bt-meters">
+          <div><span>Schema</span><i><i style="--w:100%"></i></i><b>pass</b></div>
+          <div><span>Quality</span><i><i id="bt-q" style="--w:97%"></i></i><b id="bt-qv">97%</b></div>
+          <div><span>SLA</span><i><i style="--w:100%"></i></i><b>pass</b></div>
+        </div>
+        <p>Every frame is checked against a written contract. Bad frames go to quarantine with a reason, never silently dropped.</p>
+      </a>
+      <a class="bt b-kql" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/fabric/kql" target="_blank" rel="noopener">
+        <span class="bt-h">Real time alerts in KQL</span>
+<pre><code><span class="c">// fall, tilt, overheat, low voltage</span>
+RobotState(1h)
+| <span class="k">where</span> is_valid
+| <span class="k">extend</span> tilt = max_of(abs(roll_deg),
+                         abs(pitch_deg))
+| <span class="k">extend</span> alert = iff(fallen,
+    <span class="s">"FALL_DETECTED"</span>, <span class="s">""</span>)
+| <span class="k">summarize</span> frames = count()
+    <span class="k">by</span> alert, bin(captured_at, 1m)</code></pre>
+        <p>Microsoft Fabric Eventhouse turns raw steps into alerts within seconds.</p>
+      </a>
+      <a class="bt b-ci" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions" target="_blank" rel="noopener">
+        <span class="bt-h">CI/CD with real gates</span>
+        <ul class="bt-checks"><li>Lint</li><li>Unit tests with coverage</li><li>Spark tests</li><li>Simulator smoke run</li><li>QA passed, required on main</li></ul>
+        <p>Dev, QA, UAT and prod, like a client project.</p>
+      </a>
+      <a class="bt b-medal" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/streaming" target="_blank" rel="noopener">
+        <span class="bt-h">Medallion lakehouse</span>
+        <div class="bt-flow"><span class="br">Bronze</span><i></i><span class="sv">Silver</span><i></i><span class="gd">Gold</span></div>
+        <p>Spark and Delta Lake: raw history, clean deduped rows, then walk sessions, alerts and servo health.</p>
+      </a>
+      <a class="bt b-twin" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/TWIN.md" target="_blank" rel="noopener">
+        <span class="bt-h">Digital twin</span>
+        <div class="bt-tags"><span>MuJoCo physics</span><span>RL walking policy</span><span>ONNX</span></div>
+        <p>A simulated Duckomo™ streams the exact frame format the real robot will.</p>
+      </a>
+      <a class="bt b-ops" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
+        <span class="bt-h">Hourly operations</span>
+        <div class="bt-big"><b>24</b><span>runs a day,<br>results public</span></div>
+      </a>
+      <a class="bt b-oss" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">
+        <span class="bt-h">Open source</span>
+        <div class="bt-big"><b>MIT</b><span>licensed code<br>on GitHub</span></div>
+      </a>
+    </div>
   </section>
 
   <section class="sec" id="newsletter" aria-labelledby="newsletter-h">
@@ -880,6 +1052,16 @@
       <li class="next"><span class="when">Next</span><b>First real steps</b><p>The real robot streams into the same pipeline.</p></li>
       <li class="next"><span class="when">Next</span><b>Silver, Gold and a live dashboard</b><p>Clean, modeled data and a live Power BI view.</p></li>
     </ol>
+  </section>
+
+  <section class="endcta" aria-labelledby="end-h">
+    <h2 id="end-h">Follow along as the <em>real duck</em> goes live</h2>
+    <p>New clips, weekly build notes and every pipeline run, out in the open.</p>
+    <div class="end-actions">
+      <a class="cta" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
+      <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">Star on GitHub</a>
+      <a class="ghost" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
   </section>
 
   <nav aria-label="Duckomo on social media">
@@ -1176,7 +1358,7 @@
   sheet.addEventListener('click',function(e){ if(e.target.closest('a')) setSheet(false) });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ setSheet(false); burger.focus() } });
   window.addEventListener('resize',function(){ if(window.innerWidth>920&&!sheet.hidden) setSheet(false) });
-  var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','newsletter','journey'];
+  var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','stack','newsletter','journey'];
   function mark(id){ links.forEach(function(a){ var on=a.dataset.s===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }) }
   if('IntersectionObserver' in window){
     var vis={};
@@ -1187,6 +1369,49 @@
   var pill=document.getElementById('mc-pill');
   function syncLive(){ if(!pill) return; var c=pill.className, ok=/\bok\b/.test(c), bad=/\bbad\b/.test(c); live.className='nav-live'+(ok?' ok':bad?' bad':''); live.querySelector('span').textContent=bad?'Check':'Live'; live.title=ok?'Last hourly pipeline run passed every gate':bad?'Last pipeline run needs a look':'Live pipeline status' }
   if(pill){ syncLive(); new MutationObserver(syncLive).observe(pill,{attributes:true,attributeFilter:['class']}) }
+})();
+(function(){
+  // announcement bar
+  var ann=document.getElementById('ann'), key='duckomo-ann-2';
+  try{ if(localStorage.getItem(key)) ann.classList.add('gone') }catch(e){}
+  if(!ann.classList.contains('gone')) document.body.classList.add('has-ann');
+  document.getElementById('ann-x').addEventListener('click',function(){ ann.classList.add('gone'); document.body.classList.remove('has-ann'); try{localStorage.setItem(key,'1')}catch(e){} });
+  // proof numbers and bento meter from the live run
+  fetch('https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/status.json?t='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(s){
+    if(!s||!s.run) return;
+    function big(id,a,b){var e=document.getElementById(id); if(!e) return; e.textContent=a; if(b){var sm=document.createElement('small'); sm.textContent=b; e.appendChild(sm)}}
+    if(s.run.frames) big('pc-frames',Number(s.run.frames).toLocaleString('en-US'));
+    var q=s.quality&&s.quality.pass_rate; if(q!=null){ big('pc-pass',q.toFixed(1),'%'); var m=document.getElementById('bt-q'); if(m) m.style.setProperty('--w',q+'%'); var v=document.getElementById('bt-qv'); if(v) v.textContent=Math.round(q)+'%' }
+    if(s.run.gates_total) big('pc-gates',String(s.run.gates_passed),'/'+s.run.gates_total);
+    var e=s.engineering||{}; if(e.merged_prs_7d!=null) big('pc-prs',String(e.merged_prs_7d));
+  }).catch(function(){});
+  // how it works, three steps that advance on their own
+  var steps=[
+    {t:'Duckomo™ walks with a trained AI policy, in simulation today and on the real robot soon. Every control tick becomes one JSON frame: joints, servo temperatures, balance and falls.', n:[0]},
+    {t:'The edge publisher wraps each frame in an envelope with a sequence number and time, then streams it into Microsoft Fabric: Eventstream, Eventhouse for live KQL, and a Bronze lakehouse.', n:[1,2,3]},
+    {t:'Spark checks every frame against the data contract, quarantines the bad ones, dedupes into Silver and builds Gold walk sessions and alerts for the dashboard. The whole path is tested every hour.', n:[4,5]}
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.how-tabs button')), txt=document.getElementById('how-txt'), pf=document.getElementById('pf');
+  var nodes=pf?[].slice.call(pf.querySelectorAll('.pf-node')):[], cur=0, timer=null, MS=6500, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false, manual=false;
+  document.documentElement.style.setProperty('--how-ms',MS+'ms');
+  function show(i){
+    cur=i; txt.textContent=steps[i].t;
+    tabs.forEach(function(b,j){ b.setAttribute('aria-selected',String(j===i)); b.classList.remove('run'); b.classList.toggle('done',j<i&&!manual); });
+    void tabs[i].offsetWidth; if(!manual&&!reduce&&seen) tabs[i].classList.add('run');
+    if(pf){ pf.classList.add('how-on'); nodes.forEach(function(n,k){ n.classList.toggle('how-hl',steps[i].n.indexOf(k)>-1) }) }
+    clearTimeout(timer); if(!manual&&!reduce&&seen) timer=setTimeout(function(){ show((cur+1)%steps.length) },MS);
+  }
+  tabs.forEach(function(b,j){ b.addEventListener('click',function(){ manual=true; show(j) }) });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!seen){ seen=true; show(cur) } else if(!v){ seen=false; clearTimeout(timer); tabs.forEach(function(b){b.classList.remove('run')}) } },{threshold:.35}).observe(document.getElementById('pipeline')) }
+  show(0);
+  // gentle reveal on scroll
+  var rv=[].slice.call(document.querySelectorAll('.sec, .proof, .endcta'));
+  if('IntersectionObserver' in window&&!reduce){
+    document.documentElement.classList.add('js');
+    rv.forEach(function(el){ el.classList.add('rv') });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }) },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rv.forEach(function(el){ io.observe(el) });
+  } else { document.body.classList.add('no-rv') }
 })();
 </script>
 </body>
