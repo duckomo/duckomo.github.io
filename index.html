@@ -777,6 +777,14 @@
   .fab-foot { margin-top: 10px; font-size: .76rem; color: var(--muted); }
   .fab-t em { overflow-wrap: anywhere; }
   @media (max-width: 720px) { .fab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fab .ov-sh { flex-wrap: wrap; gap: 8px; } .fab-pill { white-space: nowrap; } .fab-t { padding: 12px; } .fab-t b { font-size: 1.1rem; } }
+  .vd-views i { display: none; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; margin-right: 6px; vertical-align: middle; box-shadow: 0 0 8px #ff4d4d; animation: pulse 1.6s infinite; }
+  .vd-views.live i { display: inline-block; }
+  .vd-views b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .vd-views.bump b { animation: vdbump .6s ease; }
+  @keyframes vdbump { 40% { color: #5EEAD4; } }
+  .vd-livenote { margin-top: 12px; font-size: .76rem; color: var(--muted); }
+  .vd-livenote i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; margin-right: 6px; }
+  @media (prefers-reduced-motion: reduce) { .vd-views i { animation: none; } .vd-views.bump b { animation: none; } }
 </style>
 </head>
 <body>
@@ -861,6 +869,7 @@
     </div>
     <div class="vd-shelf" id="vd-shelf"></div>
     <p class="vd-empty" id="vd-empty" hidden>No videos with this tag yet. The real duck's first clips land here soon.</p>
+    <p class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube and refresh every minute.</p>
   </section>
 
   <dialog class="vd-modal" id="vd-modal" aria-label="Video player">
@@ -1319,12 +1328,12 @@ RobotState(1h)
   function render(list){
     shelf.innerHTML='';
     list.forEach(function(v){
-      var b=document.createElement('button'); b.className='vd-card'; b.type='button'; b.dataset.tags=(v.tags||[]).join(' '); b.setAttribute('aria-label','Play '+v.title);
+      var b=document.createElement('button'); b.className='vd-card'; b.type='button'; b.dataset.id=v.id||''; b.dataset.tags=(v.tags||[]).join(' '); b.setAttribute('aria-label','Play '+v.title);
       var th=document.createElement('div'); th.className='vd-th';
       var img=document.createElement('img'); img.loading='lazy'; img.alt=''; img.src=v.thumb; th.appendChild(img);
       var pl=document.createElement('span'); pl.className='vd-play'; th.appendChild(pl);
       var k=document.createElement('span'); k.className='vd-kind'; k.textContent=v.local?'Launch':(v.short?'Short':'Video'); th.appendChild(k);
-      if(v.views!=null){var vw=document.createElement('span'); vw.className='vd-views'; vw.textContent=Number(v.views).toLocaleString('en-US')+' views'; th.appendChild(vw)}
+      var vw=document.createElement('span'); vw.className='vd-views'; vw.dataset.n=v.views!=null?v.views:''; vw.innerHTML='<i></i><b></b> views'; vw.querySelector('b').textContent=v.views!=null?Number(v.views).toLocaleString('en-US'):''; if(v.views==null) vw.hidden=true; th.appendChild(vw);
       var t=document.createElement('span'); t.className='vd-t'; t.textContent=v.title;
       var m=document.createElement('span'); m.className='vd-m'; m.textContent=fmtDate(v.published);
       (v.tags||[]).forEach(function(tg){var s=document.createElement('span'); s.className='vd-tag '+tg; s.textContent=LABEL[tg]||tg; m.appendChild(s)});
@@ -1333,6 +1342,31 @@ RobotState(1h)
       shelf.appendChild(b);
     });
     filter(current);
+    liveViews();
+  }
+  // current view counts straight from YouTube (browser key locked to duckomo.com and the YouTube Data API)
+  var YT_KEY='AIzaSyDAi6yrT7ExFJx9fVOMe-dR-BTRuZRr1hE', liveTimer=null, reduceMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countTo(el,to){
+    var b=el.querySelector('b'), from=Number(el.dataset.n); el.dataset.n=to; el.hidden=false;
+    if(reduceMo||!isFinite(from)||from>=to){ b.textContent=to.toLocaleString('en-US'); return }
+    var t0=performance.now(), d=900;
+    (function step(t){ var k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,3); b.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US'); if(k<1) requestAnimationFrame(step) })(t0);
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  }
+  function liveViews(){
+    var cards=[].slice.call(shelf.querySelectorAll('.vd-card')).filter(function(c){return c.dataset.id});
+    if(!cards.length) return;
+    var ids=cards.map(function(c){return c.dataset.id}).slice(0,50).join(',');
+    fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics&id='+encodeURIComponent(ids)+'&key='+YT_KEY).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.items) return;
+      d.items.forEach(function(it){
+        var n=Number(it.statistics&&it.statistics.viewCount); if(!isFinite(n)) return;
+        cards.forEach(function(c){ if(c.dataset.id===it.id){ var el=c.querySelector('.vd-views'); el.classList.add('live'); el.title='Live from YouTube'; countTo(el,n) } });
+      });
+      var note=document.getElementById('vd-livenote'); if(note) note.hidden=false;
+    }).catch(function(){});
+    clearInterval(liveTimer);
+    liveTimer=setInterval(function(){ if(!document.hidden) liveViews() },60000);
   }
   var current='all';
   function filter(f){
