@@ -761,6 +761,22 @@
     .how-tabs button.run .how-bar i { animation: none; width: 100%; }
     .bt-meters > div > i > i { transition: none; }
   }
+  .fab .ov-sh small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .fab-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: .76rem; font-weight: 600; border: 1px solid var(--line); color: var(--muted); }
+  .fab-pill i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .fab-pill.live { color: #5BE49B; border-color: rgba(91,228,155,.45); } .fab-pill.live i { box-shadow: 0 0 8px #5BE49B; animation: pulse 1.2s infinite; }
+  .fab-pill.recent { color: #5EEAD4; border-color: rgba(94,234,212,.45); }
+  .fab-pill.idle { color: var(--yellow); border-color: rgba(255,196,30,.45); }
+  .fab-pill.bad { color: #FB7185; border-color: rgba(251,113,133,.45); }
+  .fab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .fab-t { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); text-align: left; }
+  .fab-t span { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-lt); font-weight: 600; }
+  .fab-t b { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fab-t b.ok { color: #5BE49B; } .fab-t b.warn { color: var(--yellow); } .fab-t b.bad { color: #FB7185; }
+  .fab-t em { font-style: normal; font-size: .78rem; color: var(--muted); }
+  .fab-foot { margin-top: 10px; font-size: .76rem; color: var(--muted); }
+  .fab-t em { overflow-wrap: anywhere; }
+  @media (max-width: 720px) { .fab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fab .ov-sh { flex-wrap: wrap; gap: 8px; } .fab-pill { white-space: nowrap; } .fab-t { padding: 12px; } .fab-t b { font-size: 1.1rem; } }
 </style>
 </head>
 <body>
@@ -897,6 +913,19 @@
           <a class="ov-w" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener"><div class="ov-wh"><span>Frames caught per run</span><span class="ov-go" aria-hidden="true">↗</span></div><div class="ov-wb"><b id="t-flag">--</b><em class="ov-d" id="t-flag-d"></em><svg viewBox="0 0 150 56" preserveAspectRatio="none" aria-hidden="true"><path id="t-flag-p" class="pv"/><path id="t-flag-c" class="cu o"/></svg></div><div class="ov-wf"><span id="t-flag-f">average, last 24 runs</span><span class="ov-lg"><i class="pv"></i>previous 24 <i class="cu o"></i>last 24</span></div></a>
           <a class="ov-w" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener"><div class="ov-wh"><span>Frames per second</span><span class="ov-go" aria-hidden="true">↗</span></div><div class="ov-wb"><b id="t-fps">--</b><em class="ov-d" id="t-fps-d"></em><svg viewBox="0 0 150 56" preserveAspectRatio="none" aria-hidden="true"><path id="t-fps-p" class="pv"/><path id="t-fps-c" class="cu g"/></svg></div><div class="ov-wf"><span id="t-fps-f">average, last 24 runs</span><span class="ov-lg"><i class="pv"></i>previous 24 <i class="cu g"></i>last 24</span></div></a>
         </div>
+      </div>
+
+      <div class="ov-sec fab" id="fab" hidden>
+        <div class="ov-sh"><span>Microsoft Fabric <small>the real workspace, read every hour</small></span><span class="fab-pill" id="fab-pill"><i></i><span id="fab-pill-t">--</span></span></div>
+        <div class="fab-grid">
+          <div class="fab-t"><span>Eventstream</span><b id="fab-last">--</b><em id="fab-last-s">last event received</em></div>
+          <div class="fab-t"><span>Eventhouse</span><b id="fab-total">--</b><em id="fab-total-s">rows in robot_telemetry_raw</em></div>
+          <div class="fab-t"><span>Quality, last 24 h</span><b id="fab-q">--</b><em id="fab-q-s">frames passing the contract</em></div>
+          <div class="fab-t"><span>Alerts, last 24 h</span><b id="fab-a">--</b><em id="fab-a-s">alert minutes</em></div>
+          <div class="fab-t"><span>Silver and Gold</span><b id="fab-nb">--</b><em id="fab-nb-s">notebook run</em></div>
+          <div class="fab-t"><span>Capacity</span><b id="fab-cap">--</b><em id="fab-cap-s">Fabric compute</em></div>
+        </div>
+        <p class="fab-foot" id="fab-foot"></p>
       </div>
 
       <div class="ov-sec">
@@ -1088,15 +1117,12 @@ RobotState(1h)
   fetch('/status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d) return;
     ['twin','pipeline','robot'].forEach(function(k){
-      var x=d[k]; if(!x) return;
-      var v=document.querySelector('[data-v="'+k+'"]'), s=document.querySelector('[data-s="'+k+'"]');
+      var x=d[k]; if(!x) return; if(k==='pipeline'&&window.__fab) return;
+      var v=document.querySelector('#status [data-v="'+k+'"]'), s=document.querySelector('#status [data-s="'+k+'"]');
       if(v&&x.label) v.textContent=x.label;
       if(s&&x.state){ s.querySelector('span').textContent=x.state; s.className='s '+(x.ok?'ok':'wait'); }
     });
-    if(d.updated){
-      var dt=new Date(d.updated+'T12:00:00');
-      if(!isNaN(dt)) document.getElementById('status-upd').textContent='Status updated '+dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    }
+    // the line under the rows is written by heroLive() from the hourly run
     var t=document.getElementById('status');
     if(t) t.setAttribute('aria-label','Pipeline status: twin '+(d.twin&&d.twin.state||'')+', pipeline '+(d.pipeline&&d.pipeline.state||'')+', robot '+(d.robot&&d.robot.state||''));
   }).catch(function(){});
@@ -1411,6 +1437,48 @@ RobotState(1h)
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }) },{rootMargin:'0px 0px -8% 0px',threshold:.08});
     rv.forEach(function(el){ io.observe(el) });
   } else { document.body.classList.add('no-rv') }
+})();
+(function(){
+  var URL='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/fabric.json';
+  function ago(m){ if(m==null) return '--'; if(m<1) return 'just now'; if(m<60) return m+' min ago'; var h=Math.round(m/60); if(h<48) return h+' h ago'; return Math.round(h/24)+' days ago'; }
+  function set(id,t,c){ var e=document.getElementById(id); if(!e) return; e.textContent=t; if(c!==undefined) e.className=c; }
+  function num(n){ return n==null?'--':Number(n).toLocaleString('en-US'); }
+  function load(){
+    fetch(URL+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(f){
+      if(!f||!f.configured||!f.stream) return;
+      var s=f.stream, stale=!!f.stale_since, paused=f.capacity==='paused';
+      var st=paused?'paused':s.state;
+      var pillTxt={live:'Streaming now',recent:'Streamed '+ago(s.minutes_since),idle:'Idle, last event '+ago(s.minutes_since),no_data:'No data yet',paused:'Capacity paused'}[st]||st;
+      var pill=document.getElementById('fab-pill'); pill.className='fab-pill '+({live:'live',recent:'recent',idle:'idle',paused:'bad',no_data:'idle'}[st]||'');
+      set('fab-pill-t',pillTxt);
+      set('fab-last',s.state==='live'?'Streaming':ago(s.minutes_since),s.state==='live'?'ok':(s.state==='recent'?'':'warn'));
+      set('fab-last-s',num(s.events_1h)+' events last hour, '+num(s.events_24h)+' last 24 h');
+      set('fab-total',num(s.total));
+      var q=f.quality_24h;
+      if(q&&q.frames_24h){ set('fab-q',q.pass_rate+'%',q.pass_rate>=95?'ok':'warn'); set('fab-q-s',num(q.valid_24h)+' of '+num(q.frames_24h)+' frames valid'); }
+      else { set('fab-q','--'); set('fab-q-s','no frames in the last 24 h'); }
+      var a=f.alerts_24h;
+      if(a){ var tot=a.fall+a.tilt+a.overheat+a.low_voltage; set('fab-a',String(tot),tot?'warn':'ok'); set('fab-a-s','fall '+a.fall+', tilt '+a.tilt+', overheat '+a.overheat+', low voltage '+a.low_voltage); }
+      var nb=f.lakehouse||{};
+      var nbt={passed:'Passed',failed:'Failed',running:'Running',never_run:'Not run yet',not_scheduled:'Not scheduled yet'}[nb.state]||'--';
+      set('fab-nb',nbt,nb.state==='passed'?'ok':(nb.state==='failed'?'bad':'warn'));
+      set('fab-nb-s',nb.last_run?'last run '+ago(Math.round((Date.now()-new Date(nb.last_run))/60000)):'nb_duckomo_medallion');
+      var capt={running:'Running',paused:'Paused',unknown:'Running'}[f.capacity]||'--';
+      set('fab-cap',capt,f.capacity==='paused'?'bad':'ok');
+      var it=f.items||{}; set('fab-cap-s',(it.eventstreams||0)+' eventstream, '+(it.eventhouses||0)+' eventhouse, '+(it.dashboards||0)+' dashboard, '+(it.activators||0)+' activator');
+      var upd=f.updated?Math.round((Date.now()-new Date(f.updated))/60000):null;
+      set('fab-foot',(stale?'Fabric could not be reached on the last check, showing values from '+ago(Math.round((Date.now()-new Date(f.stale_since))/60000))+'. ':'')+'Read from the Duckomo™ Fabric workspace '+ago(upd)+' with a read only identity.');
+      document.getElementById('fab').hidden=false;
+      // hero pipeline row follows the real stream
+      window.__fab=true;
+      var hs=document.querySelector('#status [data-s="pipeline"]');
+      if(hs){
+        var ht={live:'STREAMING',recent:'LIVE '+ago(s.minutes_since).toUpperCase(),idle:'IDLE',no_data:'NO DATA YET',paused:'PAUSED'}[st]||'LIVE';
+        hs.querySelector('span').textContent=ht; hs.className='s '+((st==='live'||st==='recent')?'ok':'wait');
+      }
+    }).catch(function(){});
+  }
+  load(); setInterval(load,300000);
 })();
 </script>
 </body>
