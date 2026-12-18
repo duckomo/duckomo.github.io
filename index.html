@@ -846,6 +846,23 @@
   .sh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .sh-chips span { font-size: .68rem; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--muted); }
   @media (max-width: 920px) { .ov-side { grid-template-rows: none; } .ov-main .ov-cards { flex: none; } }
+  .vd-bar { justify-content: center; }
+  .vd-chips { padding: 4px; gap: 2px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .vd-chips button { border-color: transparent; background: none; padding: 7px 16px; }
+  .vd-chips button[aria-selected="true"] { background: var(--teal); border-color: transparent; }
+  .vd-chips button:hover { border-color: transparent; background: rgba(255,255,255,.06); }
+  .vd-chips button[aria-selected="true"]:hover { background: var(--teal); }
+  .vd-foot { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+  .vd-foot .vd-livenote { margin: 0; }
+  .vd-sub { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,196,30,.4); background: rgba(255,196,30,.08); color: var(--yellow); font-size: .8rem; font-weight: 600; text-decoration: none; transition: background .2s; }
+  .vd-sub:hover { background: rgba(255,196,30,.16); text-decoration: none; }
+  .vd-sub svg { width: 16px; height: 16px; }
+  .vd-chips { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .vd-chips button { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .vd-chips button { padding: 6px 12px; font-size: .76rem; }
+    .vd-shelf { width: 100%; grid-auto-columns: calc(50% - 7px); }
+  }
 </style>
 </head>
 <body>
@@ -926,11 +943,13 @@
         <button role="tab" aria-selected="false" data-f="real">Real duck</button>
         <button role="tab" aria-selected="false" data-f="pipeline">Pipeline</button>
       </div>
-      <a class="vd-sub" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
     </div>
     <div class="vd-shelf" id="vd-shelf"></div>
     <p class="vd-empty" id="vd-empty" hidden>No videos with this tag yet. The real duck's first clips land here soon.</p>
-    <p class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube and refresh every minute.</p>
+    <div class="vd-foot">
+      <span class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube</span>
+      <a class="vd-sub" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Subscribe on YouTube</a>
+    </div>
   </section>
 
   <dialog class="vd-modal" id="vd-modal" aria-label="Video player">
