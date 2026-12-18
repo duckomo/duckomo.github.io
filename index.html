@@ -940,6 +940,30 @@
   .ab-kicker { font-size: 1.05rem; letter-spacing: .06em; }
   #about { scroll-margin-top: 104px; }
   @media (max-width: 720px) { .ab-kicker { font-size: .92rem; } }
+  /* ===== floating glass menu bar ===== */
+  .nav-in { max-width: 1240px; transition: margin .35s, border-radius .35s, background .35s, box-shadow .35s, border-color .35s, height .35s; border: 1px solid transparent; }
+  .nav.solid { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; box-shadow: none; }
+  .nav.solid .nav-in { margin-top: 10px; height: 58px; border-radius: 20px; background: rgba(16,13,28,.72); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border-color: rgba(255,255,255,.1); box-shadow: 0 18px 40px -18px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06); max-width: 1200px; }
+  .nav-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: none; color: inherit; -webkit-text-fill-color: initial; }
+  .nav-duck { width: 30px; height: 26px; flex: none; transition: transform .3s; }
+  .nav-brand:hover .nav-duck { transform: rotate(-8deg) translateY(-1px); }
+  .nav-word { font-weight: 800; letter-spacing: .08em; background: linear-gradient(100deg, var(--teal), var(--teal-lt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { position: relative; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }
+  .nav-links a { z-index: 1; white-space: nowrap; border-radius: 999px; padding: 7px 14px; color: rgba(255,255,255,.78); }
+  .nav-links a:hover { background: none; color: #fff; }
+  .nav-links a::after { display: none; }
+  .nav-links a.on { color: #fff; }
+  .nav-ind { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 999px; background: linear-gradient(100deg, rgba(15,165,151,.55), rgba(94,234,212,.35)); box-shadow: 0 0 18px -4px rgba(94,234,212,.7), inset 0 1px 0 rgba(255,255,255,.18); opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .25s; pointer-events: none; }
+  .nav-right, .nav-live, .nav-code, .nav-sub { white-space: nowrap; }
+  .nav-live.ok { background: rgba(52,211,153,.08); }
+  @media (max-width: 1240px) { .nav-code { display: none; } }
+  @media (max-width: 1100px) {
+    .nav-links, .nav-code, .nav-right > .nav-sub { display: none; }
+    .nav-burger { display: inline-flex; }
+    .nav-right { margin-left: auto; }
+  }
+  @media (max-width: 720px) { .nav.solid .nav-in { margin: 8px 8px 0; height: 56px; border-radius: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .nav-ind, .nav-in { transition: none; } }
 </style>
 </head>
 <body>
@@ -951,8 +975,9 @@
     <button class="ann-x" id="ann-x" aria-label="Dismiss announcement">×</button>
   </div>
   <div class="nav-in">
-    <a class="nav-brand" href="#top" aria-label="Duckomo, back to top">DUCKOMO<sup>™</sup></a>
+    <a class="nav-brand" href="#top" aria-label="Duckomo, back to top"><svg class="nav-duck" viewBox="0 0 40 34" aria-hidden="true"><path d="M7 16a13 13 0 0 1 26 0" fill="none" stroke="#0FA597" stroke-width="3" stroke-linecap="round"/><rect x="8" y="5" width="24" height="24" rx="10" fill="#F5C518"/><rect x="12.5" y="10" width="15" height="12" rx="4.5" fill="#15131b"/><circle cx="20" cy="16" r="2.6" fill="#5EEAD4"/><rect x="3.5" y="12" width="6" height="10" rx="3" fill="#0FA597"/><rect x="30.5" y="12" width="6" height="10" rx="3" fill="#0FA597"/></svg><span class="nav-word">DUCKOMO<sup>™</sup></span></a>
     <nav class="nav-links" aria-label="Sections">
+      <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
       <a href="#videos" data-s="videos">Watch</a>
       <a href="#mission" data-s="mission">Mission control</a>
       <a href="#pipeline" data-s="pipeline">How it works</a>
@@ -1637,7 +1662,7 @@ RobotState(1h)
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ setSheet(false); burger.focus() } });
   window.addEventListener('resize',function(){ if(window.innerWidth>920&&!sheet.hidden) setSheet(false) });
   var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','stack','newsletter','journey','about'];
-  function mark(id){ links.forEach(function(a){ var on=a.dataset.s===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }) }
+  function mark(id){ links.forEach(function(a){ var on=a.dataset.s===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }); if(window.__navInd) window.__navInd() }
   if('IntersectionObserver' in window){
     var vis={};
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ vis[e.target.id]=e.isIntersecting?e.intersectionRatio:0 });
@@ -1789,6 +1814,18 @@ RobotState(1h)
   layout(0);
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ if(es[0].isIntersecting) walk() },{threshold:.5}).observe(jt) } else walk();
   addEventListener('resize',function(){ if(walked){ jt.querySelectorAll('.jt-fill,.jt-duck').forEach(function(e){e.style.transition='none'}); layout(now); } });
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.querySelector('.nav-links'), ind=document.getElementById('nav-ind'); if(!wrap||!ind) return;
+  var hov=null;
+  function to(a){ if(!a||!a.offsetWidth){ ind.style.opacity=0; return } ind.style.opacity=1; ind.style.width=a.offsetWidth+'px'; ind.style.transform='translateX('+a.offsetLeft+'px)'; }
+  function sync(){ to(hov||wrap.querySelector('a.on')); }
+  window.__navInd=sync;
+  wrap.querySelectorAll('a').forEach(function(a){ a.addEventListener('mouseenter',function(){ hov=a; sync() }); a.addEventListener('focus',function(){ hov=a; sync() }); a.addEventListener('blur',function(){ hov=null; sync() }) });
+  wrap.addEventListener('mouseleave',function(){ hov=null; sync() });
+  addEventListener('resize',sync); addEventListener('load',sync); sync();
 })();
 </script>
 <script data-goatcounter="https://duckomo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
