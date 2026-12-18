@@ -937,6 +937,9 @@
     .ab-mono span { font-size: 2.8rem; }
     .ab-duck { right: 0; }
   }
+  .ab-kicker { font-size: 1.05rem; letter-spacing: .06em; }
+  #about { scroll-margin-top: 104px; }
+  @media (max-width: 720px) { .ab-kicker { font-size: .92rem; } }
 </style>
 </head>
 <body>
@@ -955,6 +958,7 @@
       <a href="#pipeline" data-s="pipeline">How it works</a>
       <a href="#stack" data-s="stack">Under the hood</a>
       <a href="#newsletter" data-s="newsletter">Newsletter</a>
+      <a href="#about" data-s="about">About</a>
     </nav>
     <div class="nav-right">
       <a class="nav-live" id="nav-live" href="#mission" title="Live pipeline status"><i></i><span>Live</span></a>
@@ -970,6 +974,7 @@
     <a href="#stack" data-s="stack">Under the hood</a>
     <a href="#newsletter" data-s="newsletter">Newsletter</a>
     <a href="#journey" data-s="journey">Journey</a>
+    <a href="#about" data-s="about">About</a>
     <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code ↗</a>
     <a class="nav-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
   </div>
@@ -1636,7 +1641,7 @@ RobotState(1h)
   sheet.addEventListener('click',function(e){ if(e.target.closest('a')) setSheet(false) });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ setSheet(false); burger.focus() } });
   window.addEventListener('resize',function(){ if(window.innerWidth>920&&!sheet.hidden) setSheet(false) });
-  var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','stack','newsletter','journey'];
+  var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','stack','newsletter','journey','about'];
   function mark(id){ links.forEach(function(a){ var on=a.dataset.s===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }) }
   if('IntersectionObserver' in window){
     var vis={};
