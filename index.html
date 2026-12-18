@@ -467,7 +467,7 @@
   .skip:focus { top: 12px; }
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, box-shadow .3s, border-color .3s; border-bottom: 1px solid transparent; }
   .nav.solid { background: rgba(13,11,22,.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); box-shadow: 0 10px 30px -20px rgba(0,0,0,.8); }
-  .nav.hide { transform: translateY(-100%); }
+
   .nav-in { max-width: 1120px; margin: 0 auto; height: 64px; padding: 0 20px; display: flex; align-items: center; gap: 20px; }
   .nav-brand { font-weight: 800; font-size: 1.05rem; letter-spacing: .08em; text-decoration: none; background: linear-gradient(100deg, var(--teal-deep), var(--teal) 45%, var(--teal-lt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .nav-brand sup { font-size: .55em; color: var(--teal-lt); -webkit-text-fill-color: var(--teal-lt); }
@@ -1345,7 +1345,6 @@ RobotState(1h)
   function onScroll(){
     var y=window.scrollY;
     nav.classList.toggle('solid', y>40);
-    if(!document.body.classList.contains('nav-open')) nav.classList.toggle('hide', y>lastY && y>320);
     lastY=y; ticking=false;
   }
   window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll) } },{passive:true});
