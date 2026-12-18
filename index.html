@@ -133,7 +133,7 @@
     flex: 1;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
-    padding: 64px 20px 24px;
+    padding: 96px 20px 24px;
   }
   .badge {
     display: inline-flex; align-items: center; gap: 10px;
@@ -210,8 +210,8 @@
     max-width: 580px; margin-top: 30px;
     font-size: 1rem; line-height: 1.75; color: var(--muted);
   }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
-  nav a {
+  nav:not(.nav-links) { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+  nav:not(.nav-links) a {
     text-decoration: none; color: var(--text);
     background: var(--glass); border: 1px solid var(--line);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -219,9 +219,9 @@
     font-weight: 500; font-size: .92rem;
     transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
   }
-  nav a { display: inline-flex; align-items: center; gap: 8px; }
-  nav a svg { width: 16px; height: 16px; flex: none; }
-  nav a:hover, nav a:focus-visible {
+  nav:not(.nav-links) a { display: inline-flex; align-items: center; gap: 8px; }
+  nav:not(.nav-links) a svg { width: 16px; height: 16px; flex: none; }
+  nav:not(.nav-links) a:hover, nav:not(.nav-links) a:focus-visible {
     background: linear-gradient(100deg, var(--teal), var(--teal-lt));
     color: #06201d; border-color: transparent;
     transform: translateY(-2px); outline: none;
@@ -460,6 +460,52 @@
   @media (max-width: 860px) { .nl { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .nl-hero { grid-template-columns: 1fr; } .nl-cover { min-height: 170px; } .vd-shelf { grid-auto-columns: 62vw; } }
 
+  /* top menu bar */
+  html { scroll-behavior: smooth; }
+  .sec { scroll-margin-top: 84px; }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: var(--teal); color: #fff; font-weight: 600; text-decoration: none; transition: top .2s; }
+  .skip:focus { top: 12px; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, box-shadow .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .nav.solid { background: rgba(13,11,22,.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); box-shadow: 0 10px 30px -20px rgba(0,0,0,.8); }
+  .nav.hide { transform: translateY(-100%); }
+  .nav-in { max-width: 1120px; margin: 0 auto; height: 64px; padding: 0 20px; display: flex; align-items: center; gap: 20px; }
+  .nav-brand { font-weight: 800; font-size: 1.05rem; letter-spacing: .08em; text-decoration: none; background: linear-gradient(100deg, var(--teal-deep), var(--teal) 45%, var(--teal-lt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-brand sup { font-size: .55em; color: var(--teal-lt); -webkit-text-fill-color: var(--teal-lt); }
+  .nav-links { display: flex; gap: 4px; margin: 0 auto; }
+  .nav-links a { position: relative; padding: 8px 12px; border-radius: 10px; font-size: .86rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s, background .2s; }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+  .nav-links a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--teal-lt); transform: scaleX(0); transition: transform .3s; }
+  .nav-links a.on { color: var(--text); }
+  .nav-links a.on::after { transform: scaleX(1); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-live { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); text-decoration: none; }
+  .nav-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .nav-live.ok { color: #A7F3D0; border-color: rgba(94,234,212,.4); } .nav-live.ok i { background: #34D399; animation: navpulse 1.8s infinite; }
+  .nav-live.bad { color: #FECDD3; border-color: rgba(251,113,133,.45); } .nav-live.bad i { background: #FB7185; }
+  @keyframes navpulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 70% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+  .nav-code { font-size: .84rem; font-weight: 500; color: var(--text); text-decoration: none; padding: 8px 10px; border-radius: 10px; }
+  .nav-code:hover { background: rgba(255,255,255,.06); }
+  .nav-sub { font-size: .84rem; font-weight: 600; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 999px; background: linear-gradient(100deg, var(--teal), var(--teal-lt)); box-shadow: 0 8px 22px -10px rgba(15,165,151,.9); transition: transform .2s; }
+  .nav-sub:hover { transform: translateY(-1px); }
+  .nav-burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.05); cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+  .nav-burger span { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .3s, opacity .3s; }
+  .nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-sheet { position: fixed; inset: 64px 0 0; background: rgba(13,11,22,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 18px 22px 30px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+  .nav-sheet[hidden] { display: none; }
+  .nav-sheet a { padding: 15px 6px; font-size: 1.15rem; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .nav-sheet a.on { color: var(--teal-lt); }
+  .nav-sheet a.nav-sub { margin-top: 18px; border: 0; text-align: center; font-size: 1rem; padding: 14px; }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .nav { background: rgba(13,11,22,.97); }
+  @media (max-width: 920px) {
+    .nav-links, .nav-code, .nav-right > .nav-sub { display: none; }
+    .nav-burger { display: inline-flex; }
+    .nav-right { margin-left: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav, .nav-links a::after { transition: none; } .nav-live.ok i { animation: none; } }
+
   /* status updated line */
   .t-upd { grid-column: 1 / -1; margin-top: 2px; font-size: .72rem; color: var(--muted); opacity: .8; }
 
@@ -531,7 +577,35 @@
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
-<main>
+<a class="skip" href="#videos">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-brand" href="#top" aria-label="Duckomo, back to top">DUCKOMO<sup>™</sup></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#videos" data-s="videos">Watch</a>
+      <a href="#mission" data-s="mission">Mission control</a>
+      <a href="#pipeline" data-s="pipeline">Pipeline</a>
+      <a href="#newsletter" data-s="newsletter">Newsletter</a>
+      <a href="#journey" data-s="journey">Journey</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-live" id="nav-live" href="#mission" title="Live pipeline status"><i></i><span>Live</span></a>
+      <a class="nav-code" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code</a>
+      <a class="nav-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe</a>
+      <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <a href="#videos" data-s="videos">Watch</a>
+    <a href="#mission" data-s="mission">Mission control</a>
+    <a href="#pipeline" data-s="pipeline">Pipeline</a>
+    <a href="#newsletter" data-s="newsletter">Newsletter</a>
+    <a href="#journey" data-s="journey">Journey</a>
+    <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code ↗</a>
+    <a class="nav-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
+  </div>
+</header>
+<main id="top">
   <span class="badge"><span class="dot" aria-hidden="true"></span>Born December 10, 2026 · Open source</span>
 
   <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
@@ -1005,6 +1079,37 @@
     if(d.cadence) document.getElementById('nl-cad').textContent=d.cadence;
   }
   fetch('/newsletter.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(nl).catch(function(){});
+})();
+(function(){
+  var nav=document.getElementById('nav'), burger=document.getElementById('nav-burger'), sheet=document.getElementById('nav-sheet'), live=document.getElementById('nav-live');
+  var lastY=window.scrollY, ticking=false;
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('solid', y>40);
+    if(!document.body.classList.contains('nav-open')) nav.classList.toggle('hide', y>lastY && y>320);
+    lastY=y; ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll) } },{passive:true});
+  onScroll();
+  function setSheet(open){
+    sheet.hidden=!open; burger.setAttribute('aria-expanded',String(open)); burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.classList.toggle('nav-open',open); if(open) nav.classList.remove('hide');
+  }
+  burger.addEventListener('click',function(){ setSheet(sheet.hidden) });
+  sheet.addEventListener('click',function(e){ if(e.target.closest('a')) setSheet(false) });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ setSheet(false); burger.focus() } });
+  window.addEventListener('resize',function(){ if(window.innerWidth>920&&!sheet.hidden) setSheet(false) });
+  var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','newsletter','journey'];
+  function mark(id){ links.forEach(function(a){ var on=a.dataset.s===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }) }
+  if('IntersectionObserver' in window){
+    var vis={};
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ vis[e.target.id]=e.isIntersecting?e.intersectionRatio:0 });
+      var best=null,bv=0; ids.forEach(function(id){ if((vis[id]||0)>bv){ bv=vis[id]; best=id } }); mark(bv>0?best:null) },{rootMargin:'-80px 0px -45% 0px',threshold:[0,.1,.25,.5,.75,1]});
+    ids.forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el) });
+  }
+  var pill=document.getElementById('mc-pill');
+  function syncLive(){ if(!pill) return; var c=pill.className, ok=/\bok\b/.test(c), bad=/\bbad\b/.test(c); live.className='nav-live'+(ok?' ok':bad?' bad':''); live.querySelector('span').textContent=bad?'Check':'Live'; live.title=ok?'Last hourly pipeline run passed every gate':bad?'Last pipeline run needs a look':'Live pipeline status' }
+  if(pill){ syncLive(); new MutationObserver(syncLive).observe(pill,{attributes:true,attributeFilter:['class']}) }
 })();
 </script>
 </body>
