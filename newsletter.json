@@ -1,0 +1,21 @@
+{
+  "name": "Duckumentation",
+  "url": "https://www.linkedin.com/newsletters/7536956762021703681/",
+  "cadence": "Every Thursday on LinkedIn",
+  "issues": [
+    {
+      "n": 2,
+      "date": "2026-12-17",
+      "title": "Duckomo™ gets an envelope, a dashboard and a fall alarm",
+      "dek": "Why the robot's data needed an envelope, and what it unlocked this week: live queries, a real time dashboard, a fall alarm and a duck learning to get back up.",
+      "url": "https://www.linkedin.com/pulse/duckomo-gets-envelope-dashboard-fall-alarm-narendra-sykam-xymuf"
+    },
+    {
+      "n": 1,
+      "date": "2026-12-11",
+      "title": "Meet Duckomo™, the robot duck that streams into the Lakehouse",
+      "dek": "Why a duck, how the data flows, and where we waddle next.",
+      "url": "https://www.linkedin.com/pulse/meet-duckomo-robot-duck-streams-lakehouse-narendra-sykam-mtbvc"
+    }
+  ]
+}
