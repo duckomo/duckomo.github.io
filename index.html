@@ -852,6 +852,16 @@
     var t=document.getElementById('status');
     if(t) t.setAttribute('aria-label','Pipeline status: twin '+(d.twin&&d.twin.state||'')+', pipeline '+(d.pipeline&&d.pipeline.state||'')+', robot '+(d.robot&&d.robot.state||''));
   }).catch(function(){});
+  function heroLive(){
+    fetch('https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/status.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(s){
+      if(!s||!s.run) return;
+      var u=document.getElementById('status-upd'), mins=Math.round((Date.now()-new Date(s.updated))/60000);
+      var when=mins<2?'just now':mins<60?mins+' min ago':Math.round(mins/60)+' h ago';
+      u.textContent=(s.run.ok?'Last pipeline run passed '+s.run.gates_passed+' of '+s.run.gates_total+' gates':'Last pipeline run failed a gate')+' · '+when;
+      u.style.color=(s.run.ok&&mins<180)?'':'#FB7185';
+    }).catch(function(){});
+  }
+  heroLive(); setInterval(function(){ if(!document.hidden) heroLive() },300000);
 })();
 </script>
 <script>
