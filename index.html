@@ -889,7 +889,7 @@
   .jt { position: relative; max-width: 1120px; margin: 30px auto 0; padding-top: 74px; }
   .jt-line { position: absolute; height: 3px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 8px, transparent 8px 14px); }
   .jt-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-lt) 70%, var(--yellow)); box-shadow: 0 0 14px rgba(94,234,212,.5); transition: width 2.2s linear, height 2.2s linear; }
-  .jt-list { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; text-align: center; }
+  .jt-list { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; text-align: center; }
   .jt-list li { position: relative; }
   .jt-dot { position: relative; z-index: 1; display: block; width: 18px; height: 18px; margin: -9px auto 16px; border-radius: 50%; background: var(--bg, #0d0b14); border: 2px solid rgba(255,255,255,.3); box-sizing: border-box; }
   .jt-list .done .jt-dot { background: var(--teal); border-color: var(--teal-lt); box-shadow: 0 0 10px rgba(94,234,212,.5); }
@@ -1012,11 +1012,11 @@
       <p class="sub">THE ROBOT DUCK</p>
       <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
       <p class="about">Duckomo™ is my robot duck and the star of an open source data engineering project. Every step it takes becomes data, streamed in real time into Microsoft Fabric and checked by the same pipeline every hour.</p>
-      <div class="terminal" id="status" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot in transit">
+      <div class="terminal" id="status" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot home and being set up">
         <span class="k">twin</span><span class="v" data-v="twin">simulation</span><span class="s ok" data-s="twin"><i></i><span>WALKING</span></span>
         <span class="k">pipeline</span><span class="v" data-v="pipeline">Microsoft Fabric</span><span class="s ok" data-s="pipeline"><i></i><span>LIVE</span></span>
-        <span class="k">robot</span><span class="v" data-v="robot">real duck</span><span class="s wait" data-s="robot"><i></i><span>IN TRANSIT...</span></span>
-        <span class="t-upd" id="status-upd">Status updated December 13, 2026</span>
+        <span class="k">robot</span><span class="v" data-v="robot">real duck</span><span class="s ok" data-s="robot"><i></i><span>HOME!</span></span>
+        <span class="t-upd" id="status-upd">Status updated December 21, 2026</span>
       </div>
       <div class="actions">
         <a class="cta" href="#videos">Watch the build</a>
@@ -1281,10 +1281,11 @@ RobotState(1h)
         <li class="done"><span class="jt-dot"></span><span class="when">Dec 10, 2026</span><b>Launch day</b><p>Duckomo™ goes public with its launch video.</p></li>
         <li class="done"><span class="jt-dot"></span><span class="when">Done</span><b>Streaming into Fabric</b><p>Eventstream, Eventhouse and a Bronze lakehouse.</p></li>
         <li class="done"><span class="jt-dot"></span><span class="when">Done</span><b>Silver, Gold and a dashboard</b><p>Hourly Spark runs and a Fabric Real-Time Dashboard.</p></li>
-        <li class="now"><span class="jt-dot"></span><span class="when">Now</span><b>The real duck is on its way</b><p>Shipped on December 11.</p></li>
-        <li class="next"><span class="jt-dot"></span><span class="when">Next</span><b>First real steps</b><p>The real robot streams into the same pipeline.</p></li>
+        <li class="done"><span class="jt-dot"></span><span class="when">Dec 21, 2026</span><b>The real duck is home</b><p>Shipped December 11, home December 21.</p></li>
+        <li class="now"><span class="jt-dot"></span><span class="when">Now</span><b>First real steps</b><p>Unboxing, setup and calibration.</p></li>
+        <li class="next"><span class="jt-dot"></span><span class="when">Next</span><b>Real data, live here</b><p>The real robot streams into the same pipeline.</p></li>
       </ol>
-      <div class="jt-duck dk" id="jt-duck" aria-hidden="true"><span class="jt-bubble">On my way!</span><div class="dk-in"><svg viewBox="0 0 48 58" width="46" height="56">
+      <div class="jt-duck dk" id="jt-duck" aria-hidden="true"><span class="jt-bubble">I'm home!</span><div class="dk-in"><svg viewBox="0 0 48 58" width="46" height="56">
         <g class="dk-leg dk-l"><rect x="17" y="38" width="5" height="13" rx="2.5" fill="#1d1b24"/><ellipse cx="18.5" cy="52" rx="5" ry="2.6" fill="#F5C518"/></g>
         <g class="dk-leg dk-r"><rect x="26" y="38" width="5" height="13" rx="2.5" fill="#1d1b24"/><ellipse cx="29.5" cy="52" rx="5" ry="2.6" fill="#F5C518"/></g>
         <g class="dk-body">
@@ -1694,7 +1695,7 @@ RobotState(1h)
     var nodes=[].slice.call(pf.querySelectorAll('.pf-node'));
     var GROUP=['1 · The duck moves','2 · Every step streams','2 · Every step streams','2 · Every step streams','3 · Checked and served','3 · Checked and served'];
     var LINE=[
-      'Duckomo™ walks with a trained AI policy, in simulation today and on the real robot soon. Every control tick becomes one JSON frame.',
+      'Duckomo™ walks with a trained AI policy, in simulation today, and the real robot is now home and getting ready. Every control tick becomes one JSON frame.',
       'The edge publisher wraps each frame in an envelope with a sequence number and time, and streams it into Fabric Eventstream.',
       'Eventhouse runs live KQL on every frame, so falls, tilt, overheating and low voltage show up as alerts within seconds.',
       'Every raw frame is kept in a Bronze Delta lakehouse, so nothing is lost and any hour can be replayed.',
