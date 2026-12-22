@@ -1,0 +1,26 @@
+{
+  "about": "Milestones and photos for the Updates feed on https://duckomo.com. Videos come from YouTube, newsletter issues from newsletter.json and releases from GitHub, all automatically. Add a milestone here: newest first is not required, the site sorts by date.",
+  "items": [
+    {
+      "type": "milestone",
+      "id": "duckomo-home",
+      "date": "2026-12-21T18:00:00Z",
+      "title": "The real Duckomo™ is home",
+      "summary": "Unboxed, charged and connected. Next: first real steps, then live telemetry into the same Fabric pipeline.",
+      "image": "/media/duckomo-home.jpg",
+      "video": "lEJFXlyeFak",
+      "cta": "Watch the unboxing",
+      "featured": true
+    },
+    {
+      "type": "milestone",
+      "id": "launch-day",
+      "date": "2026-12-10T12:00:00Z",
+      "title": "Launch day: Duckomo™ goes public",
+      "summary": "The digital twin walks, the pipeline streams into Microsoft Fabric, and the project goes open source.",
+      "image": "/media/duckomo-poster.jpg",
+      "local": "/media/duckomo-launch.mp4",
+      "cta": "Watch the launch video"
+    }
+  ]
+}

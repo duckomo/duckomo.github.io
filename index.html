@@ -971,11 +971,63 @@
   .home-card p { margin: 8px 0 16px; color: var(--muted); line-height: 1.55; }
   .home-card small { display: block; margin-top: 14px; font-size: .72rem; color: var(--muted); opacity: .8; }
   @media (max-width: 720px) { .home-card { grid-template-columns: 1fr; max-width: 420px; } .home-card img { max-width: 260px; margin: 0 auto; } }
+  /* ===== Updates feed ===== */
+  .up-bar { display: flex; justify-content: center; margin-top: 22px; }
+  .up-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; text-align: left; }
+  .uc { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: transform .3s, border-color .3s; }
+  .uc:hover { transform: translateY(-3px); border-color: rgba(94,234,212,.5); text-decoration: none; }
+  .uc-big { grid-column: span 2; grid-row: span 2; }
+  .uc-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0912; display: grid; place-items: center; }
+  .uc-media::before { content: ""; position: absolute; inset: -20px; background: var(--bg) center / cover; filter: blur(22px) brightness(.55) saturate(1.2); }
+  .uc-media img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+  .uc-media img.tall { width: auto; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .uc-media img.photo { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+  .uc-big .uc-media { aspect-ratio: auto; flex: 1; min-height: 320px; }
+  .uc-big .uc-media img { position: absolute; inset: 0; margin: auto; }
+  .up-more[hidden] { display: none !important; }
+  .uc-media .vd-play { position: absolute; }
+  .uc-media .vd-views { position: absolute; left: 12px; bottom: 10px; }
+  .uc-nl { background: radial-gradient(circle at 20% 20%, rgba(94,234,212,.35), transparent 55%), linear-gradient(140deg, #0b6f66, #3b2a78); color: #fff; text-align: center; align-content: center; gap: 2px; }
+  .uc-nl::before, .uc-rel::before { display: none; }
+  .uc-nlw { font-size: .7rem; font-weight: 800; letter-spacing: .22em; opacity: .9; }
+  .uc-nl b { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+  .uc-nlby { font-size: .7rem; opacity: .75; }
+  .uc-rel { background: linear-gradient(140deg, #14121d, #1d2a2f); color: var(--teal-lt); font-family: "JetBrains Mono", ui-monospace, monospace; text-align: center; align-content: center; gap: 4px; }
+  .uc-relk, .uc-relr { font-size: .7rem; color: var(--muted); }
+  .uc-rel b { font-size: 2.2rem; color: #fff; }
+  .uc-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+  .uc-k { font: 500 .68rem/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-lt); }
+  .uc-milestone .uc-k { color: var(--yellow); }
+  .uc-t { font-size: .98rem; font-weight: 600; line-height: 1.35; }
+  .uc-big .uc-t { font-size: 1.3rem; }
+  .uc-s { font-size: .84rem; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .uc-big .uc-s { -webkit-line-clamp: 3; }
+  .uc-f { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .uc-f i { font-style: normal; font-size: .68rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .uc-f em { font-style: normal; font-size: .82rem; font-weight: 600; color: var(--teal-lt); }
+  .up-foot { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .up-more { cursor: pointer; font: inherit; }
+  .nl-sub-btn { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(94,234,212,.4); background: rgba(94,234,212,.08); color: var(--teal-lt); font-size: .8rem; font-weight: 600; text-decoration: none; }
+  .nl-sub-btn:hover { background: rgba(94,234,212,.16); text-decoration: none; }
+  .hood { margin-top: 64px; }
+  .hood-h { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; }
+  .hood-h em { font-style: normal; color: var(--teal-lt); }
+  @media (max-width: 920px) { .up-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .uc-big { grid-row: auto; } .uc-big .uc-media { min-height: 260px; } }
+  @media (max-width: 560px) {
+    .up-grid { gap: 10px; }
+    .uc-big { grid-column: span 2; }
+    .uc-body { padding: 10px 11px 12px; }
+    .uc-t { font-size: .84rem; } .uc-big .uc-t { font-size: 1.05rem; }
+    .uc:not(.uc-big) .uc-s { display: none; }
+    .up-x { display: none; }
+    .uc-nl b { font-size: 2.2rem; } .uc-rel b { font-size: 1.5rem; }
+    .uc-chips, .up-chips button { padding: 6px 10px; font-size: .74rem; }
+  }
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
-<a class="skip" href="#videos">Skip to content</a>
+<a class="skip" href="#updates">Skip to content</a>
 <header class="nav" id="nav">
   <div class="ann" id="ann" role="region" aria-label="Announcement">
     <a href="https://www.youtube.com/shorts/lEJFXlyeFak" target="_blank" rel="noopener"><b>New</b><span>The real Duckomo™ is home: watch the unboxing</span><em>Watch →</em></a>
@@ -985,11 +1037,10 @@
     <a class="nav-brand" href="#top" aria-label="Duckomo, back to top"><svg class="nav-duck" viewBox="0 0 40 34" aria-hidden="true"><path d="M7 16a13 13 0 0 1 26 0" fill="none" stroke="#0FA597" stroke-width="3" stroke-linecap="round"/><rect x="8" y="5" width="24" height="24" rx="10" fill="#F5C518"/><rect x="12.5" y="10" width="15" height="12" rx="4.5" fill="#15131b"/><circle cx="20" cy="16" r="2.6" fill="#5EEAD4"/><rect x="3.5" y="12" width="6" height="10" rx="3" fill="#0FA597"/><rect x="30.5" y="12" width="6" height="10" rx="3" fill="#0FA597"/></svg><span class="nav-word">DUCKOMO<sup>™</sup></span></a>
     <nav class="nav-links" aria-label="Sections">
       <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
-      <a href="#videos" data-s="videos">Watch</a>
-      <a href="#mission" data-s="mission">Mission control</a>
+      <a href="#updates" data-s="updates">Updates</a>
+      <a href="#mission" data-s="mission">Live</a>
       <a href="#pipeline" data-s="pipeline">How it works</a>
-      <a href="#stack" data-s="stack">Under the hood</a>
-      <a href="#newsletter" data-s="newsletter">Newsletter</a>
+      <a href="#journey" data-s="journey">Journey</a>
       <a href="#about" data-s="about">About</a>
     </nav>
     <div class="nav-right">
@@ -1000,11 +1051,9 @@
     </div>
   </div>
   <div class="nav-sheet" id="nav-sheet" hidden>
-    <a href="#videos" data-s="videos">Watch</a>
-    <a href="#mission" data-s="mission">Mission control</a>
+    <a href="#updates" data-s="updates">Updates</a>
+    <a href="#mission" data-s="mission">Live</a>
     <a href="#pipeline" data-s="pipeline">How it works</a>
-    <a href="#stack" data-s="stack">Under the hood</a>
-    <a href="#newsletter" data-s="newsletter">Newsletter</a>
     <a href="#journey" data-s="journey">Journey</a>
     <a href="#about" data-s="about">About</a>
     <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code ↗</a>
@@ -1026,7 +1075,7 @@
         <span class="t-upd" id="status-upd">Status updated December 21, 2026</span>
       </div>
       <div class="actions">
-        <a class="cta" href="#videos">Watch the build</a>
+        <a class="cta" href="#updates">See what's new</a>
         <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code</a>
       </div>
     </div>
@@ -1044,22 +1093,24 @@
     <a class="pc p4" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener"><b id="pc-prs">19</b><span>pull requests merged this week, each through QA checks</span><em>Browse the work →</em></a>
   </section>
 
-  <section class="sec" id="videos" aria-labelledby="videos-h">
-    <h2 id="videos-h">Watch <em>Duckomo™</em></h2>
-    <p class="lede">Every clip from the build, newest first. Tags show whether you are watching the simulation, the real duck or the data pipeline.</p>
-    <div class="vd-bar">
-      <div class="vd-chips" role="tablist" aria-label="Filter videos">
+  <section class="sec" id="updates" aria-labelledby="updates-h">
+    <h2 id="updates-h">What's <em>new</em></h2>
+    <p class="lede">Every video, newsletter issue, milestone and release from the build, newest first, all in one place.</p>
+    <div class="up-bar">
+      <div class="vd-chips up-chips" role="tablist" aria-label="Filter updates">
         <button role="tab" aria-selected="true" data-f="all">All</button>
-        <button role="tab" aria-selected="false" data-f="simulation">Simulation</button>
-        <button role="tab" aria-selected="false" data-f="real">Real duck</button>
-        <button role="tab" aria-selected="false" data-f="pipeline">Pipeline</button>
+        <button role="tab" aria-selected="false" data-f="video">Videos</button>
+        <button role="tab" aria-selected="false" data-f="newsletter">Newsletter</button>
+        <button role="tab" aria-selected="false" data-f="milestone">Milestones</button>
+        <button role="tab" aria-selected="false" data-f="release">Code</button>
       </div>
     </div>
-    <div class="vd-shelf" id="vd-shelf"></div>
-    <p class="vd-empty" id="vd-empty" hidden>No videos with this tag yet. The real duck's first clips land here soon.</p>
-    <div class="vd-foot">
+    <div class="up-grid" id="up-grid" aria-live="polite"></div>
+    <div class="up-foot">
+      <button class="ghost up-more" id="up-more" hidden>Show all updates</button>
       <span class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube</span>
-      <a class="vd-sub" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>Subscribe on YouTube</a>
+      <a class="vd-sub" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>YouTube</a>
+      <a class="nl-sub-btn" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
     </div>
   </section>
 
@@ -1204,76 +1255,55 @@
       <ul class="pf-log" id="pf-log"></ul>
     </div>
     <p class="pf-note">Replaying the digital twin's walk in your browser, in the same event format the pipeline uses.</p>
-  </section>
-
-  <section class="sec" id="stack" aria-labelledby="stack-h">
-    <h2 id="stack-h">Under the <em>hood</em></h2>
-    <p class="lede">The same building blocks a production data platform uses, all open source and running every hour.</p>
+    <div class="hood" id="stack">
+      <h3 class="hood-h">Under the <em>hood</em></h3>
+      <p class="lede">The same building blocks a production data platform uses, all open source and running every hour.</p>
     <div class="bento">
-      <a class="bt b-contract" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">
-        <span class="bt-h">Data contract</span>
-        <div class="bt-meters">
-          <div><span>Schema</span><i><i style="--w:100%"></i></i><b>pass</b></div>
-          <div><span>Quality</span><i><i id="bt-q" style="--w:97%"></i></i><b id="bt-qv">97%</b></div>
-          <div><span>SLA</span><i><i style="--w:100%"></i></i><b>pass</b></div>
-        </div>
-        <p>Every frame is checked against a written contract. Bad frames go to quarantine with a reason, never silently dropped.</p>
-      </a>
-      <a class="bt b-kql" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/fabric/kql" target="_blank" rel="noopener">
-        <span class="bt-h">Real time alerts in KQL</span>
+        <a class="bt b-contract" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">
+          <span class="bt-h">Data contract</span>
+          <div class="bt-meters">
+            <div><span>Schema</span><i><i style="--w:100%"></i></i><b>pass</b></div>
+            <div><span>Quality</span><i><i id="bt-q" style="--w:97%"></i></i><b id="bt-qv">97%</b></div>
+            <div><span>SLA</span><i><i style="--w:100%"></i></i><b>pass</b></div>
+          </div>
+          <p>Every frame is checked against a written contract. Bad frames go to quarantine with a reason, never silently dropped.</p>
+        </a>
+        <a class="bt b-kql" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/fabric/kql" target="_blank" rel="noopener">
+          <span class="bt-h">Real time alerts in KQL</span>
 <pre><code><span class="c">// fall, tilt, overheat, low voltage</span>
 RobotState(1h)
 | <span class="k">where</span> is_valid
 | <span class="k">extend</span> tilt = max_of(abs(roll_deg),
-                         abs(pitch_deg))
+                           abs(pitch_deg))
 | <span class="k">extend</span> alert = iff(fallen,
-    <span class="s">"FALL_DETECTED"</span>, <span class="s">""</span>)
+      <span class="s">"FALL_DETECTED"</span>, <span class="s">""</span>)
 | <span class="k">summarize</span> frames = count()
-    <span class="k">by</span> alert, bin(captured_at, 1m)</code></pre>
-        <p>Microsoft Fabric Eventhouse turns raw steps into alerts within seconds.</p>
-      </a>
-      <a class="bt b-ci" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions" target="_blank" rel="noopener">
-        <span class="bt-h">CI/CD with real gates</span>
-        <ul class="bt-checks"><li>Lint</li><li>Unit tests with coverage</li><li>Spark tests</li><li>Simulator smoke run</li><li>QA passed, required on main</li></ul>
-        <p>Dev, QA, UAT and prod, like a client project.</p>
-      </a>
-      <a class="bt b-medal" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/streaming" target="_blank" rel="noopener">
-        <span class="bt-h">Medallion lakehouse</span>
-        <div class="bt-flow"><span class="br">Bronze</span><i></i><span class="sv">Silver</span><i></i><span class="gd">Gold</span></div>
-        <p>Spark and Delta Lake: raw history, clean deduped rows, then walk sessions, alerts and servo health.</p>
-      </a>
-      <a class="bt b-twin" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/TWIN.md" target="_blank" rel="noopener">
-        <span class="bt-h">Digital twin</span>
-        <div class="bt-tags"><span>MuJoCo physics</span><span>RL walking policy</span><span>ONNX</span></div>
-        <p>A simulated Duckomo™ streams the exact frame format the real robot will.</p>
-      </a>
-      <a class="bt b-ops" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
-        <span class="bt-h">Hourly operations</span>
-        <div class="bt-big"><b>24</b><span>runs a day,<br>results public</span></div>
-      </a>
-      <a class="bt b-oss" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">
-        <span class="bt-h">Open source</span>
-        <div class="bt-big"><b>MIT</b><span>licensed code<br>on GitHub</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="sec" id="newsletter" aria-labelledby="newsletter-h">
-    <h2 id="newsletter-h"><em>Duckumentation</em></h2>
-    <p class="lede">The weekly build log of Duckomo™ on LinkedIn: what I built, what broke and what I learned, with the code open on GitHub.</p>
-    <div class="nl" id="nl">
-      <a class="nl-hero" id="nl-hero" target="_blank" rel="noopener">
-        <div class="nl-cover" aria-hidden="true"><span class="nl-word">DUCKUMENTATION</span><b id="nl-cn">#2</b><span class="nl-by">by Duckomo™</span></div>
-        <div class="nl-body">
-          <span class="nl-meta" id="nl-meta">Latest issue</span>
-          <h3 id="nl-title">Loading the latest issue</h3>
-          <p id="nl-dek"></p>
-          <span class="nl-read">Read on LinkedIn →</span>
-        </div>
-      </a>
-      <div class="nl-side">
-        <ol class="nl-list" id="nl-list"></ol>
-        <a class="nl-next" id="nl-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener"><b>Next issue Thursday</b><span id="nl-cad">New issues every Thursday on LinkedIn</span><em>Subscribe on LinkedIn →</em></a>
+      <span class="k">by</span> alert, bin(captured_at, 1m)</code></pre>
+          <p>Microsoft Fabric Eventhouse turns raw steps into alerts within seconds.</p>
+        </a>
+        <a class="bt b-ci" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions" target="_blank" rel="noopener">
+          <span class="bt-h">CI/CD with real gates</span>
+          <ul class="bt-checks"><li>Lint</li><li>Unit tests with coverage</li><li>Spark tests</li><li>Simulator smoke run</li><li>QA passed, required on main</li></ul>
+          <p>Dev, QA, UAT and prod, like a client project.</p>
+        </a>
+        <a class="bt b-medal" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/streaming" target="_blank" rel="noopener">
+          <span class="bt-h">Medallion lakehouse</span>
+          <div class="bt-flow"><span class="br">Bronze</span><i></i><span class="sv">Silver</span><i></i><span class="gd">Gold</span></div>
+          <p>Spark and Delta Lake: raw history, clean deduped rows, then walk sessions, alerts and servo health.</p>
+        </a>
+        <a class="bt b-twin" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/TWIN.md" target="_blank" rel="noopener">
+          <span class="bt-h">Digital twin</span>
+          <div class="bt-tags"><span>MuJoCo physics</span><span>RL walking policy</span><span>ONNX</span></div>
+          <p>A simulated Duckomo™ streams the exact frame format the real robot will.</p>
+        </a>
+        <a class="bt b-ops" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
+          <span class="bt-h">Hourly operations</span>
+          <div class="bt-big"><b>24</b><span>runs a day,<br>results public</span></div>
+        </a>
+        <a class="bt b-oss" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">
+          <span class="bt-h">Open source</span>
+          <div class="bt-big"><b>MIT</b><span>licensed code<br>on GitHub</span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -1307,16 +1337,6 @@ RobotState(1h)
         </g>
       </svg></div></div>
     </div>
-    <figure class="home-card">
-      <img src="/media/duckomo-home.jpg" width="720" height="1301" loading="lazy" alt="The real Duckomo™ robot standing on a table at home">
-      <figcaption>
-        <span class="when">December 21, 2026</span>
-        <b>The real Duckomo™ is home</b>
-        <p>Unboxed, charged and connected. Next: first real steps, then live telemetry into the same Fabric pipeline.</p>
-        <a class="ghost" href="https://youtube.com/shorts/lEJFXlyeFak" target="_blank" rel="noopener">Watch the unboxing ↗</a>
-        <small>Robot hardware: Hiwonder WonderDuck. Duckomo™ is an independent project.</small>
-      </figcaption>
-    </figure>
   </section>
 
   <section class="sec about" id="about" aria-labelledby="about-h">
@@ -1567,129 +1587,151 @@ RobotState(1h)
   setInterval(function(){ if(!document.hidden) load() },300000);
 })();
 (function(){
-  var RAW='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/videos.json';
-  var LAUNCH={id:'launch',title:'Duckomo™ launch video',local:'/media/duckomo-launch.mp4',thumb:'/media/duckomo-poster.jpg',published:'2026-12-10T12:00:00Z',tags:['simulation','pipeline'],short:false,credit:'Video and edit by Narendra Sykam · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me'};
-  var FALLBACK=[
-    {id:'lEJFXlyeFak',title:'Hiwonder WonderDuck Unboxing | My Robot Duck Arrived',url:'https://www.youtube.com/shorts/lEJFXlyeFak',short:true,published:'2026-12-22T07:06:43Z',views:null,thumb:'https://i.ytimg.com/vi/lEJFXlyeFak/hqdefault.jpg',tags:['real']},
-    {id:'-UwgpB43VRg',title:'Duckomo™ learned to get back up after a fall (in simulation)',url:'https://www.youtube.com/shorts/-UwgpB43VRg',short:true,published:'2026-12-18T03:46:05+00:00',views:117,thumb:'https://i.ytimg.com/vi/-UwgpB43VRg/hqdefault.jpg',tags:['simulation','pipeline']},
-    {id:'tZPZXCy0FGU',title:'Meet Duckomo™, the robot duck that streams into the Lakehouse',url:'https://www.youtube.com/shorts/tZPZXCy0FGU',short:true,published:'2026-12-11T13:53:35+00:00',views:184,thumb:'https://i.ytimg.com/vi/tZPZXCy0FGU/hqdefault.jpg',tags:['simulation','pipeline']}
-  ];
-  var LABEL={simulation:'Simulation',real:'Real duck',pipeline:'Pipeline'};
-  var shelf=document.getElementById('vd-shelf'), modal=document.getElementById('vd-modal'), frame=document.getElementById('vd-frame'), cap=document.getElementById('vd-cap');
-  function fmtDate(iso){var d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
-  function open(v){
-    frame.innerHTML=''; frame.className='vd-frame '+(v.short?'v':'h');
-    if(v.local){var el=document.createElement('video'); el.src=v.local; el.controls=true; el.autoplay=true; el.playsInline=true; el.poster=v.thumb; frame.appendChild(el)}
-    else{var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?autoplay=1&rel=0&modestbranding=1'; f.title=v.title; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; frame.appendChild(f)}
-    cap.textContent=v.credit||v.title; if(!v.local){var a=document.createElement('a'); a.href=v.url; a.target='_blank'; a.rel='noopener'; a.textContent=' · Watch on YouTube'; a.style.color='var(--teal-lt)'; cap.appendChild(a)}
-    if(modal.showModal) modal.showModal(); else window.open(v.url||v.local,'_blank');
-  }
-  function close(){ frame.innerHTML=''; if(modal.open) modal.close() }
-  document.getElementById('vd-x').addEventListener('click',close);
-  modal.addEventListener('click',function(e){ if(e.target===modal) close() });
-  modal.addEventListener('close',function(){ frame.innerHTML='' });
-  function render(list){
-    shelf.innerHTML='';
-    list.forEach(function(v){
-      var b=document.createElement('button'); b.className='vd-card'; b.type='button'; b.dataset.id=v.id||''; b.dataset.tags=(v.tags||[]).join(' '); b.setAttribute('aria-label','Play '+v.title);
-      var th=document.createElement('div'); th.className='vd-th';
-      var img=document.createElement('img'); img.loading='lazy'; img.alt=''; img.src=v.thumb; th.appendChild(img);
-      var pl=document.createElement('span'); pl.className='vd-play'; th.appendChild(pl);
-      var k=document.createElement('span'); k.className='vd-kind'; k.textContent=v.local?'Launch':(v.short?'Short':'Video'); th.appendChild(k);
-      var vw=document.createElement('span'); vw.className='vd-views'; vw.dataset.n=v.views!=null?v.views:''; vw.innerHTML='<i></i><b></b> views'; vw.querySelector('b').textContent=v.views!=null?Number(v.views).toLocaleString('en-US'):''; if(v.views==null) vw.hidden=true; th.appendChild(vw);
-      var t=document.createElement('span'); t.className='vd-t'; t.textContent=v.title;
-      var m=document.createElement('span'); m.className='vd-m'; m.textContent=fmtDate(v.published);
-      (v.tags||[]).forEach(function(tg){var s=document.createElement('span'); s.className='vd-tag '+tg; s.textContent=LABEL[tg]||tg; m.appendChild(s)});
-      b.appendChild(th); b.appendChild(t); b.appendChild(m);
-      b.addEventListener('click',function(){open(v)});
-      shelf.appendChild(b);
-    });
-    filter(current);
-    liveViews();
-  }
-  // current view counts straight from YouTube (browser key locked to duckomo.com and the YouTube Data API)
-  var YT_KEY='AIzaSyDAi6yrT7ExFJx9fVOMe-dR-BTRuZRr1hE', liveTimer=null, reduceMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function countTo(el,to){
-    var b=el.querySelector('b'), from=Number(el.dataset.n); el.dataset.n=to; el.hidden=false;
-    if(reduceMo||!isFinite(from)||from>=to){ b.textContent=to.toLocaleString('en-US'); return }
-    var t0=performance.now(), d=900;
-    (function step(t){ var k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,3); b.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US'); if(k<1) requestAnimationFrame(step) })(t0);
-    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
-  }
-  function liveViews(){
-    var cards=[].slice.call(shelf.querySelectorAll('.vd-card')).filter(function(c){return c.dataset.id});
-    if(!cards.length) return;
-    var ids=cards.map(function(c){return c.dataset.id}).slice(0,50).join(',');
-    fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics&id='+encodeURIComponent(ids)+'&key='+YT_KEY).then(function(r){return r.ok?r.json():null}).then(function(d){
-      if(!d||!d.items) return;
-      d.items.forEach(function(it){
-        var n=Number(it.statistics&&it.statistics.viewCount); if(!isFinite(n)) return;
-        cards.forEach(function(c){ if(c.dataset.id===it.id){ var el=c.querySelector('.vd-views'); el.classList.add('live'); el.title='Live from YouTube'; countTo(el,n) } });
-      });
-      var note=document.getElementById('vd-livenote'); if(note) note.hidden=false;
-    }).catch(function(){});
-    clearInterval(liveTimer);
-    liveTimer=setInterval(function(){ if(!document.hidden) liveViews() },60000);
-  }
-  var current='all';
-  function filter(f){
-    current=f; var shown=0;
-    shelf.querySelectorAll('.vd-card').forEach(function(c){var ok=f==='all'||c.dataset.tags.split(' ').indexOf(f)>-1; c.hidden=!ok; if(ok) shown++});
-    document.getElementById('vd-empty').hidden=shown>0;
-    document.querySelectorAll('.vd-chips button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.f===f))});
-  }
-  document.querySelectorAll('.vd-chips button').forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.f)})});
-  var vids=FALLBACK.slice();
-  function tagsOf(t){ t=t.toLowerCase(); var g=[];
-    if(/simulat|digital twin|mujoco/.test(t)) g.push('simulation');
-    if(/real duck|unbox|first real|real robot|arrived/.test(t)) g.push('real');
-    if(/lakehouse|pipeline|fabric|eventstream|kafka|dashboard/.test(t)) g.push('pipeline');
+  // ===== Updates: one feed for videos, newsletter issues, milestones and releases =====
+  var KEY='AIzaSyDAi6yrT7ExFJx9fVOMe-dR-BTRuZRr1hE', YT='https://www.googleapis.com/youtube/v3/';
+  var FEED='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/videos.json';
+  var REL='https://api.github.com/repos/SykamVenkata/duckomo-realtime-lakehouse/releases?per_page=6';
+  var NL_URL='https://www.linkedin.com/newsletters/7536956762021703681/';
+  var grid=document.getElementById('up-grid'), more=document.getElementById('up-more');
+  var modal=document.getElementById('vd-modal'), frame=document.getElementById('vd-frame'), cap=document.getElementById('vd-cap');
+  var SHOW=7, filt='all', expanded=false, items={}, hideVideos={};
+  var KIND={video:'Video',short:'Short',newsletter:'Newsletter',milestone:'Milestone',release:'Release'};
+
+  function fmt(iso){ var d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) }
+  function num(n){ return Number(n).toLocaleString('en-US') }
+  function vtags(t){ t=t.toLowerCase(); var g=[];
+    if(/simulat|digital twin|mujoco/.test(t)) g.push('Simulation');
+    if(/real duck|unbox|first real|real robot|arrived/.test(t)) g.push('Real duck');
+    if(/lakehouse|pipeline|fabric|eventstream|kafka|dashboard/.test(t)) g.push('Pipeline');
     return g; }
-  function merge(extra){
-    var seen={}; vids.forEach(function(v){ seen[v.id]=1 });
-    var add=extra.filter(function(v){ return !seen[v.id] });
-    if(!add.length) return;
-    vids=vids.concat(add).sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) });
-    render(vids);
+  function add(it){ if(!it||!it.id) return; var old=items[it.uid]; items[it.uid]=old?Object.assign(old,it,{views:it.views!=null?it.views:old.views}):it; }
+  function video(v){ add({uid:'v:'+v.id, type:'video', id:v.id, short:!!v.short, date:v.published, title:v.title, url:v.url||('https://www.youtube.com/watch?v='+v.id), thumb:'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg', views:v.views, tags:vtags(v.title+' '+(v.desc||''))}) }
+
+  // fallbacks, so the feed is never empty
+  [{id:'lEJFXlyeFak',title:'Hiwonder WonderDuck Unboxing | My Robot Duck Arrived',short:true,published:'2026-12-22T07:06:43Z'},
+   {id:'-UwgpB43VRg',title:'Duckomo™ learned to get back up after a fall (in simulation)',short:true,published:'2026-12-18T03:46:05Z'},
+   {id:'tZPZXCy0FGU',title:'Meet Duckomo™, the robot duck that streams into the Lakehouse',short:true,published:'2026-12-11T13:53:35Z'}].forEach(video);
+  add({uid:'r:v0.2.0', type:'release', id:'v0.2.0', date:'2026-12-15T01:36:08Z', title:'Duckomo™ v0.2.0', summary:'Release notes, tests and the data contract on GitHub.', url:'https://github.com/SykamVenkata/duckomo-realtime-lakehouse/releases/tag/v0.2.0'});
+
+  function list(){
+    return Object.keys(items).map(function(k){return items[k]})
+      .filter(function(it){ return !(it.type==='video'&&hideVideos[it.id]) })
+      .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) });
   }
-  // newest uploads straight from YouTube, so a new video shows here the moment it is public
-  function liveUploads(){
-    var KEY='AIzaSyDAi6yrT7ExFJx9fVOMe-dR-BTRuZRr1hE', API='https://www.googleapis.com/youtube/v3/';
-    fetch(API+'playlistItems?part=contentDetails&maxResults=12&playlistId=UUYi-wWy34wNPwgPDG8qZdRA&key='+KEY).then(function(r){return r.ok?r.json():null}).then(function(p){
-      if(!p||!p.items) return null;
-      var ids=p.items.map(function(i){return i.contentDetails.videoId}).join(',');
-      return fetch(API+'videos?part=snippet,contentDetails,statistics,status&id='+ids+'&key='+KEY).then(function(r){return r.ok?r.json():null});
-    }).then(function(d){
+  function featured(all){
+    var f=all.filter(function(it){return it.featured})[0];
+    var newest=all[0];
+    // a featured milestone leads until something newer than it arrives, other than its own video
+    if(f&&newest&&newest!==f&&String(newest.date)>String(f.date)) return newest;
+    return f||newest;
+  }
+  function media(it){
+    var m=document.createElement('div'); m.className='uc-media';
+    if(it.type==='newsletter'){
+      m.className+=' uc-nl'; m.innerHTML='<span class="uc-nlw">DUCKUMENTATION</span><b></b><span class="uc-nlby">by Duckomo™</span>';
+      m.querySelector('b').textContent='#'+String(it.n).padStart(2,'0'); return m;
+    }
+    if(it.type==='release'){
+      m.className+=' uc-rel'; m.innerHTML='<span class="uc-relk">release</span><b></b><span class="uc-relr">duckomo-realtime-lakehouse</span>';
+      m.querySelector('b').textContent=it.id; return m;
+    }
+    var src=it.thumb||it.image;
+    m.style.setProperty('--bg','url("'+src+'")');
+    var img=document.createElement('img'); img.loading='lazy'; img.alt=''; img.src=src;
+    if(it.type==='video'&&it.short) img.className='tall';
+    if(it.type==='milestone') img.className='photo';
+    m.appendChild(img);
+    if(it.type==='video'||it.video||it.local){ var pl=document.createElement('span'); pl.className='vd-play'; m.appendChild(pl); }
+    if(it.type==='video'&&it.views!=null){ var vw=document.createElement('span'); vw.className='vd-views'; vw.dataset.n=it.views; vw.innerHTML='<i></i><b></b> views'; vw.querySelector('b').textContent=num(it.views); m.appendChild(vw); }
+    return m;
+  }
+  function card(it,big){
+    var a=document.createElement('a'); a.className='uc uc-'+it.type+(big?' uc-big':''); a.href=it.url||'#';
+    if(it.type!=='video'&&!it.video&&!it.local){ a.target='_blank'; a.rel='noopener'; }
+    a.dataset.uid=it.uid; if(it.type==='video') a.dataset.vid=it.id;
+    a.appendChild(media(it));
+    var b=document.createElement('div'); b.className='uc-body';
+    var k=document.createElement('span'); k.className='uc-k';
+    var kind=it.type==='video'?(it.short?'Short':'Video'):it.type==='newsletter'?('Newsletter #'+it.n):KIND[it.type];
+    k.textContent=kind+' · '+fmt(it.date); b.appendChild(k);
+    var t=document.createElement('b'); t.className='uc-t'; t.textContent=it.title; b.appendChild(t);
+    if(it.summary){ var p=document.createElement('p'); p.className='uc-s'; p.textContent=it.summary; b.appendChild(p); }
+    var f=document.createElement('span'); f.className='uc-f';
+    if(it.type==='video'){ (it.tags||[]).forEach(function(g){ var s=document.createElement('i'); s.textContent=g; f.appendChild(s) }); }
+    else { var c=document.createElement('em'); c.textContent=(it.cta||(it.type==='newsletter'?'Read on LinkedIn':it.type==='release'?'See what changed':'Open'))+' →'; f.appendChild(c); }
+    b.appendChild(f); a.appendChild(b);
+    a.addEventListener('click',function(e){
+      var vid=it.type==='video'?it.id:it.video;
+      if(vid||it.local){ e.preventDefault(); play(it,vid); }
+    });
+    return a;
+  }
+  function play(it,vid){
+    frame.innerHTML='';
+    var v=vid?items['v:'+vid]:null, short=v?v.short:false;
+    frame.className='vd-frame '+(it.local?'h':(short?'v':'h'));
+    if(it.local&&!vid){ var el=document.createElement('video'); el.src=it.local; el.controls=true; el.autoplay=true; el.playsInline=true; el.poster=it.image; frame.appendChild(el); cap.textContent=it.title; }
+    else{
+      var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vid)+'?autoplay=1&rel=0&modestbranding=1'; f.title=(v&&v.title)||it.title; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; frame.appendChild(f);
+      cap.textContent=(v&&v.title)||it.title; var l=document.createElement('a'); l.href='https://www.youtube.com/watch?v='+vid; l.target='_blank'; l.rel='noopener'; l.textContent=' · Watch on YouTube'; l.style.color='var(--teal-lt)'; cap.appendChild(l);
+    }
+    if(modal.showModal) modal.showModal(); else window.open(it.url,'_blank');
+  }
+  document.getElementById('vd-x').addEventListener('click',function(){ frame.innerHTML=''; modal.close() });
+  modal.addEventListener('click',function(e){ if(e.target===modal){ frame.innerHTML=''; modal.close() } });
+  modal.addEventListener('close',function(){ frame.innerHTML='' });
+
+  function render(){
+    var all=list(), shown=filt==='all'?all:all.filter(function(it){return it.type===filt});
+    grid.innerHTML='';
+    var lead=filt==='all'?featured(all):null;
+    if(lead){ grid.appendChild(card(lead,true)); shown=shown.filter(function(it){return it!==lead}); }
+    var cap2=expanded?shown.length:(lead?5:6);
+    shown.slice(0,cap2).forEach(function(it,i){ var c=card(it,false); if(!expanded&&lead&&i===4) c.classList.add('up-x'); grid.appendChild(c) });
+    if(!grid.children.length){ var e=document.createElement('p'); e.className='vd-empty'; e.textContent='Nothing here yet. It lands here the moment it is published.'; grid.appendChild(e); }
+    more.hidden=shown.length<=cap2&&!(lead&&!expanded&&shown.length>4&&matchMedia('(max-width: 560px)').matches); more.textContent=expanded?'Show fewer':'Show all '+(all.length)+' updates';
+    // the announcement bar follows the newest item
+    var n=all[0]; if(n&&window.__annSet){
+      var vid=n.type==='video'?n.id:null;
+      var text=n.type==='video'?'New video: '+n.title:n.type==='newsletter'?'Duckumentation #'+n.n+': '+n.title:n.type==='release'?'New release: '+n.title:n.title;
+      window.__annSet({id:n.uid.replace(/[^a-z0-9]/gi,''), href:vid?(n.short?'https://www.youtube.com/shorts/'+vid:n.url):(n.video?'https://www.youtube.com/shorts/'+n.video:n.url), text:text, cta:n.type==='newsletter'?'Read':n.type==='release'?'See':'Watch'});
+    }
+  }
+  document.querySelectorAll('.up-chips button').forEach(function(b){ b.addEventListener('click',function(){
+    filt=b.dataset.f; expanded=false;
+    document.querySelectorAll('.up-chips button').forEach(function(x){ x.setAttribute('aria-selected',String(x===b)) });
+    render();
+  })});
+  more.addEventListener('click',function(){ expanded=!expanded; render() });
+  render();
+
+  function j(u,o){ return fetch(u,o).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
+  var t=Math.floor(Date.now()/600000);
+  Promise.all([
+    j('/content.json?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.items||[]).forEach(function(m){ if(m.video) hideVideos[m.video]=1; add(Object.assign({uid:'m:'+m.id},m,{url:m.url||(m.video?'https://www.youtube.com/shorts/'+m.video:m.local)})) }) }),
+    j('/newsletter.json?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.issues||[]).forEach(function(i){ add({uid:'n:'+i.n, type:'newsletter', id:'n'+i.n, n:i.n, date:i.date+'T15:00:00Z', title:i.title, summary:i.dek, url:i.url}) }) }),
+    j(FEED+'?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.videos||[]).forEach(video) }),
+    j(REL).then(function(d){ (d||[]).filter(function(r){return !r.draft}).forEach(function(r){ add({uid:'r:'+r.tag_name, type:'release', id:r.tag_name, date:r.published_at, title:r.name||r.tag_name, summary:'Release notes, tests and the data contract on GitHub.', url:r.html_url}) }) })
+  ]).then(function(){
+    render();
+    // newest uploads and live view counts straight from YouTube
+    return j(YT+'playlistItems?part=contentDetails&maxResults=12&playlistId=UUYi-wWy34wNPwgPDG8qZdRA&key='+KEY);
+  }).then(function(p){
+    var ids=(p&&p.items||[]).map(function(i){return i.contentDetails.videoId});
+    Object.keys(items).forEach(function(k){ if(items[k].type==='video'&&ids.indexOf(items[k].id)<0) ids.push(items[k].id) });
+    if(!ids.length) return;
+    return j(YT+'videos?part=snippet,contentDetails,statistics,status&id='+ids.slice(0,50).join(',')+'&key='+KEY).then(function(d){
       if(!d||!d.items) return;
-      merge(d.items.filter(function(i){ return i.status&&i.status.privacyStatus==='public' }).map(function(i){
-        var m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(i.contentDetails.duration||'')||[], secs=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);
-        var title=(i.snippet.title||'').replace(/\s*#\S+/g,'').trim(), short=secs>0&&secs<=180;
-        return {id:i.id, title:title, short:short, url:short?'https://www.youtube.com/shorts/'+i.id:'https://www.youtube.com/watch?v='+i.id, published:i.snippet.publishedAt, views:+(i.statistics&&i.statistics.viewCount)||null, thumb:'https://i.ytimg.com/vi/'+i.id+'/hqdefault.jpg', tags:tagsOf(title+' '+(i.snippet.description||''))};
-      }));
-    }).catch(function(){});
-  }
-  render(vids);
-  fetch(RAW+'?t='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(d&&d.videos&&d.videos.length){ var feed=d.videos.slice(); FALLBACK.forEach(function(f){ if(!feed.some(function(v){return v.id===f.id})) feed.push(f) }); vids=feed.sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) }); render(vids); }
-  }).catch(function(){}).then(liveUploads);
-  // newsletter
-  function nl(d){
-    if(!d||!d.issues||!d.issues.length) return;
-    var is=d.issues.slice().sort(function(a,b){return b.n-a.n}), top=is[0];
-    var hero=document.getElementById('nl-hero'); hero.href=top.url;
-    document.getElementById('nl-cn').textContent='#'+String(top.n).padStart(2,'0');
-    document.getElementById('nl-meta').textContent='Latest · Issue '+top.n+' · '+fmtDate(top.date+'T12:00:00');
-    document.getElementById('nl-title').textContent=top.title;
-    document.getElementById('nl-dek').textContent=top.dek||'';
-    var ol=document.getElementById('nl-list'); ol.innerHTML='';
-    is.forEach(function(x,i){var li=document.createElement('li'); var a=document.createElement('a'); a.href=x.url; a.target='_blank'; a.rel='noopener'; if(!i) a.className='cur';
-      var n=document.createElement('span'); n.className='n'; n.textContent=String(x.n).padStart(2,'0');
-      var w=document.createElement('div'); var b=document.createElement('b'); b.textContent=x.title; var s=document.createElement('span'); s.textContent=fmtDate(x.date+'T12:00:00')+(i?'':' · latest');
-      w.appendChild(b); w.appendChild(s); a.appendChild(n); a.appendChild(w); li.appendChild(a); ol.appendChild(li)});
-    if(d.url){document.getElementById('nl-sub').href=d.url}
-    if(d.cadence) document.getElementById('nl-cad').textContent=d.cadence;
-  }
-  fetch('/newsletter.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(nl).catch(function(){});
+      d.items.forEach(function(i){
+        if(!i.status||i.status.privacyStatus!=='public') return;
+        var m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(i.contentDetails.duration||'')||[], secs=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0), short=secs>0&&secs<=180;
+        var title=(i.snippet.title||'').replace(/\s*#\S+/g,'').trim();
+        video({id:i.id, title:title, short:short, url:short?'https://www.youtube.com/shorts/'+i.id:'https://www.youtube.com/watch?v='+i.id, published:i.snippet.publishedAt, views:+(i.statistics&&i.statistics.viewCount), desc:i.snippet.description});
+      });
+      render();
+      var note=document.getElementById('vd-livenote'); if(note) note.hidden=false;
+    });
+  }).catch(function(){});
 })();
 (function(){
   var nav=document.getElementById('nav'), burger=document.getElementById('nav-burger'), sheet=document.getElementById('nav-sheet'), live=document.getElementById('nav-live');
@@ -1709,7 +1751,7 @@ RobotState(1h)
   sheet.addEventListener('click',function(e){ if(e.target.closest('a')) setSheet(false) });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ setSheet(false); burger.focus() } });
   window.addEventListener('resize',function(){ if(window.innerWidth>920&&!sheet.hidden) setSheet(false) });
-  var links=document.querySelectorAll('.nav [data-s]'), ids=['videos','mission','pipeline','stack','newsletter','journey','about'];
+  var links=document.querySelectorAll('.nav [data-s]'), ids=['updates','mission','pipeline','journey','about'];
   function mark(id){ links.forEach(function(a){ var on=a.dataset.s===id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current') }); if(window.__navInd) window.__navInd() }
   if('IntersectionObserver' in window){
     var vis={};
@@ -1723,10 +1765,12 @@ RobotState(1h)
 })();
 (function(){
   // announcement bar
-  var ann=document.getElementById('ann'), key='duckomo-ann-3';
-  try{ if(localStorage.getItem(key)) ann.classList.add('gone') }catch(e){}
-  if(!ann.classList.contains('gone')) document.body.classList.add('has-ann');
+  var ann=document.getElementById('ann'), key='duckomo-ann-lEJFXlyeFak';
+  function annCheck(){ var gone=false; try{ gone=!!localStorage.getItem(key) }catch(e){} ann.classList.toggle('gone',gone); document.body.classList.toggle('has-ann',!gone); }
+  annCheck();
   document.getElementById('ann-x').addEventListener('click',function(){ ann.classList.add('gone'); document.body.classList.remove('has-ann'); try{localStorage.setItem(key,'1')}catch(e){} });
+  // the Updates feed calls this with its newest item, so the bar always shows the latest news
+  window.__annSet=function(it){ if(!it) return; var a=ann.querySelector('a'); a.href=it.href; a.querySelector('span').textContent=it.text; a.querySelector('em').textContent=it.cta+' →'; key='duckomo-ann-'+it.id; annCheck(); };
   // proof numbers and bento meter from the live run
   fetch('https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/status.json?t='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(s){
     if(!s||!s.run) return;
