@@ -1084,6 +1084,46 @@
     .ab-me { grid-template-columns: 1fr; padding: 24px 20px; }
     .ab-follow { padding: 24px 20px; }
   }
+  /* ===== Updates: Latest + Watch / Read / Build log ===== */
+  .up-latest { margin-top: 26px; }
+  .ul { display: grid; grid-template-columns: minmax(0, 340px) 1fr; border-radius: 22px; overflow: hidden; text-align: left; text-decoration: none; color: var(--text); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line); transition: border-color .3s; }
+  .ul:hover { border-color: rgba(94,234,212,.5); text-decoration: none; }
+  .ul-media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0912; }
+  .ul-media::before { content: ""; position: absolute; inset: -20px; background: var(--bg) center / cover; filter: blur(24px) brightness(.45); }
+  .ul-media img { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+  .ul-media .vd-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .ul-text { display: grid; place-items: center; font-size: 3rem; font-weight: 800; color: var(--teal-lt); background: linear-gradient(150deg, #13202a, #17132a); }
+  .ul-tx { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 32px; }
+  .ul-k { font: 500 .72rem/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); }
+  .ul-tx b { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 800; line-height: 1.2; }
+  .ul-s { color: var(--muted); line-height: 1.55; }
+  .ul-cta { align-self: flex-start; margin-top: 6px; }
+  .up-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; text-align: left; }
+  .up-col { display: flex; flex-direction: column; padding: 18px; border-radius: 20px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+  .up-ch { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .up-ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(94,234,212,.12); color: var(--teal-lt); }
+  .up-ic svg { width: 18px; height: 18px; }
+  .up-ch b { display: block; font-size: 1.05rem; }
+  .up-ch small { display: block; font-size: .76rem; color: var(--muted); }
+  .up-list { display: flex; flex-direction: column; }
+  .ur { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: 12px; color: var(--text); text-decoration: none; transition: background .2s; }
+  .ur + .ur { border-top: 1px solid rgba(255,255,255,.05); }
+  .ur:hover { background: rgba(255,255,255,.05); text-decoration: none; }
+  .ur-th { position: relative; width: 48px; height: 64px; flex: none; border-radius: 10px; overflow: hidden; background: #0b0912; display: grid; place-items: center; }
+  .ur-th img { width: 100%; height: 100%; object-fit: cover; }
+  .ur-pl { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.55); }
+  .ur-pl::after { content: ""; position: absolute; left: 8px; top: 6px; border: 5px solid transparent; border-left: 7px solid #fff; border-right: 0; }
+  .ur-num, .ur-rel { background: linear-gradient(150deg, #13202a, #17132a); color: var(--teal-lt); font-weight: 800; font-size: .95rem; }
+  .ur-rel { font: 600 .66rem "JetBrains Mono", ui-monospace, monospace; color: #fff; }
+  .ur-tx { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .ur-tx b { font-size: .88rem; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ur-tx small { font-size: .72rem; color: var(--muted); }
+  .ur-empty { color: var(--muted); font-size: .85rem; padding: 12px 6px; }
+  .up-all { margin-top: auto; padding-top: 12px; font-size: .82rem; font-weight: 600; color: var(--teal-lt); text-decoration: none; }
+  .up-all:hover { text-decoration: underline; }
+  .up-foot { margin-top: 12px; }
+  @media (max-width: 920px) { .up-cols { grid-template-columns: 1fr; } .ul { grid-template-columns: 1fr; } .ul-media { aspect-ratio: 16 / 10; } }
+  @media (max-width: 560px) { .ul-tx { padding: 18px; } }
 </style>
 </head>
 <body>
@@ -1156,23 +1196,26 @@
 
   <section class="sec" id="updates" aria-labelledby="updates-h">
     <h2 id="updates-h">What's <em>new</em></h2>
-    <p class="lede">Every video, newsletter issue, milestone and release from the build, newest first, all in one place.</p>
-    <div class="up-bar">
-      <div class="vd-chips up-chips" role="tablist" aria-label="Filter updates">
-        <button role="tab" aria-selected="true" data-f="all">All</button>
-        <button role="tab" aria-selected="false" data-f="video">Videos</button>
-        <button role="tab" aria-selected="false" data-f="newsletter">Newsletter</button>
-        <button role="tab" aria-selected="false" data-f="milestone">Milestones</button>
-        <button role="tab" aria-selected="false" data-f="release">Code</button>
+    <p class="lede">The newest from the build, sorted into three: things to watch, things to read and the build log.</p>
+    <div class="up-latest" id="up-latest"></div>
+    <div class="up-cols">
+      <div class="up-col">
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><div><b>Watch</b><small>Shorts and videos on YouTube</small></div></div>
+        <div class="up-list" id="up-watch"></div>
+        <a class="up-all" href="https://www.youtube.com/@theduckomo" target="_blank" rel="noopener">All videos on YouTube →</a>
+      </div>
+      <div class="up-col">
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read</b><small>Duckumentation, the weekly build log</small></div></div>
+        <div class="up-list" id="up-read"></div>
+        <a class="up-all" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe on LinkedIn →</a>
+      </div>
+      <div class="up-col">
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Build log</b><small>Milestones and code releases</small></div></div>
+        <div class="up-list" id="up-log"></div>
+        <a class="up-all" href="#journey">See the full journey ↓</a>
       </div>
     </div>
-    <div class="up-grid" id="up-grid" aria-live="polite"></div>
-    <div class="up-foot">
-      <button class="ghost up-more" id="up-more" hidden>Show all updates</button>
-      <span class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube</span>
-      <a class="vd-sub" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>YouTube</a>
-      <a class="nl-sub-btn" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
-    </div>
+    <div class="up-foot"><span class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube</span></div>
   </section>
 
   <dialog class="vd-modal" id="vd-modal" aria-label="Video player">
@@ -1651,7 +1694,6 @@ RobotState(1h)
   var FEED='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/videos.json';
   var REL='https://api.github.com/repos/SykamVenkata/duckomo-realtime-lakehouse/releases?per_page=6';
   var NL_URL='https://www.linkedin.com/newsletters/7536956762021703681/';
-  var grid=document.getElementById('up-grid'), more=document.getElementById('up-more');
   var modal=document.getElementById('vd-modal'), frame=document.getElementById('vd-frame'), cap=document.getElementById('vd-cap');
   var SHOW=7, filt='all', expanded=false, items={}, hideVideos={};
   var KIND={video:'Video',short:'Short',newsletter:'Newsletter',milestone:'Milestone',release:'Release'};
@@ -1740,28 +1782,59 @@ RobotState(1h)
   modal.addEventListener('click',function(e){ if(e.target===modal){ frame.innerHTML=''; modal.close() } });
   modal.addEventListener('close',function(){ frame.innerHTML='' });
 
+  function fmtS(iso){ var d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'}) }
+  function opener(el,it){
+    el.addEventListener('click',function(e){ var vid=it.type==='video'?it.id:it.video; if(vid||it.local){ e.preventDefault(); play(it,vid); } });
+  }
+  function row(it){
+    var a=document.createElement('a'); a.className='ur ur-'+it.type; a.href=it.url||'#';
+    var internal=/^#/.test(it.url||'');
+    if(it.type!=='video'&&!it.video&&!it.local&&!internal){ a.target='_blank'; a.rel='noopener'; }
+    var th=document.createElement('span'); th.className='ur-th';
+    if(it.type==='video'){ var im=document.createElement('img'); im.loading='lazy'; im.alt=''; im.src=it.short?'https://i.ytimg.com/vi/'+it.id+'/oar2.jpg':it.thumb; im.onerror=function(){ im.onerror=null; im.src=it.thumb }; th.appendChild(im); var pl=document.createElement('i'); pl.className='ur-pl'; th.appendChild(pl); }
+    else if(it.type==='newsletter'){ th.className+=' ur-num'; th.textContent='#'+String(it.n).padStart(2,'0'); }
+    else if(it.type==='release'){ th.className+=' ur-rel'; th.textContent=it.id; }
+    else { var ph=document.createElement('img'); ph.loading='lazy'; ph.alt=''; ph.src=it.image; th.appendChild(ph); }
+    a.appendChild(th);
+    var tx=document.createElement('span'); tx.className='ur-tx';
+    var t=document.createElement('b'); t.textContent=it.title; tx.appendChild(t);
+    var m=document.createElement('small');
+    var lab=it.type==='video'?(it.short?'Short':'Video'):it.type==='newsletter'?'Issue '+it.n:it.type==='release'?'Release':'Milestone';
+    m.textContent=lab+' · '+fmtS(it.date)+(it.type==='video'&&it.views!=null?' · '+num(it.views)+' views':'');
+    tx.appendChild(m); a.appendChild(tx);
+    opener(a,it); return a;
+  }
+  function latest(it){
+    var box=document.getElementById('up-latest'); box.innerHTML=''; if(!it) return;
+    var a=document.createElement('a'); a.className='ul'; a.href=it.url||'#';
+    if(it.type!=='video'&&!it.video&&!it.local){ a.target='_blank'; a.rel='noopener'; }
+    var md=document.createElement('span'); md.className='ul-media';
+    var src=it.type==='video'?(it.short?'https://i.ytimg.com/vi/'+it.id+'/oar2.jpg':it.thumb):it.image;
+    if(src){ md.style.setProperty('--bg','url("'+src+'")'); var im=document.createElement('img'); im.alt=''; im.src=src; md.appendChild(im); }
+    else { md.className+=' ul-text'; md.textContent=it.type==='newsletter'?'#'+String(it.n).padStart(2,'0'):it.id; }
+    if(it.type==='video'||it.video||it.local){ var pl=document.createElement('span'); pl.className='vd-play'; md.appendChild(pl); }
+    a.appendChild(md);
+    var tx=document.createElement('span'); tx.className='ul-tx';
+    var k=document.createElement('span'); k.className='ul-k'; k.textContent='Latest · '+(it.type==='milestone'?'Milestone':it.type==='video'?'Video':it.type==='newsletter'?'Duckumentation #'+it.n:'Release')+' · '+fmt(it.date); tx.appendChild(k);
+    var t=document.createElement('b'); t.textContent=it.title; tx.appendChild(t);
+    if(it.summary){ var p=document.createElement('span'); p.className='ul-s'; p.textContent=it.summary; tx.appendChild(p); }
+    var c=document.createElement('span'); c.className='cta ul-cta'; c.textContent=(it.cta||(it.type==='video'?'Watch':it.type==='newsletter'?'Read the issue':'Open'))+' →'; tx.appendChild(c);
+    a.appendChild(tx); opener(a,it); box.appendChild(a);
+  }
+  function fill(id,arr){ var el=document.getElementById(id); el.innerHTML=''; arr.slice(0,3).forEach(function(it){ el.appendChild(row(it)) }); if(!arr.length){ var e=document.createElement('p'); e.className='ur-empty'; e.textContent='Coming soon.'; el.appendChild(e); } }
   function render(){
-    var all=list(), shown=filt==='all'?all:all.filter(function(it){return it.type===filt});
-    grid.innerHTML='';
-    var lead=filt==='all'?featured(all):null;
-    if(lead){ grid.appendChild(card(lead,true)); shown=shown.filter(function(it){return it!==lead}); }
-    var cap2=expanded?shown.length:(lead?5:6);
-    shown.slice(0,cap2).forEach(function(it,i){ var c=card(it,false); if(!expanded&&lead&&i===4) c.classList.add('up-x'); grid.appendChild(c) });
-    if(!grid.children.length){ var e=document.createElement('p'); e.className='vd-empty'; e.textContent='Nothing here yet. It lands here the moment it is published.'; grid.appendChild(e); }
-    more.hidden=shown.length<=cap2&&!(lead&&!expanded&&shown.length>4&&matchMedia('(max-width: 560px)').matches); more.textContent=expanded?'Show fewer':'Show all '+(all.length)+' updates';
-    // the announcement bar follows the newest item
+    var everything=Object.keys(items).map(function(k){return items[k]}).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) });
+    var all=list(), lead=featured(all);
+    latest(lead);
+    fill('up-watch', everything.filter(function(it){return it.type==='video'}));
+    fill('up-read', everything.filter(function(it){return it.type==='newsletter'}));
+    fill('up-log', everything.filter(function(it){return it.type==='milestone'||it.type==='release'}));
     var n=all[0]; if(n&&window.__annSet){
       var vid=n.type==='video'?n.id:null;
       var text=n.type==='video'?'New video: '+n.title:n.type==='newsletter'?'Duckumentation #'+n.n+': '+n.title:n.type==='release'?'New release: '+n.title:n.title;
       window.__annSet({id:n.uid.replace(/[^a-z0-9]/gi,''), href:vid?(n.short?'https://www.youtube.com/shorts/'+vid:n.url):(n.video?'https://www.youtube.com/shorts/'+n.video:n.url), text:text, cta:n.type==='newsletter'?'Read':n.type==='release'?'See':'Watch'});
     }
   }
-  document.querySelectorAll('.up-chips button').forEach(function(b){ b.addEventListener('click',function(){
-    filt=b.dataset.f; expanded=false;
-    document.querySelectorAll('.up-chips button').forEach(function(x){ x.setAttribute('aria-selected',String(x===b)) });
-    render();
-  })});
-  more.addEventListener('click',function(){ expanded=!expanded; render() });
   render();
 
   function j(u,o){ return fetch(u,o).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
