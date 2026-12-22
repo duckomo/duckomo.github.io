@@ -964,6 +964,13 @@
   }
   @media (max-width: 720px) { .nav.solid .nav-in { margin: 8px 8px 0; height: 56px; border-radius: 16px; } }
   @media (prefers-reduced-motion: reduce) { .nav-ind, .nav-in { transition: none; } }
+  .home-card { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 28px; align-items: center; max-width: 760px; margin: 48px auto 0; padding: 18px; border-radius: 20px; background: var(--glass); border: 1px solid var(--line); }
+  .home-card img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .home-card .when { color: var(--yellow); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .home-card b { display: block; margin-top: 6px; font-size: 1.25rem; font-weight: 700; }
+  .home-card p { margin: 8px 0 16px; color: var(--muted); line-height: 1.55; }
+  .home-card small { display: block; margin-top: 14px; font-size: .72rem; color: var(--muted); opacity: .8; }
+  @media (max-width: 720px) { .home-card { grid-template-columns: 1fr; max-width: 420px; } }
 </style>
 </head>
 <body>
@@ -1300,6 +1307,16 @@ RobotState(1h)
         </g>
       </svg></div></div>
     </div>
+    <figure class="home-card">
+      <img src="/media/duckomo-home.jpg" width="800" height="1000" loading="lazy" alt="The real Duckomo™ robot standing on a table at home">
+      <figcaption>
+        <span class="when">December 21, 2026</span>
+        <b>The real Duckomo™ is home</b>
+        <p>Unboxed, charged and connected. Next: first real steps, then live telemetry into the same Fabric pipeline.</p>
+        <a class="ghost" href="https://youtube.com/shorts/lEJFXlyeFak" target="_blank" rel="noopener">Watch the unboxing ↗</a>
+        <small>Robot hardware: Hiwonder WonderDuck. Duckomo™ is an independent project.</small>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="sec about" id="about" aria-labelledby="about-h">
