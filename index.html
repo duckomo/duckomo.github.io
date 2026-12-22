@@ -978,7 +978,7 @@
 <a class="skip" href="#videos">Skip to content</a>
 <header class="nav" id="nav">
   <div class="ann" id="ann" role="region" aria-label="Announcement">
-    <a href="https://www.linkedin.com/pulse/duckomo-gets-envelope-dashboard-fall-alarm-narendra-sykam-xymuf" target="_blank" rel="noopener"><b>New</b><span>Duckumentation #2: Duckomo™ gets an envelope, a dashboard and a fall alarm</span><em>Read →</em></a>
+    <a href="https://www.youtube.com/shorts/lEJFXlyeFak" target="_blank" rel="noopener"><b>New</b><span>The real Duckomo™ is home: watch the unboxing</span><em>Watch →</em></a>
     <button class="ann-x" id="ann-x" aria-label="Dismiss announcement">×</button>
   </div>
   <div class="nav-in">
@@ -1570,6 +1570,7 @@ RobotState(1h)
   var RAW='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/videos.json';
   var LAUNCH={id:'launch',title:'Duckomo™ launch video',local:'/media/duckomo-launch.mp4',thumb:'/media/duckomo-poster.jpg',published:'2026-12-10T12:00:00Z',tags:['simulation','pipeline'],short:false,credit:'Video and edit by Narendra Sykam · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me'};
   var FALLBACK=[
+    {id:'lEJFXlyeFak',title:'Hiwonder WonderDuck Unboxing | My Robot Duck Arrived',url:'https://www.youtube.com/shorts/lEJFXlyeFak',short:true,published:'2026-12-22T07:06:43Z',views:null,thumb:'https://i.ytimg.com/vi/lEJFXlyeFak/hqdefault.jpg',tags:['real']},
     {id:'-UwgpB43VRg',title:'Duckomo™ learned to get back up after a fall (in simulation)',url:'https://www.youtube.com/shorts/-UwgpB43VRg',short:true,published:'2026-12-18T03:46:05+00:00',views:117,thumb:'https://i.ytimg.com/vi/-UwgpB43VRg/hqdefault.jpg',tags:['simulation','pipeline']},
     {id:'tZPZXCy0FGU',title:'Meet Duckomo™, the robot duck that streams into the Lakehouse',url:'https://www.youtube.com/shorts/tZPZXCy0FGU',short:true,published:'2026-12-11T13:53:35+00:00',views:184,thumb:'https://i.ytimg.com/vi/tZPZXCy0FGU/hqdefault.jpg',tags:['simulation','pipeline']}
   ];
@@ -1638,10 +1639,39 @@ RobotState(1h)
     document.querySelectorAll('.vd-chips button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.f===f))});
   }
   document.querySelectorAll('.vd-chips button').forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.f)})});
-  render(FALLBACK);
+  var current=FALLBACK.slice();
+  function tagsOf(t){ t=t.toLowerCase(); var g=[];
+    if(/simulat|digital twin|mujoco/.test(t)) g.push('simulation');
+    if(/real duck|unbox|first real|real robot|arrived/.test(t)) g.push('real');
+    if(/lakehouse|pipeline|fabric|eventstream|kafka|dashboard/.test(t)) g.push('pipeline');
+    return g; }
+  function merge(extra){
+    var seen={}; current.forEach(function(v){ seen[v.id]=1 });
+    var add=extra.filter(function(v){ return !seen[v.id] });
+    if(!add.length) return;
+    current=current.concat(add).sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) });
+    render(current);
+  }
+  // newest uploads straight from YouTube, so a new video shows here the moment it is public
+  function liveUploads(){
+    var KEY='AIzaSyDAi6yrT7ExFJx9fVOMe-dR-BTRuZRr1hE', API='https://www.googleapis.com/youtube/v3/';
+    fetch(API+'playlistItems?part=contentDetails&maxResults=12&playlistId=UUYi-wWy34wNPwgPDG8qZdRA&key='+KEY).then(function(r){return r.ok?r.json():null}).then(function(p){
+      if(!p||!p.items) return null;
+      var ids=p.items.map(function(i){return i.contentDetails.videoId}).join(',');
+      return fetch(API+'videos?part=snippet,contentDetails,statistics,status&id='+ids+'&key='+KEY).then(function(r){return r.ok?r.json():null});
+    }).then(function(d){
+      if(!d||!d.items) return;
+      merge(d.items.filter(function(i){ return i.status&&i.status.privacyStatus==='public' }).map(function(i){
+        var m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(i.contentDetails.duration||'')||[], secs=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);
+        var title=(i.snippet.title||'').replace(/\s*#\S+/g,'').trim(), short=secs>0&&secs<=180;
+        return {id:i.id, title:title, short:short, url:short?'https://www.youtube.com/shorts/'+i.id:'https://www.youtube.com/watch?v='+i.id, published:i.snippet.publishedAt, views:+(i.statistics&&i.statistics.viewCount)||null, thumb:'https://i.ytimg.com/vi/'+i.id+'/hqdefault.jpg', tags:tagsOf(title+' '+(i.snippet.description||''))};
+      }));
+    }).catch(function(){});
+  }
+  render(current);
   fetch(RAW+'?t='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(d&&d.videos&&d.videos.length) render(d.videos);
-  }).catch(function(){});
+    if(d&&d.videos&&d.videos.length){ var feed=d.videos.slice(); FALLBACK.forEach(function(f){ if(!feed.some(function(v){return v.id===f.id})) feed.push(f) }); current=feed.sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) }); render(current); }
+  }).catch(function(){}).then(liveUploads);
   // newsletter
   function nl(d){
     if(!d||!d.issues||!d.issues.length) return;
@@ -1693,7 +1723,7 @@ RobotState(1h)
 })();
 (function(){
   // announcement bar
-  var ann=document.getElementById('ann'), key='duckomo-ann-2';
+  var ann=document.getElementById('ann'), key='duckomo-ann-3';
   try{ if(localStorage.getItem(key)) ann.classList.add('gone') }catch(e){}
   if(!ann.classList.contains('gone')) document.body.classList.add('has-ann');
   document.getElementById('ann-x').addEventListener('click',function(){ ann.classList.add('gone'); document.body.classList.remove('has-ann'); try{localStorage.setItem(key,'1')}catch(e){} });
