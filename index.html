@@ -1639,18 +1639,18 @@ RobotState(1h)
     document.querySelectorAll('.vd-chips button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.f===f))});
   }
   document.querySelectorAll('.vd-chips button').forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.f)})});
-  var current=FALLBACK.slice();
+  var vids=FALLBACK.slice();
   function tagsOf(t){ t=t.toLowerCase(); var g=[];
     if(/simulat|digital twin|mujoco/.test(t)) g.push('simulation');
     if(/real duck|unbox|first real|real robot|arrived/.test(t)) g.push('real');
     if(/lakehouse|pipeline|fabric|eventstream|kafka|dashboard/.test(t)) g.push('pipeline');
     return g; }
   function merge(extra){
-    var seen={}; current.forEach(function(v){ seen[v.id]=1 });
+    var seen={}; vids.forEach(function(v){ seen[v.id]=1 });
     var add=extra.filter(function(v){ return !seen[v.id] });
     if(!add.length) return;
-    current=current.concat(add).sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) });
-    render(current);
+    vids=vids.concat(add).sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) });
+    render(vids);
   }
   // newest uploads straight from YouTube, so a new video shows here the moment it is public
   function liveUploads(){
@@ -1668,9 +1668,9 @@ RobotState(1h)
       }));
     }).catch(function(){});
   }
-  render(current);
+  render(vids);
   fetch(RAW+'?t='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(d&&d.videos&&d.videos.length){ var feed=d.videos.slice(); FALLBACK.forEach(function(f){ if(!feed.some(function(v){return v.id===f.id})) feed.push(f) }); current=feed.sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) }); render(current); }
+    if(d&&d.videos&&d.videos.length){ var feed=d.videos.slice(); FALLBACK.forEach(function(f){ if(!feed.some(function(v){return v.id===f.id})) feed.push(f) }); vids=feed.sort(function(a,b){ return String(b.published).localeCompare(String(a.published)) }); render(vids); }
   }).catch(function(){}).then(liveUploads);
   // newsletter
   function nl(d){
