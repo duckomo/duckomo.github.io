@@ -889,7 +889,7 @@
   .jt { position: relative; max-width: 1120px; margin: 30px auto 0; padding-top: 74px; }
   .jt-line { position: absolute; height: 3px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 8px, transparent 8px 14px); }
   .jt-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-lt) 70%, var(--yellow)); box-shadow: 0 0 14px rgba(94,234,212,.5); transition: width 2.2s linear, height 2.2s linear; }
-  .jt-list { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .jt-list { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; text-align: center; }
   .jt-list li { position: relative; }
   .jt-dot { position: relative; z-index: 1; display: block; width: 18px; height: 18px; margin: -9px auto 16px; border-radius: 50%; background: var(--bg, #0d0b14); border: 2px solid rgba(255,255,255,.3); box-sizing: border-box; }
   .jt-list .done .jt-dot { background: var(--teal); border-color: var(--teal-lt); box-shadow: 0 0 10px rgba(94,234,212,.5); }
@@ -1209,11 +1209,11 @@
       <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
       <p class="about">Duckomo™ is my robot duck and the star of an open source data engineering project. Every step he takes becomes data, streamed in real time into Microsoft Fabric and checked by the same pipeline every hour.</p>
       <p class="byline">Created and maintained by <a href="#about" rel="author">Narendra Sykam</a>, Senior Data Engineer</p>
-      <div class="terminal" id="status" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot home and being set up">
+      <div class="terminal" id="status" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot streaming into Fabric">
         <span class="k">twin</span><span class="v" data-v="twin">simulation</span><span class="s ok" data-s="twin"><i></i><span>WALKING</span></span>
         <span class="k">pipeline</span><span class="v" data-v="pipeline">Microsoft Fabric</span><span class="s ok" data-s="pipeline"><i></i><span>LIVE</span></span>
-        <span class="k">robot</span><span class="v" data-v="robot">real duck</span><span class="s ok" data-s="robot"><i></i><span>HOME!</span></span>
-        <span class="t-upd" id="status-upd">Status updated December 21, 2026</span>
+        <span class="k">robot</span><span class="v" data-v="robot">real duck</span><span class="s ok" data-s="robot"><i></i><span>IN FABRIC</span></span>
+        <span class="t-upd" id="status-upd">Status updated December 26, 2026</span>
       </div>
       <div class="actions">
         <a class="cta" href="#updates">See what's new</a>
@@ -1269,7 +1269,7 @@
     <p class="lede">Every hour a fresh pipeline run streams a simulated hour of Duckomo™ through Bronze, the data contract, Silver and Gold. These numbers come straight from that run.</p>
 
     <div class="ov">
-      <div class="ov-top"><span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="ov-note">Simulated telemetry until the real duck streams</span></div>
+      <div class="ov-top"><span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="ov-note">Hourly runs use simulated telemetry. Real walks join when the duck is switched on.</span></div>
 
       <div class="ov-grid">
         <div class="ov-main">
@@ -1454,7 +1454,7 @@ RobotState(1h)
 
   <section class="sec" id="journey" aria-labelledby="journey-h">
     <h2 id="journey-h">The build <em>journey</em></h2>
-    <p class="lede">New milestones land here as the real duck joins the pipeline.</p>
+    <p class="lede">New milestones land here as the real duck learns new skills.</p>
     <div class="jt" id="jt">
       <div class="jt-line" id="jt-line"><i class="jt-fill" id="jt-fill"></i></div>
       <ol class="jt-list">
@@ -1463,10 +1463,11 @@ RobotState(1h)
         <li class="done" tabindex="0"><span class="jt-dot"></span><span class="when">Dec 10, 2026</span><b>Streaming into Fabric</b><p>Eventstream, Eventhouse and a Bronze lakehouse.</p></li>
         <li class="done" tabindex="0"><span class="jt-dot"></span><span class="when">Dec 14, 2026</span><b>Silver, Gold and a dashboard</b><p>Hourly Spark runs and a Fabric Real-Time Dashboard.</p></li>
         <li class="done" tabindex="0"><span class="jt-dot"></span><span class="when">Dec 21, 2026</span><b>The real duck is home</b><p>Shipped December 11, home December 21.</p></li>
-        <li class="now" tabindex="0"><span class="jt-dot"></span><span class="when">Now</span><b>First real steps</b><p>Unboxing, setup and calibration.</p></li>
-        <li class="next" tabindex="0"><span class="jt-dot"></span><span class="when">Next</span><b>Real data, live here</b><p>The real robot streams into the same pipeline.</p></li>
+        <li class="done" tabindex="0"><span class="jt-dot"></span><span class="when">Dec 23, 2026</span><b>Real data, live in Fabric</b><p>His first real walks stream into the same pipeline, no code changes.</p></li>
+        <li class="now" tabindex="0"><span class="jt-dot"></span><span class="when">Now</span><b>Robot versus twin</b><p>Same walks side by side: joint temperatures, balance and the trained walk.</p></li>
+        <li class="next" tabindex="0"><span class="jt-dot"></span><span class="when">Next</span><b>What the camera sees</b><p>A first look at his 8 MP camera.</p></li>
       </ol>
-      <div class="jt-duck dk" id="jt-duck" aria-hidden="true"><span class="jt-bubble">I'm home!</span><div class="dk-in"><svg viewBox="0 0 48 58" width="46" height="56">
+      <div class="jt-duck dk" id="jt-duck" aria-hidden="true"><span class="jt-bubble">I'm live!</span><div class="dk-in"><svg viewBox="0 0 48 58" width="46" height="56">
         <g class="dk-leg dk-l"><rect x="17" y="38" width="5" height="13" rx="2.5" fill="#1d1b24"/><ellipse cx="18.5" cy="52" rx="5" ry="2.6" fill="#F5C518"/></g>
         <g class="dk-leg dk-r"><rect x="26" y="38" width="5" height="13" rx="2.5" fill="#1d1b24"/><ellipse cx="29.5" cy="52" rx="5" ry="2.6" fill="#F5C518"/></g>
         <g class="dk-body">

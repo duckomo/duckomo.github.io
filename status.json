@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-26",
   "twin": {
     "label": "simulation",
     "state": "WALKING",
@@ -12,10 +12,10 @@
   },
   "robot": {
     "label": "real duck",
-    "state": "HOME!",
+    "state": "IN FABRIC",
     "ok": true
   },
-  "road_stage": 1,
+  "road_stage": 2,
   "phases": [
     {
       "name": "Local pipeline",
@@ -23,11 +23,11 @@
     },
     {
       "name": "Azure and Fabric",
-      "state": "now"
+      "state": "done"
     },
     {
       "name": "Real duck live",
-      "state": "next"
+      "state": "now"
     },
     {
       "name": "Data products",
