@@ -1753,13 +1753,25 @@ RobotState(1h)
     }
     var src=it.thumb||it.image;
     var img=document.createElement('img'); img.loading='lazy'; img.alt='';
-    if(it.type==='video'&&it.short){ src='https://i.ytimg.com/vi/'+it.id+'/oar2.jpg'; img.onerror=function(){ img.onerror=null; img.src=it.thumb; img.className='wide'; m.style.setProperty('--bg','url("'+it.thumb+'")'); }; }
+    if(it.type==='video'&&it.short){ img.className='photo'; src=shortThumb(img,it.id); }
+    else { img.src=src; img.className=(it.type==='video')?'wide':'photo'; }
     m.style.setProperty('--bg','url("'+src+'")');
-    img.src=src; img.className=(it.type==='video'&&!it.short)?'wide':'photo';
     m.appendChild(img);
     if(it.type==='video'||it.video||it.local){ var pl=document.createElement('span'); pl.className='vd-play'; m.appendChild(pl); }
     if(it.type==='video'&&it.views!=null){ var vw=document.createElement('span'); vw.className='vd-views'; vw.dataset.n=it.views; vw.innerHTML='<i></i><b></b> views'; vw.querySelector('b').textContent=num(it.views); m.appendChild(vw); }
     return m;
+  }
+  // Shorts: YouTube serves a custom thumbnail only in its landscape sizes, as a vertical
+  // picture with blurred sides. Load those and crop to the centre strip; oar2 gives the
+  // Short's own shape (9:16 or 4:5) and is the last fallback.
+  function shortThumb(img,id){
+    var base='https://i.ytimg.com/vi/'+id+'/', oar=base+'oar2.jpg', c=['maxresdefault','hq720','hqdefault'], i=0;
+    img.style.objectFit='cover'; img.style.aspectRatio='9 / 16';
+    var p=new Image(); p.onload=function(){ if(p.naturalWidth&&p.naturalHeight) img.style.aspectRatio=p.naturalWidth+' / '+p.naturalHeight; }; p.src=oar;
+    function next(){ i++; if(i<c.length){ img.src=base+c[i]+'.jpg'; } else { img.onerror=null; img.onload=null; img.src=oar; } }
+    img.onerror=next; img.onload=function(){ if(img.naturalWidth<=120&&img.src.indexOf('oar2')<0) next(); };
+    img.src=base+c[0]+'.jpg';
+    return base+c[0]+'.jpg';
   }
   function card(it,big){
     var a=document.createElement('a'); a.className='uc uc-'+it.type+(big?' uc-big':''); a.href=it.url||'#';
@@ -1806,7 +1818,7 @@ RobotState(1h)
     var internal=/^#/.test(it.url||'');
     if(it.type!=='video'&&!it.video&&!it.local&&!internal){ a.target='_blank'; a.rel='noopener'; }
     var th=document.createElement('span'); th.className='ur-th';
-    if(it.type==='video'){ var im=document.createElement('img'); im.loading='lazy'; im.alt=''; im.src=it.short?'https://i.ytimg.com/vi/'+it.id+'/oar2.jpg':it.thumb; im.onerror=function(){ im.onerror=null; im.src=it.thumb }; th.appendChild(im); var pl=document.createElement('i'); pl.className='ur-pl'; th.appendChild(pl); }
+    if(it.type==='video'){ var im=document.createElement('img'); im.loading='lazy'; im.alt=''; if(it.short){ shortThumb(im,it.id); } else { im.src=it.thumb; } th.appendChild(im); var pl=document.createElement('i'); pl.className='ur-pl'; th.appendChild(pl); }
     else if(it.type==='newsletter'){ th.className+=' ur-num'; th.textContent='#'+String(it.n).padStart(2,'0'); }
     else if(it.type==='release'){ th.className+=' ur-rel'; th.textContent=it.id; }
     else { var ph=document.createElement('img'); ph.loading='lazy'; ph.alt=''; ph.src=it.image; th.appendChild(ph); }
@@ -1824,8 +1836,8 @@ RobotState(1h)
     var a=document.createElement('a'); a.className='ul'; a.href=it.url||'#';
     if(it.type!=='video'&&!it.video&&!it.local){ a.target='_blank'; a.rel='noopener'; }
     var md=document.createElement('span'); md.className='ul-media';
-    var src=it.type==='video'?(it.short?'https://i.ytimg.com/vi/'+it.id+'/oar2.jpg':it.thumb):it.image;
-    if(src){ md.style.setProperty('--bg','url("'+src+'")'); var im=document.createElement('img'); im.alt=''; im.src=src; md.appendChild(im); }
+    var src=it.type==='video'?(it.short?'https://i.ytimg.com/vi/'+it.id+'/maxresdefault.jpg':it.thumb):it.image;
+    if(src){ md.style.setProperty('--bg','url("'+src+'")'); var im=document.createElement('img'); im.alt=''; if(it.type==='video'&&it.short){ shortThumb(im,it.id); } else { im.src=src; } md.appendChild(im); }
     else { md.className+=' ul-text'; md.textContent=it.type==='newsletter'?'#'+String(it.n).padStart(2,'0'):it.id; }
     if(it.type==='video'||it.video||it.local){ var pl=document.createElement('span'); pl.className='vd-play'; md.appendChild(pl); }
     a.appendChild(md);
