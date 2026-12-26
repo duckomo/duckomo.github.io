@@ -3,6 +3,16 @@
   "items": [
     {
       "type": "milestone",
+      "id": "real-duck-live",
+      "date": "2026-12-24T05:45:00Z",
+      "title": "The real Duckomo™ streams live into Fabric",
+      "summary": "His first real walk lasted 20.6 seconds and covered 0.89 m with no falls. 1,138 real frames passed every check with no code changes, and his knees showed up at 81 °C.",
+      "image": "/media/duckomo-live-in-fabric.jpg",
+      "url": "https://www.linkedin.com/pulse/duckomo-home-first-contact-real-robot-narendra-sykam-7pfpc",
+      "cta": "Read Duckumentation #3"
+    },
+    {
+      "type": "milestone",
       "id": "duckomo-home",
       "date": "2026-12-21T18:00:00Z",
       "title": "The real Duckomo™ is home",
