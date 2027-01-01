@@ -1744,7 +1744,7 @@ RobotState(1h)
   }
   function media(it){
     var m=document.createElement('div'); m.className='uc-media';
-    if(it.type==='newsletter'){
+    if(it.type==='newsletter'&&!it.image){
       m.className+=' uc-nl'; m.innerHTML='<span class="uc-nlw">DUCKUMENTATION</span><b></b><span class="uc-nlby">by Duckomo™</span>';
       m.querySelector('b').textContent='#'+String(it.n).padStart(2,'0'); return m;
     }
@@ -1755,7 +1755,7 @@ RobotState(1h)
     var src=it.thumb||it.image;
     var img=document.createElement('img'); img.loading='lazy'; img.alt='';
     if(it.type==='video'&&it.short){ img.className='photo'; src=shortThumb(img,it.id); }
-    else { img.src=src; img.className=(it.type==='video')?'wide':'photo'; }
+    else { img.src=src; img.className=(it.type==='video'||it.type==='newsletter')?'wide':'photo'; }
     m.style.setProperty('--bg','url("'+src+'")');
     m.appendChild(img);
     if(it.type==='video'||it.video||it.local){ var pl=document.createElement('span'); pl.className='vd-play'; m.appendChild(pl); }
@@ -1820,7 +1820,7 @@ RobotState(1h)
     if(it.type!=='video'&&!it.video&&!it.local&&!internal){ a.target='_blank'; a.rel='noopener'; }
     var th=document.createElement('span'); th.className='ur-th';
     if(it.type==='video'){ var im=document.createElement('img'); im.loading='lazy'; im.alt=''; if(it.short){ shortThumb(im,it.id); } else { im.src=it.thumb; } th.appendChild(im); var pl=document.createElement('i'); pl.className='ur-pl'; th.appendChild(pl); }
-    else if(it.type==='newsletter'){ th.className+=' ur-num'; th.textContent='#'+String(it.n).padStart(2,'0'); }
+    else if(it.type==='newsletter'&&!it.image){ th.className+=' ur-num'; th.textContent='#'+String(it.n).padStart(2,'0'); }
     else if(it.type==='release'){ th.className+=' ur-rel'; th.textContent=it.id; }
     else { var ph=document.createElement('img'); ph.loading='lazy'; ph.alt=''; ph.src=it.image; th.appendChild(ph); }
     a.appendChild(th);
@@ -1869,7 +1869,7 @@ RobotState(1h)
   var t=Math.floor(Date.now()/600000);
   Promise.all([
     j('/content.json?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.items||[]).forEach(function(m){ if(m.video) hideVideos[m.video]=1; add(Object.assign({uid:'m:'+m.id},m,{url:m.url||(m.video?'https://www.youtube.com/shorts/'+m.video:m.local)})) }) }),
-    j('/newsletter.json?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.issues||[]).forEach(function(i){ add({uid:'n:'+i.n, type:'newsletter', id:'n'+i.n, n:i.n, date:i.date+'T15:00:00Z', title:i.title, summary:i.dek, url:i.url}) }) }),
+    j('/newsletter.json?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.issues||[]).forEach(function(i){ add({uid:'n:'+i.n, type:'newsletter', id:'n'+i.n, n:i.n, date:i.date+'T15:00:00Z', title:i.title, summary:i.dek, url:i.url, image:i.image}) }) }),
     j(FEED+'?t='+t,{cache:'no-store'}).then(function(d){ (d&&d.videos||[]).forEach(video) }),
     j(REL).then(function(d){ (d||[]).filter(function(r){return !r.draft}).forEach(function(r){ add({uid:'r:'+r.tag_name, type:'release', id:r.tag_name, date:r.published_at, title:r.name||r.tag_name, summary:'Release notes, tests and the data contract on GitHub.', url:r.html_url}) }) })
   ]).then(function(){
