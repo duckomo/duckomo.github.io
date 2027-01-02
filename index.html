@@ -1447,6 +1447,25 @@
   @media (max-width: 920px) { .hmeta { justify-content: center; } .hero .live-strip { justify-content: center; } }
   @media (max-width: 560px) { .hmeta-div { display: none; } .hmeta { flex-direction: column; gap: 6px; } }
   .dchat { text-align: left; }
+  /* hero: live cards over the video, one glow, one accent */
+  .hv-cards { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hv-cards li { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; border-radius: 14px; background: rgba(13,11,22,.72); border: 1px solid rgba(94,234,212,.25); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-align: left; animation: hvc-in .6s cubic-bezier(.2,.8,.2,1) both; }
+  .hv-cards li:nth-child(2) { animation-delay: .25s; } .hv-cards li:nth-child(3) { animation-delay: .5s; }
+  .hv-cards li { padding: 5px 8px 5px 5px; gap: 7px; border-radius: 12px; min-width: 0; } .hv-cards li > span:last-child { min-width: 0; }
+  .hv-cards b { font-size: .8rem; } .hv-cards small { font-size: .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hvc-ic { width: 22px; height: 22px; border-radius: 7px; } .hvc-ic svg { width: 13px; height: 13px; }
+  .hvc-ic { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: rgba(94,234,212,.14); color: var(--teal-lt); } .hvc-ic svg { width: 15px; height: 15px; }
+  .hv-cards b { display: block; font-size: .84rem; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; }
+  .hv-cards small { display: block; font-size: .64rem; color: rgba(255,255,255,.72); }
+  @keyframes hvc-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hv-cards li { animation: none; } }
+  .hv-cards .hvc-ic { display: none; } .hv-cards li { padding: 6px 10px; }
+  @media (max-width: 560px) { .hv-cards { left: 6px; right: 6px; bottom: 6px; gap: 4px; } .hv-cards li { padding: 4px 7px; } }
+  .hero .headline em { text-shadow: 0 0 22px rgba(255,196,30,.45), 0 0 2px rgba(255,196,30,.3); }
+  .ask-try { background: var(--teal-lt); color: #06201d; }
+  .dm.bot p { background: rgba(94,234,212,.08); border-color: rgba(94,234,212,.25); }
+  .dchat-h small.rest i { background: var(--teal-lt); opacity: .7; }
+  .hero .live-strip b { color: var(--teal-lt); } .hero .live-strip i { background: var(--teal-lt); box-shadow: 0 0 8px var(--teal-lt); }
 </style>
 </head>
 <body>
@@ -1512,6 +1531,11 @@
         <video id="hero-video" src="/media/duckomo-hero.mp4?v=2" poster="/media/duckomo-hero-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Duckomo walking and saying: I learned to walk, to talk, and to stream my data into Microsoft Fabric"></video>
         <button class="hv-sound" id="hv-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="hv-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="hv-w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
         <figcaption class="hv-tag">Real robot · Jan 1, 2027</figcaption>
+        <ul class="hv-cards" id="hv-cards" aria-label="Live numbers" hidden>
+          <li><span class="hvc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z M3 14l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b id="hvc-1">--</b><small>frames in Fabric</small></span></li>
+          <li><span class="hvc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><b id="hvc-2">--</b><small>gates passed</small></span></li>
+          <li><span class="hvc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10M7 8l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b id="hvc-3">--</b><small>falls caught, 24 h</small></span></li>
+        </ul>
       </figure>
       <div class="dchat" id="ask" aria-labelledby="dchat-h">
         <div class="dchat-h"><span class="dchat-av" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20a18 18 0 0 1 36 0" fill="none" stroke="#0FA597" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="6" width="32" height="28" rx="12" fill="#F5C518"/><rect x="14" y="12" width="20" height="14" rx="5" fill="#15131b"/><circle cx="24" cy="19" r="3.2" fill="#5EEAD4"/></svg></span><div><b id="dchat-h">Ask Duckomo™</b><small id="dchat-st"><i></i>checking his status</small></div><em class="ask-try">Try it</em></div>
@@ -1879,6 +1903,10 @@ RobotState(1h)
     if(!s){ stEl.innerHTML='<i></i>status unavailable right now'; return; }
     stEl.className=s.state==='live'?'live':'rest';
     stEl.innerHTML='<i></i>'+(s.state==='live'?'streaming into Fabric now':'resting · last frame '+ago(since()));
+  }).then(function(){
+    var c=document.getElementById('hv-cards'), s=fb&&fb.stream, rr=st&&st.run, a=fb&&fb.alerts_24h; if(!c||!s||!rr||!a) return;
+    document.getElementById('hvc-1').textContent=n(s.total); document.getElementById('hvc-2').textContent=rr.gates_passed+' of '+rr.gates_total; document.getElementById('hvc-3').textContent=n(a.fall);
+    c.hidden=false;
   });
   var NOFAB="I can't reach my Fabric workspace right now. Try again in a minute.";
   var DOCS='https://github.com/SykamVenkata/duckomo-realtime-lakehouse';
