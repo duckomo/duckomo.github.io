@@ -1470,6 +1470,19 @@
   .hero { position: relative; isolation: isolate; }
   .hero-stream { position: absolute; left: 0; top: -60px; z-index: -1; pointer-events: none; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
   .hv-cards[hidden], .live-strip[hidden] { display: none !important; }
+  /* delight: progress bar, tilt and light, logo hop */
+  .scroll-prog { position: fixed; left: 0; top: 0; z-index: 200; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--teal), var(--teal-lt) 70%, var(--yellow)); pointer-events: none; }
+  .tilt { position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform; transform-style: preserve-3d; }
+  .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(94,234,212,.14), transparent 60%); z-index: 3; }
+  .tilt:hover::after { opacity: 1; }
+  .up-col.tilt:hover, .up-col.tilt:focus-within { transform: none; }
+  .nav-brand { position: relative; }
+  .brand-quack { position: absolute; left: 6px; top: -4px; padding: 2px 8px; border-radius: 999px; background: var(--yellow); color: #1a1400; font: 700 .64rem "Poppins", system-ui, sans-serif; -webkit-text-fill-color: #1a1400; opacity: 0; transform: translateY(4px) scale(.8); pointer-events: none; white-space: nowrap; }
+  .nav-brand.hop .nav-duck { animation: duck-hop .6s cubic-bezier(.3,1.6,.5,1); }
+  .nav-brand.hop .brand-quack { animation: quack-pop 1.4s ease-out; }
+  @keyframes duck-hop { 30% { transform: translateY(-9px) rotate(-8deg); } 60% { transform: translateY(0) rotate(4deg); } 100% { transform: none; } }
+  @keyframes quack-pop { 0% { opacity: 0; transform: translateY(4px) scale(.8); } 15% { opacity: 1; transform: translateY(-22px) scale(1); } 75% { opacity: 1; transform: translateY(-26px) scale(1); } 100% { opacity: 0; transform: translateY(-30px) scale(.95); } }
+  @media (prefers-reduced-motion: reduce) { .tilt { transition: none; } .scroll-prog { display: none; } }
 </style>
 </head>
 <body>
@@ -2537,5 +2550,43 @@ RobotState(1h)
 })();
 </script>
 <script data-goatcounter="https://duckomo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // scroll progress
+  var bar=document.createElement('div'); bar.className='scroll-prog'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
+  var tk=false; function prog(){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'; tk=false; }
+  addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(prog); } },{passive:true}); prog();
+  // numbers count up the first time they appear
+  function countUp(el){
+    var node=null; for(var i=0;i<el.childNodes.length;i++){ if(el.childNodes[i].nodeType===3&&/\d/.test(el.childNodes[i].nodeValue)){ node=el.childNodes[i]; break; } }
+    if(!node||reduce) return; var raw=node.nodeValue, m=raw.match(/[\d,]*\.?\d+/); if(!m) return;
+    var target=parseFloat(m[0].replace(/,/g,'')), dec=(m[0].split('.')[1]||'').length, t0=null, dur=1100;
+    function f(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3), v=target*e;
+      node.nodeValue=raw.replace(m[0], dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US')); if(p<1) requestAnimationFrame(f); else node.nodeValue=raw; }
+    requestAnimationFrame(f);
+  }
+  if('IntersectionObserver' in window){
+    var seen=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ setTimeout(function(){ countUp(e.target) },250); seen.unobserve(e.target); } }) },{threshold:.6});
+    [].forEach.call(document.querySelectorAll('.pc b, .bt-big b'),function(el){ seen.observe(el) });
+  }
+  // cards tilt in 3D with a soft light under the cursor
+  if(fine&&!reduce){
+    var cards=[].slice.call(document.querySelectorAll('.up-col, .bt, a.tl-card, .abs, .pc, .dpanel'));
+    cards.forEach(function(c){
+      c.classList.add('tilt');
+      var max=c.classList.contains('dpanel')||c.classList.contains('abs')?2.5:5;
+      c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
+        c.style.transform='perspective(900px) rotateX('+((.5-y)*max).toFixed(2)+'deg) rotateY('+((x-.5)*max).toFixed(2)+'deg)'; });
+      c.addEventListener('pointerleave',function(){ c.style.transform=''; });
+    });
+  }
+  // the logo duck hops and quacks
+  var brand=document.querySelector('.nav-brand');
+  if(brand){ var q=document.createElement('span'); q.className='brand-quack'; q.textContent='Quack!'; q.setAttribute('aria-hidden','true'); brand.appendChild(q);
+    brand.addEventListener('click',function(){ if(reduce) return; brand.classList.remove('hop'); void brand.offsetWidth; brand.classList.add('hop'); }); }
+})();
+</script>
 </body>
 </html>
