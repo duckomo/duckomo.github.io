@@ -1137,6 +1137,10 @@
   .momentum { margin-top: 16px; font-size: .82rem; color: var(--muted); }
   .hero .about { font-size: 1.05rem; }
   .hero-media video { aspect-ratio: 720 / 1094; object-fit: cover; }
+  .hv-sound { position: absolute; right: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(13,11,22,.6); color: #fff; font: 600 .78rem "Poppins", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s; }
+  .hv-sound:hover, .hv-sound:focus-visible { background: rgba(15,165,151,.85); outline: none; }
+  .hv-sound svg { width: 16px; height: 16px; } .hv-sound .hv-w { display: none; } .hv-sound.on .hv-w { display: inline; } .hv-sound.on .hv-x { display: none; }
+  @media (max-width: 560px) { .hv-sound { right: 6px; top: 6px; padding: 5px; } .hv-sound span { display: none; } }
   .hero-media { max-width: 340px; }
   @media (max-width: 920px) { .hero-media { order: -1; max-width: 230px; } .hero { gap: 22px; } }
   @media (max-width: 560px) { .hero { margin-top: 0; gap: 14px; } .hero-media { max-width: 132px; } .hero-media video { border-radius: 18px; } .hero-media figcaption { display: none; } .hero .sub { margin-top: 4px; } .hero .headline { margin-top: 12px; font-size: 1.08rem; } .hero .about { margin-top: 8px; font-size: .92rem; line-height: 1.55; } .hero .byline { margin-top: 6px; font-size: .82rem; } .live-strip { margin-top: 12px; font-size: .7rem; } .hero .actions { margin-top: 14px; } .momentum { margin-top: 10px; font-size: .74rem; } }
@@ -1270,6 +1274,7 @@
     </div>
     <figure class="launch hero-media">
       <video id="hero-video" src="/media/duckomo-hero.mp4" poster="/media/duckomo-hero-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Duckomo walking and saying: I learned to walk, to talk, and to stream my data into Microsoft Fabric"></video>
+      <button class="hv-sound" id="hv-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="hv-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="hv-w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
       <figcaption>The real Duckomo™, January 1, 2027</figcaption>
     </figure>
   </section>
@@ -1578,7 +1583,8 @@ RobotState(1h)
     }).catch(function(){});
   }
   heroLive(); setInterval(function(){ if(!document.hidden) heroLive() },300000);
-  var hv=document.getElementById('hero-video'); if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
+  var hv=document.getElementById('hero-video'), hb=document.getElementById('hv-sound');
+  if(hv&&hb) hb.addEventListener('click',function(){ var on=hv.muted; hv.muted=!on; if(on){ hv.currentTime=0; var pr=hv.play(); if(pr&&pr.catch) pr.catch(function(){}); } hb.setAttribute('aria-pressed',on?'true':'false'); hb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on'); hb.querySelector('span').textContent=on?'Sound off':'Sound on'; hb.classList.toggle('on',on); }); if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
 })();
 </script>
 <script>
