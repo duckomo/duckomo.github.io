@@ -1136,7 +1136,11 @@
   .wc-gh { --wc-ink: #4B3A8C; --wc-ic: linear-gradient(150deg, #6D4FD8, #9B7FF0); background: linear-gradient(170deg, #ECE6FF, #D3C6FB); }
   .up-col.wc-yt:hover, .up-col.wc-li:hover, .up-col.wc-gh:hover, .up-col.wc-yt:focus-within, .up-col.wc-li:focus-within, .up-col.wc-gh:focus-within { transform: translateY(-8px); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9); }
   .up-col[class*="wc-"] .up-ch { position: relative; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; margin: 0; padding: 14px 18px 16px; border: 0; background: #fff; text-align: left; }
-  .up-col[class*="wc-"] .up-ch::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-opacity='.6' d='M0 0H400V22C330 40 265 6 195 20C125 34 60 10 0 26Z'/%3E%3Cpath fill='white' d='M0 0H400V10C320 30 250 0 170 14C100 26 50 6 0 14Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; pointer-events: none; }
+  .up-col[class*="wc-"] .up-ch::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0H200V10C175 2 125 2 100 10S25 18 0 10Z'/%3E%3C/svg%3E") 0 0 / 200px 100% repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-opacity='.6' d='M0 0H160V15C140 22 100 22 80 15S20 8 0 15Z'/%3E%3C/svg%3E") 0 0 / 160px 100% repeat-x; animation: wcwave 9s linear infinite; pointer-events: none; }
+  .wc-li .up-ch::after { animation-duration: 11s; animation-delay: -4s; }
+  .wc-gh .up-ch::after { animation-duration: 10s; animation-delay: -7s; }
+  @keyframes wcwave { to { background-position: 200px 0, -160px 0; } }
+  @media (prefers-reduced-motion: reduce) { .up-col[class*="wc-"] .up-ch::after { animation: none; } }
   .up-col[class*="wc-"] .up-ic { width: 44px; height: 44px; border-radius: 50%; color: #fff; }
   .up-col[class*="wc-"] .up-ic svg { width: 21px; height: 21px; }
   .up-col[class*="wc-"] .up-ic { background: var(--wc-ic); }
