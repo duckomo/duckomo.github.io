@@ -1354,6 +1354,15 @@
     .hero .about, .hero .headline { max-width: 620px; }
   }
   .proof { margin-top: 44px; }
+  /* footer: three columns on one top line, evenly spaced */
+  @media (min-width: 761px) {
+    footer.ft .ft-in { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 48px; align-items: start; }
+    footer.ft nav.ft-links { justify-self: center; align-self: start; margin: 0; padding: 0; }
+    footer.ft nav.ft-soc { justify-self: end; align-self: start; margin: 0; padding: 0; }
+    footer.ft .ft-brand { align-self: start; }
+    footer.ft .ft-logo { display: block; line-height: 1.3; }
+    footer.ft nav.ft-links a { line-height: 1.3; }
+  }
 </style>
 </head>
 <body>
