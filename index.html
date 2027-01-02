@@ -1603,6 +1603,25 @@
     <p class="vd-cap" id="vd-cap"></p>
   </dialog>
 
+  <script>
+  (function(){
+    var chat=document.getElementById('ask'), home=document.getElementById('dpanel'), hero=document.querySelector('.hero'); if(!chat||!home||!hero) return;
+    var fab=document.createElement('button'); fab.type='button'; fab.className='ask-fab'; fab.setAttribute('aria-expanded','false'); fab.setAttribute('aria-controls','ask-pop');
+    fab.innerHTML='<span class="ask-fab-av" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20a18 18 0 0 1 36 0" fill="none" stroke="#0FA597" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="6" width="32" height="28" rx="12" fill="#F5C518"/><rect x="14" y="12" width="20" height="14" rx="5" fill="#15131b"/><circle cx="24" cy="19" r="3.2" fill="#5EEAD4"/></svg></span><span class="ask-fab-t">Ask Duckomo™</span>';
+    var pop=document.createElement('div'); pop.className='ask-pop'; pop.id='ask-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Ask Duckomo'); pop.hidden=true;
+    var x=document.createElement('button'); x.type='button'; x.className='ask-pop-x'; x.setAttribute('aria-label','Close chat'); x.textContent='×'; pop.appendChild(x);
+    document.body.appendChild(pop); document.body.appendChild(fab);
+    var open=false;
+    function show(){ if(open) return; open=true; pop.appendChild(chat); pop.hidden=false; fab.setAttribute('aria-expanded','true'); fab.classList.add('open'); var i=document.getElementById('ask-q'); if(i) setTimeout(function(){ i.focus(); },50); }
+    function hide(){ if(!open) return; open=false; home.appendChild(chat); pop.hidden=true; fab.setAttribute('aria-expanded','false'); fab.classList.remove('open'); fab.focus(); }
+    fab.addEventListener('click',function(){ open?hide():show(); });
+    x.addEventListener('click',hide);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open) hide(); });
+    chat.addEventListener('click',function(e){ var a=e.target.closest('a.dm-go'); if(a&&open&&a.getAttribute('href').charAt(0)==='#') hide(); });
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0; fab.classList.toggle('show',past); if(!past&&open) hide(); }).observe(hero); }
+    else fab.classList.add('show');
+  })();
+  </script>
   <section class="sec" id="mission" aria-labelledby="mission-h">
     <h2 id="mission-h">Mission <em>control</em></h2>
     <p class="lede">Every hour a fresh pipeline run streams a simulated hour of Duckomo™ through Bronze, the data contract, Silver and Gold. These numbers come straight from that run.</p>
@@ -2524,24 +2543,5 @@ RobotState(1h)
 })();
 </script>
 <script data-goatcounter="https://duckomo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-(function(){
-  var chat=document.getElementById('ask'), home=document.getElementById('dpanel'), hero=document.querySelector('.hero'); if(!chat||!home||!hero) return;
-  var fab=document.createElement('button'); fab.type='button'; fab.className='ask-fab'; fab.setAttribute('aria-expanded','false'); fab.setAttribute('aria-controls','ask-pop');
-  fab.innerHTML='<span class="ask-fab-av" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20a18 18 0 0 1 36 0" fill="none" stroke="#0FA597" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="6" width="32" height="28" rx="12" fill="#F5C518"/><rect x="14" y="12" width="20" height="14" rx="5" fill="#15131b"/><circle cx="24" cy="19" r="3.2" fill="#5EEAD4"/></svg></span><span class="ask-fab-t">Ask Duckomo™</span>';
-  var pop=document.createElement('div'); pop.className='ask-pop'; pop.id='ask-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Ask Duckomo'); pop.hidden=true;
-  var x=document.createElement('button'); x.type='button'; x.className='ask-pop-x'; x.setAttribute('aria-label','Close chat'); x.textContent='×'; pop.appendChild(x);
-  document.body.appendChild(pop); document.body.appendChild(fab);
-  var open=false;
-  function show(){ if(open) return; open=true; pop.appendChild(chat); pop.hidden=false; fab.setAttribute('aria-expanded','true'); fab.classList.add('open'); var i=document.getElementById('ask-q'); if(i) setTimeout(function(){ i.focus(); },50); }
-  function hide(){ if(!open) return; open=false; home.appendChild(chat); pop.hidden=true; fab.setAttribute('aria-expanded','false'); fab.classList.remove('open'); fab.focus(); }
-  fab.addEventListener('click',function(){ open?hide():show(); });
-  x.addEventListener('click',hide);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open) hide(); });
-  chat.addEventListener('click',function(e){ var a=e.target.closest('a.dm-go'); if(a&&open&&a.getAttribute('href').charAt(0)==='#') hide(); });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0; fab.classList.toggle('show',past); if(!past&&open) hide(); }).observe(hero); }
-  else fab.classList.add('show');
-})();
-</script>
 </body>
 </html>
