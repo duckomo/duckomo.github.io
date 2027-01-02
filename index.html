@@ -1867,6 +1867,12 @@ RobotState(1h)
   var DOCS='https://github.com/SykamVenkata/duckomo-realtime-lakehouse';
   var K=[
    {id:'hello', re:/^(hi|hey|hello|yo|hola|namaste|good (morning|evening|afternoon))\b/, a:function(){ return {t:'Hi! Quack! Ask me how much data I have sent, whether my pipeline passed, or how I talk.'} }},
+   {id:'howru', re:/how (are|r) (you|u)|how('?s| is) it going|how do you feel|what'?s up|how('?re| are) things|how you doing/, q:'How are you?', a:function(){ var s=fb&&fb.stream; if(s&&s.state==='live') return {t:"I'm great! I'm walking and streaming into Fabric right now. Quack!", go:{l:'See the live panel',s:'#mission'}}; if(s) return {t:"Feeling good, thanks! I'm resting right now. My last frame reached Fabric "+ago(since())+", and my pipeline is still checking every hour."}; return {t:"Feeling good, thanks! Quack! Ask me about my data or how I talk."} }},
+   {id:'thanks', re:/^(thanks|thank you|thx|ty|cool|nice|awesome|great|wow|love (it|you))\b/, a:function(){ return {t:"Quack quack! Thank you! Ask me anything else, or follow my build on LinkedIn.", go:{l:'Subscribe to Duckumentation',h:'https://www.linkedin.com/newsletters/7536956762021703681/'}} }},
+   {id:'bye', re:/^(bye|goodbye|see you|good night|gn|later)\b/, a:function(){ return {t:'Bye! Come back soon to see what I learn next. Quack!'} }},
+   {id:'help', re:/what can you (do|answer|tell)|help|what do you know|options|commands/, q:'What can you tell me?', a:function(){ return {t:'I can tell you if I am streaming, how much data I have sent, whether my pipeline passed, my alerts, how clean my data is, how I talk, who built me and what I learn next.'} }},
+   {id:'eat', re:/\beat\b|food|hungry|bread/, a:function(){ return {t:"I don't eat bread, I run on a rechargeable battery. Quack!"} }},
+   {id:'real', re:/are you (real|ai|a robot|human|alive)|real robot/, q:'Are you a real robot?', a:function(){ return {t:"Yes, I'm a real robot duck with legs, servos, a microphone and a speaker. In this chat I answer from my live data, and on my body I talk with an AI model in Azure.", go:{l:'Watch me walk and talk',p:'ycZCyDmfRmA'}} }},
    {id:'joke', re:/joke|funny|laugh/, q:'Tell me a joke', a:function(){ return {t:'Why did the duck become a data engineer? Because he loves streaming. Quack!'} }},
    {id:'quality', re:/quality|valid|bad frame|contract|clean/, q:'How clean is your data?', a:function(){ var x=fb&&fb.quality_24h; if(!x) return {t:NOFAB};
       return {t:x.pass_rate+'% of my frames passed the data contract in the last 24 hours ('+n(x.valid_24h)+' of '+n(x.frames_24h)+'). Bad frames go to quarantine, never silently dropped.', go:{l:'Read the data contract',h:DOCS+'/blob/main/docs/DATA_CONTRACT.md'}} }},
@@ -1907,7 +1913,7 @@ RobotState(1h)
     var li=add('bot typing','');
     Promise.all([ready,new Promise(function(r){setTimeout(r,650)})]).then(function(){
       li.classList.remove('typing');
-      var ans=k?k.a():{t:"Quack? I don't know that one yet. I can tell you about my data, my pipeline, my alerts, how I talk and who built me."};
+      var ans=k?k.a():{t:"Quack? That one's not in my notes yet. Try one of the questions below, or ask about my data, my pipeline, my alerts, how I talk or who built me."};
       li.querySelector('p').textContent=ans.t;
       if(ans.go){ var a=document.createElement('a'); a.className='dm-go'; a.textContent=ans.go.l+(ans.go.p?' ▶':ans.go.h?' ↗':' ↓');
         if(ans.go.h){ a.href=ans.go.h; a.target='_blank'; a.rel='noopener'; }
