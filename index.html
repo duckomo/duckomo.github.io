@@ -1468,7 +1468,7 @@
   .hero .live-strip b { color: var(--teal-lt); } .hero .live-strip i { background: var(--teal-lt); box-shadow: 0 0 8px var(--teal-lt); }
   /* living hero: frames flowing through the background */
   .hero { position: relative; isolation: isolate; }
-  .hero-stream { position: absolute; left: -80px; top: -60px; z-index: -1; pointer-events: none; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  .hero-stream { position: absolute; left: 0; top: -60px; z-index: -1; pointer-events: none; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
   .hv-cards[hidden], .live-strip[hidden] { display: none !important; }
 </style>
 </head>
@@ -1591,7 +1591,7 @@
     var hero=document.querySelector('.hero'); if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var c=document.createElement('canvas'); c.className='hero-stream'; c.setAttribute('aria-hidden','true'); hero.insertBefore(c,hero.firstChild);
     var ctx=c.getContext('2d'), W=0, H=0, dpr=Math.min(2,window.devicePixelRatio||1), dots=[], lanes=6, on=true, raf=0;
-    function size(){ var r=hero.getBoundingClientRect(); W=r.width+160; H=r.height+120; c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function size(){ var r=hero.getBoundingClientRect(); W=r.width; H=r.height+120; c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
     function spawn(){ var lane=Math.floor(Math.random()*lanes); return {lane:lane, t:0, v:.0011+Math.random()*.0012, s:2+Math.random()*2.4, y:.5, hue:Math.random()<.18?'255,196,30':'94,234,212', a:.25+Math.random()*.45}; }
     for(var i=0;i<46;i++){ var d=spawn(); d.t=Math.random(); dots.push(d); }
     function path(lane,t){ var y0=H*(.12+lane*.15), amp=18+lane*4; return {x:W*(1-t), y:y0+Math.sin(t*Math.PI*2+lane)*amp+t*40}; }
