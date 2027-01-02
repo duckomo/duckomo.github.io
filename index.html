@@ -1276,6 +1276,11 @@
   .abs-tx h2 small { display: inline-block; margin-left: 8px; font-size: .82rem; font-weight: 600; color: var(--yellow); -webkit-text-fill-color: var(--yellow); }
   .abs-bio { color: var(--muted); font-size: .86rem; line-height: 1.55; max-width: 640px; }
   .abs .abs-cta { white-space: nowrap; margin: 0; }
+  .abs-creds { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .abs-creds li { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(94,234,212,.3); background: rgba(94,234,212,.07); font-size: .72rem; color: #CCFBF1; }
+  .abs-acts { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+  .abs-acts .cta, .abs-acts .ghost { justify-content: center; text-align: center; margin: 0; }
+  @media (max-width: 760px) { .abs-acts { flex-direction: row; flex-wrap: wrap; justify-content: center; } .abs-creds { justify-content: flex-start; } }
   @media (max-width: 760px) { .abs { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; } .abs-tx h2 small { display: block; margin: 4px 0 0; } .abs-cta { justify-self: start; } .abs-av { margin-top: 18px; } }
   .hero .byline { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
   .hero .byline a { color: var(--teal-lt); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
@@ -1604,8 +1609,12 @@ RobotState(1h)
         <span class="abs-k">Built by</span>
         <h2 id="about-h">Narendra Sykam <small>Senior Azure Data Engineer · Dallas Fort Worth, TX</small></h2>
         <p class="abs-bio">8+ years building streaming and lakehouse platforms on Azure Databricks and Microsoft Fabric, including a Databricks to Fabric migration. Duckomo™ is where he builds the same patterns in the open, from a robot's first frame to a trusted dashboard.</p>
+        <ul class="abs-creds" aria-label="Certifications and education"><li title="Microsoft Certified: Azure Databricks Data Engineer Associate">Azure Databricks Data Engineer Associate</li><li title="Microsoft Certified: Fabric Analytics Engineer Associate">Fabric Analytics Engineer Associate</li><li title="AWS Certified Data Engineer, Associate">AWS Data Engineer Associate</li><li>M.S. Computer Science</li></ul>
       </div>
-      <a class="cta abs-cta" href="https://sykamsolutions.com/portfolio/" target="_blank" rel="noopener author">See my portfolio</a>
+      <div class="abs-acts">
+        <a class="cta abs-cta" href="https://sykamsolutions.com/portfolio/" target="_blank" rel="noopener author">See my portfolio</a>
+        <a class="ghost abs-li" href="https://www.linkedin.com/in/vnarendrasykam/" target="_blank" rel="noopener me">Connect on LinkedIn</a>
+      </div>
     </div>
   </section>
 
