@@ -1084,7 +1084,7 @@
     .ab-me { grid-template-columns: 1fr; padding: 24px 20px; }
     .ab-follow { padding: 24px 20px; }
   }
-  /* ===== Updates: Latest + Watch / Read / Build log ===== */
+  /* ===== Updates: Latest + Watch on YouTube / Read on LinkedIn / Milestones and releases ===== */
   .up-latest { margin-top: 26px; }
   .ul { display: grid; grid-template-columns: minmax(0, 340px) 1fr; border-radius: 22px; overflow: hidden; text-align: left; text-decoration: none; color: var(--text); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line); transition: border-color .3s; }
   .ul:hover { border-color: rgba(94,234,212,.5); text-decoration: none; }
@@ -1106,6 +1106,10 @@
   .up-ch b { display: block; font-size: 1.05rem; }
   .up-ch small { display: block; font-size: .76rem; color: var(--muted); }
   .up-list { display: flex; flex-direction: column; }
+  .up-scroll { max-height: 392px; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; margin-right: -6px; scrollbar-width: thin; scrollbar-color: rgba(94,234,212,.45) transparent; }
+  .up-scroll::-webkit-scrollbar { width: 6px; }
+  .up-scroll::-webkit-scrollbar-thumb { background: rgba(94,234,212,.45); border-radius: 6px; }
+  .up-scroll::-webkit-scrollbar-track { background: transparent; }
   .ur { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: 12px; color: var(--text); text-decoration: none; transition: background .2s; }
   .ur + .ur { border-top: 1px solid rgba(255,255,255,.05); }
   .ur:hover { background: rgba(255,255,255,.05); text-decoration: none; }
@@ -1240,17 +1244,17 @@
     <div class="up-latest" id="up-latest"></div>
     <div class="up-cols">
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><div><b>Watch</b><small>Shorts and videos on YouTube</small></div></div>
-        <div class="up-list" id="up-watch"></div>
-        <a class="up-all" href="https://www.youtube.com/@theduckomo" target="_blank" rel="noopener">All videos on YouTube →</a>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><div><b>Watch on YouTube</b><small id="up-watch-n">Every Short and video, newest first</small></div></div>
+        <div class="up-list up-scroll" id="up-watch" role="region" aria-label="All Duckomo videos" tabindex="0"></div>
+        <a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a>
       </div>
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read</b><small>Duckumentation, the weekly build log</small></div></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read on LinkedIn</b><small>Duckumentation, a new issue every Thursday</small></div></div>
         <div class="up-list" id="up-read"></div>
         <a class="up-all" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe on LinkedIn →</a>
       </div>
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Build log</b><small>Milestones and code releases</small></div></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Milestones and releases</b><small>Big moments and code updates on GitHub</small></div></div>
         <div class="up-list" id="up-log"></div>
         <a class="up-all" href="#journey">See the full journey ↓</a>
       </div>
@@ -1846,15 +1850,16 @@ RobotState(1h)
     var k=document.createElement('span'); k.className='ul-k'; k.textContent='Latest · '+(it.type==='milestone'?'Milestone':it.type==='video'?'Video':it.type==='newsletter'?'Duckumentation #'+it.n:'Release')+' · '+fmt(it.date); tx.appendChild(k);
     var t=document.createElement('b'); t.textContent=it.title; tx.appendChild(t);
     if(it.summary){ var p=document.createElement('span'); p.className='ul-s'; p.textContent=it.summary; tx.appendChild(p); }
-    var c=document.createElement('span'); c.className='cta ul-cta'; c.textContent=(it.cta||(it.type==='video'?'Watch':it.type==='newsletter'?'Read the issue':'Open'))+' →'; tx.appendChild(c);
+    var c=document.createElement('span'); c.className='cta ul-cta'; c.textContent=(it.cta||(it.type==='video'?'Watch on YouTube':it.type==='newsletter'?'Read on LinkedIn':'Open'))+' →'; tx.appendChild(c);
     a.appendChild(tx); opener(a,it); box.appendChild(a);
   }
-  function fill(id,arr){ var el=document.getElementById(id); el.innerHTML=''; arr.slice(0,3).forEach(function(it){ el.appendChild(row(it)) }); if(!arr.length){ var e=document.createElement('p'); e.className='ur-empty'; e.textContent='Coming soon.'; el.appendChild(e); } }
+  function fill(id,arr,all){ var el=document.getElementById(id); el.innerHTML=''; (all?arr:arr.slice(0,3)).forEach(function(it){ el.appendChild(row(it)) }); if(!arr.length){ var e=document.createElement('p'); e.className='ur-empty'; e.textContent='Coming soon.'; el.appendChild(e); } }
   function render(){
     var everything=Object.keys(items).map(function(k){return items[k]}).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) });
     var all=list(), lead=featured(all);
     latest(lead);
-    fill('up-watch', everything.filter(function(it){return it.type==='video'}));
+    var vids=everything.filter(function(it){return it.type==='video'}); fill('up-watch', vids, true);
+    var vn=document.getElementById('up-watch-n'); if(vn&&vids.length) vn.textContent='All '+vids.length+' Shorts and videos, newest first';
     fill('up-read', everything.filter(function(it){return it.type==='newsletter'}));
     fill('up-log', everything.filter(function(it){return it.type==='milestone'||it.type==='release'}));
     var n=all[0]; if(n&&window.__annSet){
@@ -1875,7 +1880,7 @@ RobotState(1h)
   ]).then(function(){
     render();
     // newest uploads and live view counts straight from YouTube
-    return j(YT+'playlistItems?part=contentDetails&maxResults=12&playlistId=UUYi-wWy34wNPwgPDG8qZdRA&key='+KEY);
+    return j(YT+'playlistItems?part=contentDetails&maxResults=50&playlistId=UUYi-wWy34wNPwgPDG8qZdRA&key='+KEY);
   }).then(function(p){
     var ids=(p&&p.items||[]).map(function(i){return i.contentDetails.videoId});
     Object.keys(items).forEach(function(k){ if(items[k].type==='video'&&ids.indexOf(items[k].id)<0) ids.push(items[k].id) });
