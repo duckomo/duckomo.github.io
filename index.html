@@ -1363,6 +1363,39 @@
     footer.ft .ft-logo { display: block; line-height: 1.3; }
     footer.ft nav.ft-links a { line-height: 1.3; }
   }
+  /* hero zones: who, what, proof and action, try it */
+  .hero .hz { width: 100%; }
+  .hero .hz-what { margin-top: 26px; }
+  .hero .hz-what .headline { margin-top: 0; }
+  .hero .hz-what .about { margin-top: 10px; }
+  .hero .hz-act { margin-top: 26px; }
+  .hero .hz-act .actions { margin-top: 14px; }
+  .hero .ask { margin-top: 26px; }
+  .author-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); text-decoration: none; color: var(--text); transition: border-color .2s, background .2s; }
+  .author-chip:hover, .author-chip:focus-visible { border-color: rgba(94,234,212,.5); background: rgba(94,234,212,.06); outline: none; }
+  .ac-av { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 800 .72rem "Poppins", system-ui, sans-serif; color: #06201d; background: linear-gradient(145deg, #5EEAD4, #0FA597); }
+  .ac-tx { display: flex; flex-direction: column; line-height: 1.2; text-align: left; } .ac-tx b { font-size: .84rem; } .ac-tx small { font-size: .7rem; color: var(--muted); }
+  .proof-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .proof-row .live-strip { margin-top: 0; }
+  .hz-chips { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+  .hz-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted); font-size: .76rem; text-decoration: none; }
+  .hz-chip svg { width: 13px; height: 13px; color: var(--teal-lt); } .hz-chip b { color: var(--text); font-weight: 700; }
+  .hz-chip:hover { border-color: rgba(94,234,212,.5); color: var(--text); }
+  .ask { border-color: rgba(255,196,30,.35); box-shadow: inset 3px 0 0 rgba(255,196,30,.6); }
+  .ask-h { justify-content: flex-start; align-items: center; }
+  .ask-ic { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 8px; background: rgba(255,196,30,.14); color: var(--yellow); } .ask-ic svg { width: 15px; height: 15px; }
+  .ask-try { font-style: normal; font: 700 .62rem "Poppins", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--yellow); color: #1a1400; }
+  .ask-h small { margin-left: auto; }
+  .hero-media { position: relative; }
+  .hero-media figcaption.hv-tag { position: absolute; left: 12px; top: 12px; z-index: 2; margin: 0; padding: 6px 10px; border-radius: 999px; background: rgba(13,11,22,.6); color: #fff; font-size: .72rem; font-weight: 600; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: left; }
+  .proof-h { width: 100%; max-width: 1120px; margin: 44px auto 0; display: flex; align-items: baseline; gap: 10px; font-size: .78rem; color: var(--muted); text-align: left; }
+  .proof-h span { font: 600 .72rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-lt); }
+  main > .proof-h + .proof { margin-top: 10px; }
+  .pc-ic { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(255,255,255,.05); margin-bottom: 4px; } .pc-ic svg { width: 17px; height: 17px; }
+  .pc.p1 .pc-ic { color: #5EEAD4; } .pc.p2 .pc-ic { color: #FFC41E; } .pc.p3 .pc-ic { color: #C4B5FD; } .pc.p4 .pc-ic { color: #A7F3D0; }
+  @media (max-width: 920px) { .proof-row, .hz-chips { justify-content: center; } .author-chip { margin-left: auto; margin-right: auto; } .proof-h { justify-content: center; } }
+  .ask-h b, .ask-try { white-space: nowrap; }
+  @media (max-width: 560px) { .ask-h { flex-wrap: wrap; } .ask-h small { margin-left: 0; width: 100%; } .hero .hz-what, .hero .hz-act, .hero .ask { margin-top: 16px; } .hero-media figcaption.hv-tag { display: none; } .pc-ic { width: 26px; height: 26px; } }
 </style>
 </head>
 <body>
@@ -1402,19 +1435,27 @@
 <main id="top">
   <section class="hero" aria-label="Duckomo">
     <div class="hero-txt">
+    <div class="hz hz-who">
     <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
       <p class="sub">THE ROBOT DUCK</p>
+    </div>
+    <div class="hz hz-what">
       <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
       <p class="about">Every step he takes streams live into Microsoft Fabric.</p>
-      <p class="byline">Created and maintained by <a href="#about" rel="author">Narendra Sykam</a>, Senior Data Engineer</p>
+      <a class="author-chip" href="#about" rel="author"><span class="ac-av" aria-hidden="true">NS</span><span class="ac-tx"><b>Narendra Sykam</b><small>Senior Data Engineer · creator</small></span></a>
+    </div>
+    <div class="hz hz-act">
+      <div class="proof-row">
       <a class="live-strip" id="live-strip" href="#mission" hidden><i aria-hidden="true"></i><b id="live-strip-k">LIVE</b><span id="live-strip-t"></span></a>
+      <span class="hz-chips" id="hero-momentum"><a class="hz-chip" href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b id="hm-iss">4</b> issues</a><a class="hz-chip" href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><b id="hm-vid">5</b> videos</a><a class="hz-chip" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/LICENSE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MIT open source</a></span>
+      </div>
       <div class="actions">
         <a class="cta" id="hero-watch" href="https://www.youtube.com/shorts/ycZCyDmfRmA" rel="noopener" target="_blank">Watch him talk</a>
         <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code on GitHub</a>
       </div>
-      <p class="momentum" id="hero-momentum">Duckumentation every Thursday · Videos on YouTube · Open source (MIT)</p>
+    </div>
       <div class="ask" id="ask" aria-labelledby="ask-h">
-        <div class="ask-h"><b id="ask-h">Ask Duckomo™</b><small>answers come from his live data</small></div>
+        <div class="ask-h"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b id="ask-h">Ask Duckomo™</b><em class="ask-try">Try it</em><small>answers come from his live data</small></div>
         <div class="ask-chips" role="group" aria-label="Questions">
           <button type="button" data-q="stream">Are you streaming now?</button>
           <button type="button" data-q="frames">How much data have you sent?</button>
@@ -1427,16 +1468,17 @@
     <figure class="launch hero-media">
       <video id="hero-video" src="/media/duckomo-hero.mp4?v=2" poster="/media/duckomo-hero-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Duckomo walking and saying: I learned to walk, to talk, and to stream my data into Microsoft Fabric"></video>
       <button class="hv-sound" id="hv-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="hv-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="hv-w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
-      <figcaption>The real Duckomo™, January 1, 2027</figcaption>
+      <figcaption class="hv-tag">Real robot · Jan 1, 2027</figcaption>
     </figure>
   </section>
 
 
+  <p class="proof-h"><span>By the numbers</span> updated every hour</p>
   <section class="proof" aria-label="Duckomo in numbers">
-    <a class="pc p1" href="#mission"><b id="pc-frames">36,000</b><span>frames of robot data through the pipeline every hour</span><em>See the live run →</em></a>
-    <a class="pc p2" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener"><b id="pc-pass">97<small>%</small></b><span>of frames pass the data contract; the rest are caught, never dropped</span><em>Read the contract →</em></a>
-    <a class="pc p3" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener"><b id="pc-gates">8<small>/8</small></b><span>quality gates checked on every hourly run, from Bronze to Gold</span><em>Open the run logs →</em></a>
-    <a class="pc p4" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener"><b id="pc-prs">19</b><span>pull requests merged this week, each through QA checks</span><em>Browse the work →</em></a>
+    <a class="pc p1" href="#mission"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5z M3 14l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b id="pc-frames">36,000</b><span>frames of robot data through the pipeline every hour</span><em>See the live run →</em></a>
+    <a class="pc p2" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b id="pc-pass">97<small>%</small></b><span>of frames pass the data contract; the rest are caught, never dropped</span><em>Read the contract →</em></a>
+    <a class="pc p3" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b id="pc-gates">8<small>/8</small></b><span>quality gates checked on every hourly run, from Bronze to Gold</span><em>Open the run logs →</em></a>
+    <a class="pc p4" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener"><span class="pc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8.2v7.6M7 9c0 3 3 3 7.8 3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b id="pc-prs">19</b><span>pull requests merged this week, each through QA checks</span><em>Browse the work →</em></a>
   </section>
 
   <section class="sec" id="updates" aria-labelledby="updates-h">
@@ -2103,7 +2145,7 @@ RobotState(1h)
     var all=list(), lead=featured(all);
     latest(lead);
     var vids=everything.filter(function(it){return it.type==='video'}); fill('up-watch', vids, true);
-    var hm=document.getElementById('hero-momentum'), nIss=everything.filter(function(it){return it.type==='newsletter'}).length; if(hm&&vids.length&&nIss) hm.textContent=nIss+' issues of Duckumentation · '+vids.length+' videos · Open source (MIT)';
+    var hm=document.getElementById('hero-momentum'), nIss=everything.filter(function(it){return it.type==='newsletter'}).length; if(hm&&vids.length&&nIss){ document.getElementById('hm-iss').textContent=nIss; document.getElementById('hm-vid').textContent=vids.length; }
     var iss=everything.filter(function(it){return it.type==='newsletter'}); fill('up-read', iss, true);
     var logs=everything.filter(function(it){return it.type==='milestone'||it.type==='release'}); fill('up-log', logs, true);
     var n=all[0]; if(n&&window.__annSet){
