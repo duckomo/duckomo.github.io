@@ -1293,7 +1293,7 @@
   @media (max-width: 920px) { .up-cols { grid-template-columns: 1fr; } .ul { grid-template-columns: 1fr; } .ul-media { aspect-ratio: 16 / 10; } }
   @media (max-width: 560px) { .ul-tx { padding: 18px; } }
   #journey { position: relative; z-index: 2; }
-  .sec#about { margin-top: 52px; }
+  .sec#about { margin-top: 84px; }
   @media (max-width: 760px) { .sec#about { margin-top: 64px; } }
   footer .legal { max-width: none; }
   @media (min-width: 1120px) { footer .legal { white-space: nowrap; } }
@@ -1329,6 +1329,16 @@
   @media (max-width: 760px) { .abs { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; } .abs-tx h2 small { display: block; margin: 4px 0 0; } .abs-cta { justify-self: start; } .abs-av { margin-top: 18px; } }
   .hero .byline { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
   .hero .byline a { color: var(--teal-lt); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
+
+  /* layout alignment: one content width and one rhythm for every section */
+  .nav-in { max-width: 1160px; }
+  .tl, .abs { max-width: 1120px; }
+  footer.ft { padding-left: 0; padding-right: 0; }
+  @media (max-width: 1160px) { footer.ft { padding-left: 20px; padding-right: 20px; } }
+  main > section.sec.about, main > .about + .endcta, main > .endcta { margin-top: 84px; }
+  footer.ft { margin-top: 64px; }
+  @media (max-width: 760px) { main > section.sec.about, main > .about + .endcta, main > .endcta { margin-top: 64px; } footer.ft { margin-top: 48px; } }
+  .abs { column-gap: 48px; }
 </style>
 </head>
 <body>
