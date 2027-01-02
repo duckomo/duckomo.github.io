@@ -792,6 +792,30 @@
   .proof { margin-top: 48px; }
   .pc { min-height: 188px; padding: 18px 18px 16px; }
   .pc b { font-size: clamp(2.2rem, 3.8vw, 3rem); }
+  /* mission control: four numbers, the run history, details on demand */
+  .ov-say { margin-top: 10px; max-width: none; font-size: .95rem; color: var(--text); }
+  .ov-grid { display: block; margin-top: 18px; }
+  #mission .ov-grid > .ov-main { display: none; }
+  #mission .ov-side .ov-wf { flex-direction: column; align-items: flex-start; gap: 3px; }
+  #mission .ov-side .ov-wf .ov-lg { white-space: nowrap; }
+  .ov-side, .ov-side[class] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; gap: 12px; overflow: visible; padding: 0; }
+  .ov-side > .ov-w { flex: none; padding: 14px 16px 12px; }
+  .mc-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 16px; font-size: .84rem; font-weight: 600; }
+  .mc-links a { color: var(--teal-lt); text-decoration: none; }
+  .mc-links a:hover { text-decoration: underline; }
+  @media (max-width: 920px) { .ov-side, .ov-side[class] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* stat strip: one calm bar instead of four loud cards */
+  .proof { gap: 0; margin-top: 56px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); overflow: hidden; }
+  .pc, .pc.p1, .pc.p2, .pc.p3, .pc.p4 { min-height: 0; padding: 22px 22px 18px; border-radius: 0; background: none; color: var(--text); gap: 6px; transition: background .25s; }
+  .pc + .pc { border-left: 1px solid var(--line); }
+  .pc:hover, .pc:focus-visible { background: rgba(255,255,255,.04); transform: none; box-shadow: none; }
+  .pc b { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .pc.p1 b { color: #5EEAD4; } .pc.p2 b { color: #FFC41E; } .pc.p3 b { color: #C4B5FD; } .pc.p4 b { color: #A7F3D0; }
+  .pc span { font-size: .82rem; color: var(--muted); }
+  .pc em { margin-top: auto; padding-top: 6px; font-size: .78rem; color: var(--teal-lt); }
+  .pc::before, .pc::after { display: none; }
+  @media (max-width: 920px) { .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; padding: 0; } .pc, .pc.p1, .pc.p2, .pc.p3, .pc.p4 { flex: none; } .pc:nth-child(3) { border-left: 0; } .pc:nth-child(n+3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 560px) { .pc, .pc.p1, .pc.p2, .pc.p3, .pc.p4 { padding: 16px 14px 14px; } .pc span { font-size: .76rem; } }
   .vd-shelf { grid-auto-columns: 176px; gap: 14px; padding-top: 14px; }
   .vd-th { border-radius: 16px; }
   .vd-t { font-size: .84rem; }
@@ -1144,6 +1168,27 @@
   .up-all:hover { text-decoration: underline; }
   .up-foot { margin-top: 12px; }
 
+  /* footer: brand, links, social icons */
+  footer.ft { width: 100%; max-width: 1120px; margin: 72px auto 0; padding: 36px 24px 28px; border-top: 1px solid var(--line); text-align: left; }
+  .ft-in { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 28px; align-items: start; }
+  .ft-logo { font-weight: 800; font-size: 1.1rem; letter-spacing: .08em; text-decoration: none; background: linear-gradient(100deg, var(--teal-deep), var(--teal) 45%, var(--teal-lt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ft-logo sup { font-size: .55em; color: var(--teal-lt); -webkit-text-fill-color: var(--teal-lt); }
+  .ft-brand p { margin-top: 8px; font-size: .86rem; color: var(--muted); max-width: 320px; line-height: 1.55; }
+  .ft-sub { display: inline-block; margin-top: 12px; font-size: .84rem; font-weight: 600; color: var(--teal-lt); text-decoration: none; }
+  .ft-sub:hover { text-decoration: underline; }
+  footer.ft nav.ft-links { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 32px; justify-content: start; align-items: start; margin: 0; padding: 0; border: 0; background: none; font-size: .86rem; }
+  footer.ft .ft-links a { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: .86rem; font-weight: 500; color: var(--text); text-decoration: none; opacity: .85; }
+  footer.ft .ft-soc a { padding: 0; box-shadow: none; }
+  footer.ft .ft-links a:hover { opacity: 1; color: var(--teal-lt); background: none; transform: none; }
+  footer.ft nav.ft-soc { display: flex; flex-wrap: wrap; gap: 8px; max-width: 200px; justify-content: flex-end; }
+  .ft-soc a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.03); transition: background .2s, transform .2s; }
+  .ft-soc a:hover, .ft-soc a:focus-visible { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+  .ft-soc svg { width: 17px; height: 17px; }
+  footer.ft .ft-copy { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.06); font-size: .76rem; color: var(--muted); text-align: center; }
+  footer.ft .ft-copy a, footer.ft .legal a { color: var(--text); }
+  footer.ft .legal { display: block; margin: 6px auto 0; font-size: .7rem; color: var(--muted); opacity: .8; text-align: center; white-space: normal; }
+  @media (max-width: 760px) { .ft-in { grid-template-columns: 1fr; gap: 22px; text-align: center; } .ft-brand p { margin-left: auto; margin-right: auto; } footer.ft nav.ft-links { grid-template-columns: repeat(3, auto); justify-content: center; gap: 10px 22px; } footer.ft nav.ft-soc { max-width: none; justify-content: center; gap: 6px; } .ft-soc a { width: 36px; height: 36px; } }
+
   /* hero refresh: live strip, momentum line, real footage, phone order */
   .live-strip { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(91,228,155,.35); background: rgba(91,228,155,.08); color: var(--muted); font: 500 .78rem/1.3 "JetBrains Mono", ui-monospace, monospace; text-decoration: none; }
   .live-strip i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #5BE49B; box-shadow: 0 0 8px #5BE49B; animation: pulse 1.6s infinite; }
@@ -1255,16 +1300,6 @@
     </nav>
     <div class="nav-right">
       <a class="nav-live" id="nav-live" href="#mission" title="Live pipeline status"><i></i><span>Live</span></a>
-      <nav class="nav-soc" aria-label="Duckomo on social media">
-        <a href="https://www.linkedin.com/in/vnarendrasykam/" rel="noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff"/><path fill="#0A66C2" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
-        <a href="https://www.youtube.com/@theduckomo" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path d="M6 4.5v7l5-3.5z" fill="#fff"/><path fill="#FF0000" d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a>
-        <a href="https://x.com/theduckomo" rel="me noopener" target="_blank" aria-label="X" title="X"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path fill="#fff" d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
-        <a href="https://www.instagram.com/theduckomo/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><defs><radialGradient id="igg1" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#igg1)" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
-        <a href="https://www.tiktok.com/@duckomo" rel="me noopener" target="_blank" aria-label="TikTok" title="TikTok"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path fill="#25F4EE" transform="translate(-.6 -.6)" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/><path fill="#FE2C55" transform="translate(.6 .6)" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/><path fill="#fff" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a>
-        <a href="https://www.facebook.com/theduckomo" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><circle cx="8" cy="8.6" r="6.6" fill="#fff"/><path fill="#0866FF" d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
-        <a href="https://github.com/duckomo" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
-        <a href="mailto:hello@duckomo.com" aria-label="hello@duckomo.com" title="hello@duckomo.com"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="#5EEAD4" class="brand"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a>
-      </nav>
       <a class="nav-code" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code</a>
       <a class="nav-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe</a>
       <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet"><span></span><span></span><span></span></button>
@@ -1341,17 +1376,10 @@
 
     <div class="ov">
       <div class="ov-top"><span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="ov-note">Hourly runs use simulated telemetry. Real walks join when the duck is switched on.</span></div>
+      <p class="ov-say" id="ov-say">Checking the latest pipeline run.</p>
 
       <div class="ov-grid">
         <div class="ov-main">
-          <h3 class="ov-h">Overview</h3>
-          <p class="ov-say" id="ov-say">Checking the latest pipeline run.</p>
-          <div class="ov-acts">
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">+ Run logs</a>
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">+ Source code</a>
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">+ Data contract</a>
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">+ Roadmap</a>
-          </div>
           <div class="ov-cards">
             <a class="ov-card c1" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
               <span class="ov-ct">Pipeline health</span><span class="ov-go" aria-hidden="true">↗</span>
@@ -1382,6 +1410,10 @@
         </div>
       </div>
 
+      <div class="ov-sec">
+        <div class="ov-sh"><span>Last 48 hourly runs</span><span class="ov-lg"><i class="ok"></i>all gates passed <i class="bad"></i>a gate failed</span></div>
+        <div class="mc-strip" id="mc-strip" role="img" aria-label="Health of recent pipeline runs"></div>
+      </div>
       <div class="ov-sec fab" id="fab" hidden>
         <div class="ov-sh"><span>Microsoft Fabric <small>the real workspace, read every hour</small></span><span class="fab-pill" id="fab-pill"><i></i><span id="fab-pill-t">--</span></span></div>
         <div class="fab-grid">
@@ -1395,10 +1427,6 @@
         <p class="fab-foot" id="fab-foot"></p>
       </div>
 
-      <div class="ov-sec">
-        <div class="ov-sh"><span>Last 48 hourly runs</span><span class="ov-lg"><i class="ok"></i>all gates passed <i class="bad"></i>a gate failed</span></div>
-        <div class="mc-strip" id="mc-strip" role="img" aria-label="Health of recent pipeline runs"></div>
-      </div>
 
       <details class="ov-more">
         <summary><span class="ov-more-o">Show run details</span><span class="ov-more-c">Hide run details</span><small>robot vitals, quality gates, what the contract caught, engineering</small></summary>
@@ -1434,6 +1462,7 @@
       </details>
 
     </div>
+    <p class="mc-links"><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">Run logs ↗</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">Data contract ↗</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">Roadmap ↗</a></p>
     <p class="mc-src">Source: the hourly <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">live-status workflow</a>, open for anyone to inspect. Click a bar to open that run.</p>
   </section>
 
@@ -1583,8 +1612,28 @@ RobotState(1h)
 
 </main>
 
-<footer>
-  © 2026 Narendra Sykam · Duckomo™ character, all rights reserved · Code <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/LICENSE" rel="noopener" target="_blank">MIT licensed</a> · Portfolio <a href="https://sykamsolutions.com/portfolio/" rel="author noopener" target="_blank">sykamsolutions.com</a>
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <a class="ft-logo" href="#top">DUCKOMO<sup>™</sup></a>
+      <p>The robot duck that streams into a real time lakehouse.</p>
+      <a class="ft-sub" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation →</a>
+    </div>
+    <nav class="ft-links" aria-label="Site">
+      <a href="#updates">Updates</a><a href="#mission">Live</a><a href="#pipeline">How it works</a><a href="#journey">Journey</a><a href="#about">About</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">See the code ↗</a>
+    </nav>
+    <nav class="ft-soc" aria-label="Duckomo on social media">
+        <a href="https://www.linkedin.com/in/vnarendrasykam/" rel="noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><rect x="1.5" y="1.5" width="13" height="13" fill="#fff"/><path fill="#0A66C2" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+        <a href="https://www.youtube.com/@theduckomo" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path d="M6 4.5v7l5-3.5z" fill="#fff"/><path fill="#FF0000" d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a>
+        <a href="https://x.com/theduckomo" rel="me noopener" target="_blank" aria-label="X" title="X"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path fill="#fff" d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+        <a href="https://www.instagram.com/theduckomo/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><defs><radialGradient id="igg1" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#igg1)" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+        <a href="https://www.tiktok.com/@duckomo" rel="me noopener" target="_blank" aria-label="TikTok" title="TikTok"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path fill="#25F4EE" transform="translate(-.6 -.6)" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/><path fill="#FE2C55" transform="translate(.6 .6)" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/><path fill="#fff" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a>
+        <a href="https://www.facebook.com/theduckomo" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><circle cx="8" cy="8.6" r="6.6" fill="#fff"/><path fill="#0866FF" d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
+        <a href="https://github.com/duckomo" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" class="brand"><path fill="#fff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+        <a href="mailto:hello@duckomo.com" aria-label="hello@duckomo.com" title="hello@duckomo.com"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="#5EEAD4" class="brand"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a>
+      </nav>
+  </div>
+  <p class="ft-copy">© <span id="ft-year">2027</span> Narendra Sykam · Duckomo™ character, all rights reserved · Code <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/LICENSE" rel="noopener" target="_blank">MIT licensed</a> · Portfolio <a href="https://sykamsolutions.com/portfolio/" rel="author noopener" target="_blank">sykamsolutions.com</a></p>
   <span class="legal">Robot, runtime and simulation by <a href="https://www.hiwonder.com/" rel="noopener" target="_blank">Hiwonder</a>. Unofficial community project, not affiliated with or endorsed by Hiwonder. WonderDuck is a trademark of Hiwonder.</span>
 </footer>
 <script>
@@ -1602,6 +1651,7 @@ RobotState(1h)
     }).catch(function(){});
   }
   heroLive(); setInterval(function(){ if(!document.hidden) heroLive() },300000);
+  var fy=document.getElementById('ft-year'); if(fy) fy.textContent=new Date().getFullYear();
   var hv=document.getElementById('hero-video'), hb=document.getElementById('hv-sound');
   if(hv&&hb) hb.addEventListener('click',function(){ var on=hv.muted; hv.muted=!on; if(on){ hv.currentTime=0; var pr=hv.play(); if(pr&&pr.catch) pr.catch(function(){}); } hb.setAttribute('aria-pressed',on?'true':'false'); hb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on'); hb.querySelector('span').textContent=on?'Sound off':'Sound on'; hb.classList.toggle('on',on); }); if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
 })();
