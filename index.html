@@ -1466,6 +1466,12 @@
   .dm.bot p { background: rgba(94,234,212,.08); border-color: rgba(94,234,212,.25); }
   .dchat-h small.rest i { background: var(--teal-lt); opacity: .7; }
   .hero .live-strip b { color: var(--teal-lt); } .hero .live-strip i { background: var(--teal-lt); box-shadow: 0 0 8px var(--teal-lt); }
+  /* story headers: numbered eyebrows */
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; font: 600 .72rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 999px; border: 1px solid rgba(94,234,212,.4); color: var(--teal-lt); font-weight: 700; letter-spacing: .04em; }
+  .eyebrow::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, rgba(94,234,212,.6), transparent); }
+  .sec .lede { max-width: 640px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+  .hood .eyebrow { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -1564,7 +1570,9 @@
   </section>
 
   <section class="sec" id="updates" aria-labelledby="updates-h">
+    <span class="eyebrow"><b>01</b>The latest</span>
     <h2 id="updates-h">What's <em>new</em></h2>
+    <p class="lede">Fresh videos, newsletter issues and milestones, newest first.</p>
     <div class="up-latest" id="up-latest"></div>
     <div class="up-cols">
       <div class="up-col wc-yt">
@@ -1589,8 +1597,9 @@
   </dialog>
 
   <section class="sec" id="mission" aria-labelledby="mission-h">
+    <span class="eyebrow"><b>02</b>Live</span>
     <h2 id="mission-h">Mission <em>control</em></h2>
-    <p class="lede">Every hour a fresh pipeline run streams a simulated hour of Duckomo™ through Bronze, the data contract, Silver and Gold. These numbers come straight from that run.</p>
+    <p class="lede">Numbers straight from the latest hourly pipeline run, updated on their own.</p>
 
     <div class="ov">
       <div class="ov-top"><span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="ov-note">Hourly runs use simulated telemetry. Real walks join when the duck is switched on.</span></div>
@@ -1685,8 +1694,9 @@
   </section>
 
   <section class="sec" id="pipeline" aria-labelledby="pipeline-h">
+    <span class="eyebrow"><b>03</b>The pipeline</span>
     <h2 id="pipeline-h">How it <em>works</em></h2>
-    <p class="lede">Three steps from a robot duck to trusted data. Follow Duckomo™ through the pipeline, or tap any step to send him there.</p>
+    <p class="lede">From a robot duck to trusted data in three steps. Tap any step to send him there.</p>
     <p class="how-cap" aria-live="polite"><b class="how-step" id="how-step">1 · The duck moves</b><span id="how-line">Duckomo™ walks with a trained AI policy. Every control tick becomes one JSON frame.</span></p>
     <div class="pf" id="pf">
       <svg class="pf-wires" id="pf-wires" aria-hidden="true"></svg>
@@ -1718,8 +1728,9 @@
     </div>
     <p class="pf-note">Replaying the digital twin's walk in your browser, in the same event format the pipeline uses.</p>
     <div class="hood" id="stack">
+      <span class="eyebrow"><b>04</b>The stack</span>
       <h3 class="hood-h">Under the <em>hood</em></h3>
-      <p class="lede">The same building blocks a production data platform uses, all open source and running every hour.</p>
+      <p class="lede">The same building blocks a production data platform uses, all open source.</p>
     <div class="bento">
         <a class="bt b-contract" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">
           <span class="bt-h">Data contract</span>
@@ -1768,8 +1779,9 @@ RobotState(1h)
   </section>
 
   <section class="sec" id="journey" aria-labelledby="journey-h">
+    <span class="eyebrow"><b>05</b>The story</span>
     <h2 id="journey-h">The build <em>journey</em></h2>
-    <p class="lede">New milestones land here as the real duck learns new skills.</p>
+    <p class="lede">From simulation to speaking, one milestone at a time.</p>
     <div class="tl" id="tl">
       <div class="tl-rail" aria-hidden="true"><i class="tl-fill" id="tl-fill"></i></div>
       <ol class="tl-list">
