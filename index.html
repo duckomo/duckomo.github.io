@@ -1431,6 +1431,22 @@
   .dchat-note { margin-top: 8px; font-size: .66rem; color: var(--muted); text-align: center; }
   @media (max-width: 920px) { .hero { grid-template-areas: "txt" "media"; } .dpanel { justify-self: center; max-width: 480px; } }
   @media (max-width: 560px) { .dpanel .hero-media video { aspect-ratio: 4 / 3; object-position: 50% 30%; } .hero-media figcaption.hv-tag { display: block; } }
+  /* hero meta: buttons first, one quiet line for author and numbers, live status below */
+  .hero .hz-act .actions { margin-top: 0; }
+  .hmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 18px; font-size: .84rem; color: var(--muted); }
+  .hmeta a { color: inherit; text-decoration: none; }
+  .hmeta-by { display: inline-flex; align-items: center; gap: 8px; }
+  .hmeta-by b { color: var(--text); font-weight: 600; }
+  .hmeta-by:hover b { color: var(--teal-lt); }
+  .hmeta .ac-av { width: 26px; height: 26px; font-size: .64rem; }
+  .hmeta-div { width: 1px; height: 16px; background: var(--line); }
+  .hmeta-nums b { color: var(--text); font-weight: 600; }
+  .hmeta-nums a:hover { color: var(--teal-lt); }
+  .hero .live-strip { margin-top: 12px; padding: 0; border: 0; background: none; font-size: .74rem; }
+  .hero .live-strip:hover { text-decoration: underline; }
+  @media (max-width: 920px) { .hmeta { justify-content: center; } .hero .live-strip { justify-content: center; } }
+  @media (max-width: 560px) { .hmeta-div { display: none; } .hmeta { flex-direction: column; gap: 6px; } }
+  .dchat { text-align: left; }
 </style>
 </head>
 <body>
@@ -1477,17 +1493,18 @@
     <div class="hz hz-what">
       <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
       <p class="about">Every step he takes streams live into Microsoft Fabric.</p>
-      <a class="author-chip" href="#about" rel="author"><span class="ac-av" aria-hidden="true">NS</span><span class="ac-tx"><b>Narendra Sykam</b><small>Senior Data Engineer · creator</small></span></a>
     </div>
     <div class="hz hz-act">
-      <div class="proof-row">
-      <a class="live-strip" id="live-strip" href="#mission" hidden><i aria-hidden="true"></i><b id="live-strip-k">LIVE</b><span id="live-strip-t"></span></a>
-      <span class="hz-chips" id="hero-momentum"><a class="hz-chip" href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b id="hm-iss">4</b> issues</a><a class="hz-chip" href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><b id="hm-vid">5</b> videos</a><a class="hz-chip" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/LICENSE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MIT open source</a></span>
-      </div>
       <div class="actions">
         <a class="cta" id="hero-watch" href="https://www.youtube.com/shorts/ycZCyDmfRmA" rel="noopener" target="_blank">Watch him talk</a>
         <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code on GitHub</a>
       </div>
+      <div class="hmeta">
+        <a class="hmeta-by" href="#about" rel="author"><span class="ac-av" aria-hidden="true">NS</span><span><b>Narendra Sykam</b> · Senior Data Engineer</span></a>
+        <span class="hmeta-div" aria-hidden="true"></span>
+        <span class="hmeta-nums" id="hero-momentum"><a href="#updates"><b id="hm-iss">4</b> issues</a> · <a href="#updates"><b id="hm-vid">5</b> videos</a> · <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></span>
+      </div>
+      <a class="live-strip" id="live-strip" href="#mission" hidden><i aria-hidden="true"></i><b id="live-strip-k">LIVE</b><span id="live-strip-t"></span></a>
     </div>
     </div>
     <div class="dpanel" id="dpanel">
