@@ -1143,6 +1143,8 @@
   @media (prefers-reduced-motion: reduce) { .up-col[class*="wc-"] .up-ch::after { animation: none; } }
   .up-col[class*="wc-"] .up-ic { width: 44px; height: 44px; border-radius: 50%; color: #fff; }
   .up-col[class*="wc-"] .up-ic svg { width: 21px; height: 21px; }
+  .up-col[class*="wc-"] a.up-ic { text-decoration: none; transition: transform .2s; }
+  .up-col[class*="wc-"] a.up-ic:hover { transform: scale(1.08); }
   .up-col[class*="wc-"] .up-ic { background: var(--wc-ic); }
   .up-col.wc-yt .up-ic { color: #3d2e00; }
   .up-col[class*="wc-"] .up-ch b { color: #1d1b24; font-size: 1.12rem; }
@@ -1276,15 +1278,15 @@
     <div class="up-latest" id="up-latest"></div>
     <div class="up-cols">
       <div class="up-col wc-yt">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><div><b>Watch on YouTube</b><a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a></div></div>
+        <div class="up-ch"><a class="up-ic" href="https://www.youtube.com/@theduckomo" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></a><div><b>Watch on YouTube</b><a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a></div></div>
         <div class="up-list up-scroll" id="up-watch" role="region" aria-label="All Duckomo videos" tabindex="0"></div>
       </div>
       <div class="up-col wc-li">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read on LinkedIn</b><a class="up-all" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe on LinkedIn →</a></div></div>
+        <div class="up-ch"><a class="up-ic" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></a><div><b>Read on LinkedIn</b><a class="up-all" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe on LinkedIn →</a></div></div>
         <div class="up-list up-scroll" id="up-read" role="region" aria-label="All Duckumentation issues" tabindex="0"></div>
       </div>
       <div class="up-col wc-gh">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Milestones and releases</b><a class="up-all" href="#journey">See the full journey ↓</a></div></div>
+        <div class="up-ch"><a class="up-ic" href="#journey" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></a><div><b>Milestones and releases</b><a class="up-all" href="#journey">See the full journey ↓</a></div></div>
         <div class="up-list up-scroll" id="up-log" role="region" aria-label="All milestones and releases" tabindex="0"></div>
       </div>
     </div>
