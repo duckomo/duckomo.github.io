@@ -1199,6 +1199,20 @@
   .momentum { margin-top: 16px; font-size: .82rem; color: var(--muted); }
   .hero .about { font-size: 1.05rem; }
   .hero-media video { aspect-ratio: 720 / 1094; object-fit: cover; }
+  /* ask duckomo: questions answered from the live data */
+  .hero { grid-template-areas: "txt media" "txt ask"; row-gap: 14px; }
+  @media (min-width: 921px) { .hero .hero-media { max-width: 290px; align-self: end; } .hero .ask { max-width: 340px; align-self: start; } .hero-media figcaption { margin-top: 6px; } }
+  .hero-txt { grid-area: txt; } .hero-media { grid-area: media; } .ask { grid-area: ask; }
+  .ask { width: 100%; max-width: 380px; justify-self: center; padding: 14px 14px 12px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); text-align: left; }
+  .ask-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ask-h b { font-size: .92rem; } .ask-h small { font-size: .68rem; color: var(--muted); }
+  .ask-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ask-chips button { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(94,234,212,.35); background: rgba(94,234,212,.08); color: #CCFBF1; font: 500 .74rem "Poppins", system-ui, sans-serif; cursor: pointer; transition: background .2s, border-color .2s; }
+  .ask-chips button:hover, .ask-chips button:focus-visible { background: rgba(94,234,212,.18); border-color: rgba(94,234,212,.7); outline: none; }
+  .ask-chips button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal-lt); color: #06201d; }
+  .ask-a { position: relative; margin-top: 10px; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: rgba(255,196,30,.1); border: 1px solid rgba(255,196,30,.3); font-size: .84rem; line-height: 1.5; color: var(--text); min-height: 2.6em; }
+  .ask-a.typing::after { content: "..."; letter-spacing: 2px; animation: pulse 1s infinite; }
+  @media (max-width: 920px) { .hero { grid-template-areas: "media" "txt" "ask"; } .ask { max-width: 480px; } }
   .hv-sound { position: absolute; right: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(13,11,22,.6); color: #fff; font: 600 .78rem "Poppins", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s; }
   .hv-sound:hover, .hv-sound:focus-visible { background: rgba(15,165,151,.85); outline: none; }
   .hv-sound svg { width: 16px; height: 16px; } .hv-sound .hv-w { display: none; } .hv-sound.on .hv-w { display: inline; } .hv-sound.on .hv-x { display: none; }
@@ -1340,6 +1354,16 @@
       <button class="hv-sound" id="hv-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="hv-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="hv-w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
       <figcaption>The real Duckomo™, January 1, 2027</figcaption>
     </figure>
+    <div class="ask" id="ask" aria-labelledby="ask-h">
+      <div class="ask-h"><b id="ask-h">Ask Duckomo™</b><small>answers come from his live data</small></div>
+      <div class="ask-chips" role="group" aria-label="Questions">
+        <button type="button" data-q="stream">Are you streaming now?</button>
+        <button type="button" data-q="frames">How much data have you sent?</button>
+        <button type="button" data-q="gates">Did the pipeline pass?</button>
+        <button type="button" data-q="falls">Did you fall today?</button>
+      </div>
+      <p class="ask-a" id="ask-a" aria-live="polite">Tap a question.</p>
+    </div>
   </section>
 
 
@@ -1663,6 +1687,35 @@ RobotState(1h)
   var fy=document.getElementById('ft-year'); if(fy) fy.textContent=new Date().getFullYear();
   var hv=document.getElementById('hero-video'), hb=document.getElementById('hv-sound');
   if(hv&&hb) hb.addEventListener('click',function(){ var on=hv.muted; hv.muted=!on; if(on){ hv.currentTime=0; var pr=hv.play(); if(pr&&pr.catch) pr.catch(function(){}); } hb.setAttribute('aria-pressed',on?'true':'false'); hb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on'); hb.querySelector('span').textContent=on?'Sound off':'Sound on'; hb.classList.toggle('on',on); }); if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
+})();
+
+(function(){
+  var box=document.getElementById('ask'); if(!box) return;
+  var out=document.getElementById('ask-a'), RAW='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/', st=null, fb=null;
+  function j(u){ return fetch(u+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
+  var ready=Promise.all([j(RAW+'status.json'),j(RAW+'fabric.json')]).then(function(a){ st=a[0]; fb=a[1]; });
+  function n(x){ return Number(x).toLocaleString('en-US') }
+  function ago(m){ return m<2?'just now':m<60?m+' minutes ago':m<1440?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago' }
+  function answer(q){
+    var s=fb&&fb.stream;
+    if(q==='stream'){ if(!s) return "I can't reach my Fabric workspace right now. Try again in a minute.";
+      if(s.state==='live') return 'Yes! My frames are arriving in Microsoft Fabric right now.';
+      var since=s.minutes_since+Math.max(0,Math.round((Date.now()-new Date(fb.updated))/60000)); return 'Not right now, I\'m resting. My last frame reached Fabric '+ago(since)+'.'; }
+    if(q==='frames'){ if(!s) return "I can't reach my Fabric workspace right now. Try again in a minute.";
+      return n(s.total)+' frames so far, and '+n(s.events_24h)+' in the last 24 hours. Every tick of my controller becomes one frame.'; }
+    if(q==='gates'){ var r=st&&st.run; if(!r) return "I can't find the last pipeline run right now.";
+      var m=Math.round((Date.now()-new Date(st.updated))/60000);
+      return (r.ok?'Yes, all '+r.gates_passed+' of '+r.gates_total+' quality gates passed':'Not this time: a quality gate failed')+'. The last hourly run ('+ago(m)+') pushed '+n(r.frames)+' simulated frames through Bronze, Silver and Gold in '+r.elapsed_s+' seconds.'; }
+    if(q==='falls'){ var a=fb&&fb.alerts_24h; if(!a) return "I can't reach my alert data right now.";
+      return a.fall? 'Fabric logged '+a.fall+' fall alerts and '+a.tilt+' tilt alerts for me in the last 24 hours. Walking on two legs is hard!' : 'No falls in the last 24 hours. Steady on my feet!'; }
+    return '';
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-q]'); if(!b) return;
+    [].forEach.call(box.querySelectorAll('button[data-q]'),function(x){ x.setAttribute('aria-pressed',x===b?'true':'false') });
+    out.textContent=''; out.classList.add('typing');
+    Promise.all([ready,new Promise(function(r){setTimeout(r,650)})]).then(function(){ out.classList.remove('typing'); out.textContent=answer(b.getAttribute('data-q')); });
+  });
 })();
 </script>
 <script>
