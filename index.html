@@ -1249,13 +1249,13 @@
         <a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a>
       </div>
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read on LinkedIn</b><small>Duckumentation, a new issue every Thursday</small></div></div>
-        <div class="up-list" id="up-read"></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read on LinkedIn</b><small id="up-read-n">Duckumentation, a new issue every Thursday</small></div></div>
+        <div class="up-list up-scroll" id="up-read" role="region" aria-label="All Duckumentation issues" tabindex="0"></div>
         <a class="up-all" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe on LinkedIn →</a>
       </div>
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Milestones and releases</b><small>Big moments and code updates on GitHub</small></div></div>
-        <div class="up-list" id="up-log"></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Milestones and releases</b><small id="up-log-n">Big moments and code updates on GitHub</small></div></div>
+        <div class="up-list up-scroll" id="up-log" role="region" aria-label="All milestones and releases" tabindex="0"></div>
         <a class="up-all" href="#journey">See the full journey ↓</a>
       </div>
     </div>
@@ -1712,7 +1712,7 @@ RobotState(1h)
   // ===== Updates: one feed for videos, newsletter issues, milestones and releases =====
   var KEY='AIzaSyDAi6yrT7ExFJx9fVOMe-dR-BTRuZRr1hE', YT='https://www.googleapis.com/youtube/v3/';
   var FEED='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/videos.json';
-  var REL='https://api.github.com/repos/SykamVenkata/duckomo-realtime-lakehouse/releases?per_page=6';
+  var REL='https://api.github.com/repos/SykamVenkata/duckomo-realtime-lakehouse/releases?per_page=50';
   var NL_URL='https://www.linkedin.com/newsletters/7536956762021703681/';
   var modal=document.getElementById('vd-modal'), frame=document.getElementById('vd-frame'), cap=document.getElementById('vd-cap');
   var SHOW=7, filt='all', expanded=false, items={}, hideVideos={};
@@ -1860,8 +1860,10 @@ RobotState(1h)
     latest(lead);
     var vids=everything.filter(function(it){return it.type==='video'}); fill('up-watch', vids, true);
     var vn=document.getElementById('up-watch-n'); if(vn&&vids.length) vn.textContent='All '+vids.length+' Shorts and videos, newest first';
-    fill('up-read', everything.filter(function(it){return it.type==='newsletter'}));
-    fill('up-log', everything.filter(function(it){return it.type==='milestone'||it.type==='release'}));
+    var iss=everything.filter(function(it){return it.type==='newsletter'}); fill('up-read', iss, true);
+    var rn=document.getElementById('up-read-n'); if(rn&&iss.length) rn.textContent='All '+iss.length+' issues, new every Thursday';
+    var logs=everything.filter(function(it){return it.type==='milestone'||it.type==='release'}); fill('up-log', logs, true);
+    var ln=document.getElementById('up-log-n'); if(ln&&logs.length) ln.textContent='All '+logs.length+' milestones and code releases';
     var n=all[0]; if(n&&window.__annSet){
       var vid=n.type==='video'?n.id:null;
       var text=n.type==='video'?'New video: '+n.title:n.type==='newsletter'?'Duckumentation #'+n.n+': '+n.title:n.type==='release'?'New release: '+n.title:n.title;
