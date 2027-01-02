@@ -1472,6 +1472,38 @@
   .eyebrow::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, rgba(94,234,212,.6), transparent); }
   .sec .lede { max-width: 640px; margin-left: auto; margin-right: auto; text-wrap: balance; }
   .hood .eyebrow { margin-top: 8px; }
+  /* ask duckomo anywhere: a floating duck that opens the same chat */
+  .ask-fab { position: fixed; right: 20px; bottom: 20px; z-index: 150; display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid rgba(94,234,212,.45); background: rgba(13,11,22,.85); color: var(--text); font: 600 .84rem "Poppins", system-ui, sans-serif; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(0,0,0,.8), 0 0 24px -8px rgba(94,234,212,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .3s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .ask-fab.show { opacity: 1; transform: none; pointer-events: auto; }
+  .ask-fab:hover, .ask-fab:focus-visible { border-color: var(--teal-lt); outline: none; }
+  .ask-fab-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,196,30,.14); } .ask-fab-av svg { width: 28px; height: 28px; }
+  .ask-fab.show:not(.open) .ask-fab-av { animation: fab-bob 3.2s ease-in-out infinite; }
+  @keyframes fab-bob { 0%, 80%, 100% { transform: none; } 88% { transform: translateY(-4px) rotate(-6deg); } 94% { transform: translateY(0) rotate(4deg); } }
+  .ask-pop { position: fixed; right: 20px; bottom: 80px; z-index: 151; width: min(380px, calc(100vw - 24px)); border-radius: 22px; border: 1px solid rgba(94,234,212,.35); background: #15121f; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); animation: pop-in .25s cubic-bezier(.2,.8,.2,1); }
+  .ask-pop[hidden] { display: none; }
+  .ask-pop .dchat { border-top: 0; padding-top: 14px; }
+  .ask-pop-x { position: absolute; right: 10px; top: 10px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--text); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+  .ask-pop .dchat-h .ask-try { margin-right: 34px; }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) { .ask-fab { right: 12px; bottom: 12px; padding: 5px; } .ask-fab-t { display: none; } .ask-pop { right: 12px; left: 12px; bottom: 70px; width: auto; } }
+  @media (prefers-reduced-motion: reduce) { .ask-fab, .ask-pop { transition: none; animation: none; } .ask-fab.show .ask-fab-av { animation: none; } }
+  /* living hero: frames flowing through the background */
+  .hero { position: relative; isolation: isolate; }
+  .hero-stream { position: absolute; left: 0; top: -60px; z-index: -1; pointer-events: none; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  .hv-cards[hidden], .live-strip[hidden] { display: none !important; }
+  /* delight: progress bar, tilt and light, logo hop */
+  .scroll-prog { position: fixed; left: 0; top: 0; z-index: 200; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--teal), var(--teal-lt) 70%, var(--yellow)); pointer-events: none; }
+  .tilt { position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform; transform-style: preserve-3d; }
+  .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(94,234,212,.14), transparent 60%); z-index: 3; }
+  .tilt:hover::after { opacity: 1; }
+  .up-col.tilt:hover, .up-col.tilt:focus-within { transform: none; }
+  .nav-brand { position: relative; }
+  .brand-quack { position: absolute; left: 6px; top: -4px; padding: 2px 8px; border-radius: 999px; background: var(--yellow); color: #1a1400; font: 700 .64rem "Poppins", system-ui, sans-serif; -webkit-text-fill-color: #1a1400; opacity: 0; transform: translateY(4px) scale(.8); pointer-events: none; white-space: nowrap; }
+  .nav-brand.hop .nav-duck { animation: duck-hop .6s cubic-bezier(.3,1.6,.5,1); }
+  .nav-brand.hop .brand-quack { animation: quack-pop 1.4s ease-out; }
+  @keyframes duck-hop { 30% { transform: translateY(-9px) rotate(-8deg); } 60% { transform: translateY(0) rotate(4deg); } 100% { transform: none; } }
+  @keyframes quack-pop { 0% { opacity: 0; transform: translateY(4px) scale(.8); } 15% { opacity: 1; transform: translateY(-22px) scale(1); } 75% { opacity: 1; transform: translateY(-26px) scale(1); } 100% { opacity: 0; transform: translateY(-30px) scale(.95); } }
+  @media (prefers-reduced-motion: reduce) { .tilt { transition: none; } .scroll-prog { display: none; } }
 </style>
 </head>
 <body>
@@ -1590,12 +1622,55 @@
     </div>
   </section>
 
+  <script>
+  (function(){
+    var hero=document.querySelector('.hero'); if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c=document.createElement('canvas'); c.className='hero-stream'; c.setAttribute('aria-hidden','true'); hero.insertBefore(c,hero.firstChild);
+    var ctx=c.getContext('2d'), W=0, H=0, dpr=Math.min(2,window.devicePixelRatio||1), dots=[], lanes=6, on=true, raf=0;
+    function size(){ var r=hero.getBoundingClientRect(); W=r.width; H=r.height+120; c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function spawn(){ var lane=Math.floor(Math.random()*lanes); return {lane:lane, t:0, v:.0011+Math.random()*.0012, s:2+Math.random()*2.4, y:.5, hue:Math.random()<.18?'255,196,30':'94,234,212', a:.25+Math.random()*.45}; }
+    for(var i=0;i<46;i++){ var d=spawn(); d.t=Math.random(); dots.push(d); }
+    function path(lane,t){ var y0=H*(.12+lane*.15), amp=18+lane*4; return {x:W*(1-t), y:y0+Math.sin(t*Math.PI*2+lane)*amp+t*40}; }
+    function frame(){
+      ctx.clearRect(0,0,W,H);
+      for(var l=0;l<lanes;l++){ ctx.beginPath(); for(var k=0;k<=40;k++){ var p=path(l,k/40); k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); } ctx.strokeStyle='rgba(94,234,212,.045)'; ctx.lineWidth=1; ctx.stroke(); }
+      for(var i=0;i<dots.length;i++){ var d=dots[i]; d.t+=d.v; if(d.t>1){ dots[i]=spawn(); continue; }
+        var p=path(d.lane,d.t), fade=Math.sin(d.t*Math.PI);
+        ctx.fillStyle='rgba('+d.hue+','+(d.a*fade).toFixed(3)+')'; ctx.shadowColor='rgba('+d.hue+',.8)'; ctx.shadowBlur=8;
+        ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(p.x,p.y,d.s*1.6,d.s,1.5); else ctx.rect(p.x,p.y,d.s*1.6,d.s); ctx.fill(); }
+      ctx.shadowBlur=0; raf=on?requestAnimationFrame(frame):0;
+    }
+    size(); addEventListener('resize',size);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on=es[0].isIntersecting&&!document.hidden; if(on&&!raf) raf=requestAnimationFrame(frame); }).observe(hero);
+    document.addEventListener('visibilitychange',function(){ on=!document.hidden; if(on&&!raf) raf=requestAnimationFrame(frame); });
+    raf=requestAnimationFrame(frame);
+  })();
+  </script>
   <dialog class="vd-modal" id="vd-modal" aria-label="Video player">
     <button class="vd-x" id="vd-x" aria-label="Close video">×</button>
     <div class="vd-frame" id="vd-frame"></div>
     <p class="vd-cap" id="vd-cap"></p>
   </dialog>
 
+  <script>
+  (function(){
+    var chat=document.getElementById('ask'), home=document.getElementById('dpanel'), hero=document.querySelector('.hero'); if(!chat||!home||!hero) return;
+    var fab=document.createElement('button'); fab.type='button'; fab.className='ask-fab'; fab.setAttribute('aria-expanded','false'); fab.setAttribute('aria-controls','ask-pop');
+    fab.innerHTML='<span class="ask-fab-av" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20a18 18 0 0 1 36 0" fill="none" stroke="#0FA597" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="6" width="32" height="28" rx="12" fill="#F5C518"/><rect x="14" y="12" width="20" height="14" rx="5" fill="#15131b"/><circle cx="24" cy="19" r="3.2" fill="#5EEAD4"/></svg></span><span class="ask-fab-t">Ask Duckomo™</span>';
+    var pop=document.createElement('div'); pop.className='ask-pop'; pop.id='ask-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Ask Duckomo'); pop.hidden=true;
+    var x=document.createElement('button'); x.type='button'; x.className='ask-pop-x'; x.setAttribute('aria-label','Close chat'); x.textContent='×'; pop.appendChild(x);
+    document.body.appendChild(pop); document.body.appendChild(fab);
+    var open=false;
+    function show(){ if(open) return; open=true; pop.appendChild(chat); pop.hidden=false; fab.setAttribute('aria-expanded','true'); fab.classList.add('open'); var i=document.getElementById('ask-q'); if(i) setTimeout(function(){ i.focus(); },50); }
+    function hide(){ if(!open) return; open=false; home.appendChild(chat); pop.hidden=true; fab.setAttribute('aria-expanded','false'); fab.classList.remove('open'); fab.focus(); }
+    fab.addEventListener('click',function(){ open?hide():show(); });
+    x.addEventListener('click',hide);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open) hide(); });
+    chat.addEventListener('click',function(e){ var a=e.target.closest('a.dm-go'); if(a&&open&&a.getAttribute('href').charAt(0)==='#') hide(); });
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0; fab.classList.toggle('show',past); if(!past&&open) hide(); }).observe(hero); }
+    else fab.classList.add('show');
+  })();
+  </script>
   <section class="sec" id="mission" aria-labelledby="mission-h">
     <span class="eyebrow"><b>02</b>Live</span>
     <h2 id="mission-h">Mission <em>control</em></h2>
@@ -2521,5 +2596,43 @@ RobotState(1h)
 })();
 </script>
 <script data-goatcounter="https://duckomo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // scroll progress
+  var bar=document.createElement('div'); bar.className='scroll-prog'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
+  var tk=false; function prog(){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'; tk=false; }
+  addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(prog); } },{passive:true}); prog();
+  // numbers count up the first time they appear
+  function countUp(el){
+    var node=null; for(var i=0;i<el.childNodes.length;i++){ if(el.childNodes[i].nodeType===3&&/\d/.test(el.childNodes[i].nodeValue)){ node=el.childNodes[i]; break; } }
+    if(!node||reduce) return; var raw=node.nodeValue, m=raw.match(/[\d,]*\.?\d+/); if(!m) return;
+    var target=parseFloat(m[0].replace(/,/g,'')), dec=(m[0].split('.')[1]||'').length, t0=null, dur=1100;
+    function f(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3), v=target*e;
+      node.nodeValue=raw.replace(m[0], dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US')); if(p<1) requestAnimationFrame(f); else node.nodeValue=raw; }
+    requestAnimationFrame(f);
+  }
+  if('IntersectionObserver' in window){
+    var seen=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ setTimeout(function(){ countUp(e.target) },250); seen.unobserve(e.target); } }) },{threshold:.6});
+    [].forEach.call(document.querySelectorAll('.pc b, .bt-big b'),function(el){ seen.observe(el) });
+  }
+  // cards tilt in 3D with a soft light under the cursor
+  if(fine&&!reduce){
+    var cards=[].slice.call(document.querySelectorAll('.up-col, .bt, a.tl-card, .abs, .pc, .dpanel'));
+    cards.forEach(function(c){
+      c.classList.add('tilt');
+      var max=c.classList.contains('dpanel')||c.classList.contains('abs')?2.5:5;
+      c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
+        c.style.transform='perspective(900px) rotateX('+((.5-y)*max).toFixed(2)+'deg) rotateY('+((x-.5)*max).toFixed(2)+'deg)'; });
+      c.addEventListener('pointerleave',function(){ c.style.transform=''; });
+    });
+  }
+  // the logo duck hops and quacks
+  var brand=document.querySelector('.nav-brand');
+  if(brand){ var q=document.createElement('span'); q.className='brand-quack'; q.textContent='Quack!'; q.setAttribute('aria-hidden','true'); brand.appendChild(q);
+    brand.addEventListener('click',function(){ if(reduce) return; brand.classList.remove('hop'); void brand.offsetWidth; brand.classList.add('hop'); }); }
+})();
+</script>
 </body>
 </html>
