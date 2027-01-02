@@ -1860,8 +1860,8 @@ RobotState(1h)
     var tx=document.createElement('span'); tx.className='ur-tx';
     var t=document.createElement('b'); t.textContent=it.title; tx.appendChild(t);
     var m=document.createElement('small');
-    var lab=it.type==='video'?(it.short?'Short':'Video'):it.type==='newsletter'?'Issue '+it.n:it.type==='release'?'Release':'Milestone';
-    m.textContent=lab+' · '+fmtS(it.date)+(it.type==='video'&&it.views!=null?' · '+num(it.views)+' views':'');
+    var lab=it.type==='video'?'':it.type==='newsletter'?'Issue '+it.n:it.type==='release'?'Release':'Milestone';
+    m.textContent=(lab?lab+' · ':'')+fmtS(it.date)+(it.type==='video'&&it.views!=null?' · '+num(it.views)+' views':'');
     tx.appendChild(m); a.appendChild(tx);
     opener(a,it); return a;
   }
