@@ -1162,6 +1162,12 @@
   .up-col[class*="wc-"] .up-ic { width: 44px; height: 44px; border-radius: 50%; color: #fff; }
   .up-col[class*="wc-"] .up-ic svg { width: 21px; height: 21px; }
   .up-col[class*="wc-"] a.up-ic { text-decoration: none; transition: transform .2s; }
+  .up-col[class*="wc-"] .wc-live { margin-left: auto; align-self: flex-start; flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: #FEECEC; color: #B3261E; font: 600 .66rem/1.3 "Poppins", system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; cursor: help; }
+  .up-col[class*="wc-"] .wc-live[hidden] { display: none; }
+  .up-col[class*="wc-"] .up-ch > div { min-width: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .wc-live i { width: 7px; height: 7px; border-radius: 50%; background: #E5322B; animation: pulse 1.6s infinite; }
+  @media (prefers-reduced-motion: reduce) { .wc-live i { animation: none; } }
   .up-col[class*="wc-"] a.up-ic:hover { transform: scale(1.08); }
   .up-col[class*="wc-"] .up-ic { background: var(--wc-ic); }
   .up-col.wc-yt .up-ic { color: #3d2e00; }
@@ -1292,7 +1298,7 @@
     <div class="up-latest" id="up-latest"></div>
     <div class="up-cols">
       <div class="up-col wc-yt">
-        <div class="up-ch"><a class="up-ic" href="https://www.youtube.com/@theduckomo" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></a><div><b>Watch on YouTube</b><a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a></div></div>
+        <div class="up-ch"><a class="up-ic" href="https://www.youtube.com/@theduckomo" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></a><div><b>Watch on YouTube</b><a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a></div><span class="wc-live" id="vd-livenote" hidden title="View counts are live from YouTube"><i aria-hidden="true"></i>Live<span class="sr-only">: view counts are live from YouTube</span></span></div>
         <div class="up-list up-scroll" id="up-watch" role="region" aria-label="All Duckomo videos" tabindex="0"></div>
       </div>
       <div class="up-col wc-li">
@@ -1304,7 +1310,6 @@
         <div class="up-list up-scroll" id="up-log" role="region" aria-label="All milestones and releases" tabindex="0"></div>
       </div>
     </div>
-    <div class="up-foot"><span class="vd-livenote" id="vd-livenote" hidden><i></i>View counts are live from YouTube</span></div>
   </section>
 
   <dialog class="vd-modal" id="vd-modal" aria-label="Video player">
