@@ -740,6 +740,8 @@
   .endcta p { margin-top: 12px; color: var(--muted); }
   .end-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .end-actions .cta { margin-top: 0; }
+  .endcta { margin: 90px auto 0; background: radial-gradient(circle at 15% 20%, rgba(94,234,212,.24), transparent 50%), radial-gradient(circle at 85% 80%, rgba(255,196,30,.2), transparent 50%), linear-gradient(135deg, rgba(11,125,115,.3), rgba(255,255,255,.03)); }
+  footer.ft { margin-top: 48px; }
   html.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
   html.js .rv.in { opacity: 1; transform: none; }
   @media (max-width: 920px) {
@@ -1369,7 +1371,7 @@
       <p class="byline">Created and maintained by <a href="#about" rel="author">Narendra Sykam</a>, Senior Data Engineer</p>
       <a class="live-strip" id="live-strip" href="#mission" hidden><i aria-hidden="true"></i><b id="live-strip-k">LIVE</b><span id="live-strip-t"></span></a>
       <div class="actions">
-        <a class="cta" href="https://www.youtube.com/shorts/ycZCyDmfRmA" rel="noopener" target="_blank">Watch him talk</a>
+        <a class="cta" id="hero-watch" href="https://www.youtube.com/shorts/ycZCyDmfRmA" rel="noopener" target="_blank">Watch him talk</a>
         <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code on GitHub</a>
       </div>
       <p class="momentum" id="hero-momentum">Duckumentation every Thursday · Videos on YouTube · Open source (MIT)</p>
@@ -1654,7 +1656,15 @@ RobotState(1h)
     </div>
   </section>
 
-
+  <section class="endcta rv" aria-labelledby="end-h">
+    <h2 id="end-h">Follow the <em>build</em></h2>
+    <p>A new Duckumentation issue every Thursday, following every new skill Duckomo™ learns.</p>
+    <div class="end-actions">
+      <a class="cta" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe to Duckumentation</a>
+      <a class="ghost" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">Star on GitHub</a>
+    </div>
+  </section>
 </main>
 
 <footer class="ft">
@@ -1697,6 +1707,7 @@ RobotState(1h)
   }
   heroLive(); setInterval(function(){ if(!document.hidden) heroLive() },300000);
   var fy=document.getElementById('ft-year'); if(fy) fy.textContent=new Date().getFullYear();
+  var hw=document.getElementById('hero-watch'); if(hw) hw.addEventListener('click',function(e){ if(window.__playVideo){ e.preventDefault(); window.__playVideo('ycZCyDmfRmA','Duckomo™ the robot duck now speaks: his 2027 resolution'); } });
   var hv=document.getElementById('hero-video'), hb=document.getElementById('hv-sound');
   if(hv&&hb) hb.addEventListener('click',function(){ var on=hv.muted; hv.muted=!on; if(on){ hv.currentTime=0; var pr=hv.play(); if(pr&&pr.catch) pr.catch(function(){}); } hb.setAttribute('aria-pressed',on?'true':'false'); hb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on'); hb.querySelector('span').textContent=on?'Sound off':'Sound on'; hb.classList.toggle('on',on); }); if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
 })();
@@ -2002,6 +2013,7 @@ RobotState(1h)
     }
     if(modal.showModal) modal.showModal(); else window.open(it.url,'_blank');
   }
+  window.__playVideo=function(id,title){ if(!items['v:'+id]) add({uid:'v:'+id,type:'video',id:id,short:true,title:title,url:'https://www.youtube.com/shorts/'+id}); play({type:'video',id:id,title:title,url:'https://www.youtube.com/shorts/'+id},id); };
   document.getElementById('vd-x').addEventListener('click',function(){ frame.innerHTML=''; modal.close() });
   modal.addEventListener('click',function(e){ if(e.target===modal){ frame.innerHTML=''; modal.close() } });
   modal.addEventListener('close',function(){ frame.innerHTML='' });
