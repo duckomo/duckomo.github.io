@@ -792,6 +792,18 @@
   .proof { margin-top: 48px; }
   .pc { min-height: 188px; padding: 18px 18px 16px; }
   .pc b { font-size: clamp(2.2rem, 3.8vw, 3rem); }
+  /* stat strip: one calm bar instead of four loud cards */
+  .proof { gap: 0; margin-top: 56px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); overflow: hidden; }
+  .pc, .pc.p1, .pc.p2, .pc.p3, .pc.p4 { min-height: 0; padding: 22px 22px 18px; border-radius: 0; background: none; color: var(--text); gap: 6px; transition: background .25s; }
+  .pc + .pc { border-left: 1px solid var(--line); }
+  .pc:hover, .pc:focus-visible { background: rgba(255,255,255,.04); transform: none; box-shadow: none; }
+  .pc b { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .pc.p1 b { color: #5EEAD4; } .pc.p2 b { color: #FFC41E; } .pc.p3 b { color: #C4B5FD; } .pc.p4 b { color: #A7F3D0; }
+  .pc span { font-size: .82rem; color: var(--muted); }
+  .pc em { margin-top: auto; padding-top: 6px; font-size: .78rem; color: var(--teal-lt); }
+  .pc::before, .pc::after { display: none; }
+  @media (max-width: 920px) { .proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; padding: 0; } .pc, .pc.p1, .pc.p2, .pc.p3, .pc.p4 { flex: none; } .pc:nth-child(3) { border-left: 0; } .pc:nth-child(n+3) { border-top: 1px solid var(--line); } }
+  @media (max-width: 560px) { .pc, .pc.p1, .pc.p2, .pc.p3, .pc.p4 { padding: 16px 14px 14px; } .pc span { font-size: .76rem; } }
   .vd-shelf { grid-auto-columns: 176px; gap: 14px; padding-top: 14px; }
   .vd-th { border-radius: 16px; }
   .vd-t { font-size: .84rem; }
