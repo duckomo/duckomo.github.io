@@ -1127,6 +1127,20 @@
   .up-all:hover { text-decoration: underline; }
   .up-foot { margin-top: 12px; }
 
+  /* hero refresh: live strip, momentum line, real footage, phone order */
+  .live-strip { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(91,228,155,.35); background: rgba(91,228,155,.08); color: var(--muted); font: 500 .78rem/1.3 "JetBrains Mono", ui-monospace, monospace; text-decoration: none; }
+  .live-strip i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #5BE49B; box-shadow: 0 0 8px #5BE49B; animation: pulse 1.6s infinite; }
+  .live-strip b { color: #5BE49B; font-weight: 600; letter-spacing: .06em; }
+  .live-strip:hover { border-color: rgba(91,228,155,.6); text-decoration: none; }
+  .live-strip.bad { border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.08); }
+  .live-strip.bad i { background: #FB7185; box-shadow: 0 0 8px #FB7185; } .live-strip.bad b { color: #FB7185; }
+  .momentum { margin-top: 16px; font-size: .82rem; color: var(--muted); }
+  .hero .about { font-size: 1.05rem; }
+  .hero-media video { aspect-ratio: 720 / 1094; object-fit: cover; }
+  .hero-media { max-width: 340px; }
+  @media (max-width: 920px) { .hero-media { order: -1; max-width: 230px; } .hero { gap: 22px; } }
+  @media (max-width: 560px) { .hero { margin-top: 0; gap: 14px; } .hero-media { max-width: 132px; } .hero-media video { border-radius: 18px; } .hero-media figcaption { display: none; } .hero .sub { margin-top: 4px; } .hero .headline { margin-top: 12px; font-size: 1.08rem; } .hero .about { margin-top: 8px; font-size: .92rem; line-height: 1.55; } .hero .byline { margin-top: 6px; font-size: .82rem; } .live-strip { margin-top: 12px; font-size: .7rem; } .hero .actions { margin-top: 14px; } .momentum { margin-top: 10px; font-size: .74rem; } }
+
   /* wave cards: white top with icon and title, wavy edge, coloured body */
   .up-cols { gap: 22px; }
   @media (max-width: 920px) { .up-col[class*="wc-"] .up-ch { padding: 12px 16px 14px; } .up-col[class*="wc-"] .up-ic { width: 40px; height: 40px; } }
@@ -1242,26 +1256,21 @@
 <main id="top">
   <section class="hero" aria-label="Duckomo">
     <div class="hero-txt">
-    <span class="badge"><span class="dot" aria-hidden="true"></span>Born December 10, 2026 · Open source</span>
     <h1 aria-label="DUCKOMO"><span class="word" aria-hidden="true">DUCK<span class="o o1">O</span>M<span class="o o2">O</span></span><sup aria-hidden="true">™</sup></h1>
       <p class="sub">THE ROBOT DUCK</p>
       <p class="headline">Building a real time lakehouse.<br>The data source? <em>A robot duck.</em></p>
-      <p class="about">Duckomo™ is my robot duck and the star of an open source data engineering project. Every step he takes becomes data, streamed in real time into Microsoft Fabric and checked by the same pipeline every hour.</p>
+      <p class="about">Every step he takes streams live into Microsoft Fabric.</p>
       <p class="byline">Created and maintained by <a href="#about" rel="author">Narendra Sykam</a>, Senior Data Engineer</p>
-      <div class="terminal" id="status" role="img" aria-label="Pipeline status: digital twin walking, Microsoft Fabric streaming live, real robot streaming into Fabric">
-        <span class="k">twin</span><span class="v" data-v="twin">simulation</span><span class="s ok" data-s="twin"><i></i><span>WALKING</span></span>
-        <span class="k">pipeline</span><span class="v" data-v="pipeline">Microsoft Fabric</span><span class="s ok" data-s="pipeline"><i></i><span>LIVE</span></span>
-        <span class="k">robot</span><span class="v" data-v="robot">real duck</span><span class="s ok" data-s="robot"><i></i><span>IN FABRIC</span></span>
-        <span class="t-upd" id="status-upd">Status updated December 26, 2026</span>
-      </div>
+      <a class="live-strip" id="live-strip" href="#mission" hidden><i aria-hidden="true"></i><b id="live-strip-k">LIVE</b><span id="live-strip-t"></span></a>
       <div class="actions">
-        <a class="cta" href="#updates">See what's new</a>
-        <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code</a>
+        <a class="cta" href="https://www.youtube.com/shorts/ycZCyDmfRmA" rel="noopener" target="_blank">Watch him talk</a>
+        <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code on GitHub</a>
       </div>
+      <p class="momentum" id="hero-momentum">Duckumentation every Thursday · Videos on YouTube · Open source (MIT)</p>
     </div>
     <figure class="launch hero-media">
-      <video src="/media/duckomo-launch.mp4" poster="/media/duckomo-poster.jpg" controls muted autoplay loop playsinline preload="metadata" aria-label="Duckomo launch video"></video>
-      <figcaption>Launch video, December 10, 2026 · Video and edit by me · WonderDuck model © Hiwonder, CC BY-NC-SA 4.0, headphones added by me</figcaption>
+      <video id="hero-video" src="/media/duckomo-hero.mp4" poster="/media/duckomo-hero-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Duckomo walking and saying: I learned to walk, to talk, and to stream my data into Microsoft Fabric"></video>
+      <figcaption>The real Duckomo™, January 1, 2027</figcaption>
     </figure>
   </section>
 
@@ -1556,28 +1565,20 @@ RobotState(1h)
 </footer>
 <script>
 (function(){
-  fetch('/status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(!d) return;
-    ['twin','pipeline','robot'].forEach(function(k){
-      var x=d[k]; if(!x) return; if(k==='pipeline'&&window.__fab) return;
-      var v=document.querySelector('#status [data-v="'+k+'"]'), s=document.querySelector('#status [data-s="'+k+'"]');
-      if(v&&x.label) v.textContent=x.label;
-      if(s&&x.state){ s.querySelector('span').textContent=x.state; s.className='s '+(x.ok?'ok':'wait'); }
-    });
-    // the line under the rows is written by heroLive() from the hourly run
-    var t=document.getElementById('status');
-    if(t) t.setAttribute('aria-label','Pipeline status: twin '+(d.twin&&d.twin.state||'')+', pipeline '+(d.pipeline&&d.pipeline.state||'')+', robot '+(d.robot&&d.robot.state||''));
-  }).catch(function(){});
   function heroLive(){
     fetch('https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/status.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(s){
       if(!s||!s.run) return;
-      var u=document.getElementById('status-upd'), mins=Math.round((Date.now()-new Date(s.updated))/60000);
+      var strip=document.getElementById('live-strip'), u=document.getElementById('live-strip-t'), mins=Math.round((Date.now()-new Date(s.updated))/60000);
+      if(!strip||!u) return;
+      if(!(mins>=0&&mins<720)){ strip.hidden=true; return; }
       var when=mins<2?'just now':mins<60?mins+' min ago':Math.round(mins/60)+' h ago';
-      u.textContent=(s.run.ok?'Last pipeline run passed '+s.run.gates_passed+' of '+s.run.gates_total+' gates':'Last pipeline run failed a gate')+' · '+when;
-      u.style.color=(s.run.ok&&mins<180)?'':'#FB7185';
+      var sm=window.innerWidth<560;
+      u.textContent=(s.run.ok?(sm?'Last run '+s.run.gates_passed+'/'+s.run.gates_total+' gates':'Last pipeline run passed '+s.run.gates_passed+' of '+s.run.gates_total+' gates'):(sm?'Last run failed a gate':'Last pipeline run failed a gate'))+' · '+when;
+      strip.classList.toggle('bad',!s.run.ok); strip.hidden=false;
     }).catch(function(){});
   }
   heroLive(); setInterval(function(){ if(!document.hidden) heroLive() },300000);
+  var hv=document.getElementById('hero-video'); if(hv&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ hv.removeAttribute('autoplay'); hv.pause(); hv.controls=true; }
 })();
 </script>
 <script>
@@ -1890,6 +1891,7 @@ RobotState(1h)
     var all=list(), lead=featured(all);
     latest(lead);
     var vids=everything.filter(function(it){return it.type==='video'}); fill('up-watch', vids, true);
+    var hm=document.getElementById('hero-momentum'), nIss=everything.filter(function(it){return it.type==='newsletter'}).length; if(hm&&vids.length&&nIss) hm.textContent=nIss+' issues of Duckumentation · '+vids.length+' videos · Open source (MIT)';
     var iss=everything.filter(function(it){return it.type==='newsletter'}); fill('up-read', iss, true);
     var logs=everything.filter(function(it){return it.type==='milestone'||it.type==='release'}); fill('up-log', logs, true);
     var n=all[0]; if(n&&window.__annSet){
@@ -2057,11 +2059,8 @@ RobotState(1h)
       document.getElementById('fab').hidden=false;
       // hero pipeline row follows the real stream
       window.__fab=true;
-      var hs=document.querySelector('#status [data-s="pipeline"]');
-      if(hs){
-        var ht={live:'STREAMING',recent:'LIVE '+ago(s.minutes_since).toUpperCase(),idle:'IDLE',no_data:'NO DATA YET',paused:'PAUSED'}[st]||'LIVE';
-        hs.querySelector('span').textContent=ht; hs.className='s '+((st==='live'||st==='recent')?'ok':'wait');
-      }
+      var hk=document.getElementById('live-strip-k');
+      if(hk&&st==='live') hk.textContent='STREAMING';
     }).catch(function(){});
   }
   load(); setInterval(load,300000);
