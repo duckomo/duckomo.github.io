@@ -1242,21 +1242,20 @@
 
   <section class="sec" id="updates" aria-labelledby="updates-h">
     <h2 id="updates-h">What's <em>new</em></h2>
-    <p class="lede">The newest from the build, sorted into three: things to watch, things to read and the build log.</p>
     <div class="up-latest" id="up-latest"></div>
     <div class="up-cols">
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><div><b>Watch on YouTube</b><small id="up-watch-n">Every Short and video, newest first</small></div></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><div><b>Watch on YouTube</b></div></div>
         <div class="up-list up-scroll" id="up-watch" role="region" aria-label="All Duckomo videos" tabindex="0"></div>
         <a class="up-all" href="https://www.youtube.com/@theduckomo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube →</a>
       </div>
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read on LinkedIn</b><small id="up-read-n">Duckumentation, a new issue every Thursday</small></div></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></span><div><b>Read on LinkedIn</b></div></div>
         <div class="up-list up-scroll" id="up-read" role="region" aria-label="All Duckumentation issues" tabindex="0"></div>
         <a class="up-all" href="https://www.linkedin.com/newsletters/7536956762021703681/" target="_blank" rel="noopener">Subscribe on LinkedIn →</a>
       </div>
       <div class="up-col">
-        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Milestones and releases</b><small id="up-log-n">Big moments and code updates on GitHub</small></div></div>
+        <div class="up-ch"><span class="up-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3v18M6 5h11l-2 4 2 4H6"/></svg></span><div><b>Milestones and releases</b></div></div>
         <div class="up-list up-scroll" id="up-log" role="region" aria-label="All milestones and releases" tabindex="0"></div>
         <a class="up-all" href="#journey">See the full journey ↓</a>
       </div>
@@ -1861,11 +1860,8 @@ RobotState(1h)
     var all=list(), lead=featured(all);
     latest(lead);
     var vids=everything.filter(function(it){return it.type==='video'}); fill('up-watch', vids, true);
-    var vn=document.getElementById('up-watch-n'); if(vn&&vids.length) vn.textContent='All '+vids.length+' Shorts and videos, newest first';
     var iss=everything.filter(function(it){return it.type==='newsletter'}); fill('up-read', iss, true);
-    var rn=document.getElementById('up-read-n'); if(rn&&iss.length) rn.textContent='All '+iss.length+' issues, new every Thursday';
     var logs=everything.filter(function(it){return it.type==='milestone'||it.type==='release'}); fill('up-log', logs, true);
-    var ln=document.getElementById('up-log-n'); if(ln&&logs.length) ln.textContent='All '+logs.length+' milestones and code releases';
     var n=all[0]; if(n&&window.__annSet){
       var vid=n.type==='video'?n.id:null;
       var text=n.type==='video'?'New video: '+n.title:n.type==='newsletter'?'Duckumentation #'+n.n+': '+n.title:n.type==='release'?'New release: '+n.title:n.title;
