@@ -1396,6 +1396,41 @@
   @media (max-width: 920px) { .proof-row, .hz-chips { justify-content: center; } .author-chip { margin-left: auto; margin-right: auto; } .proof-h { justify-content: center; } }
   .ask-h b, .ask-try { white-space: nowrap; }
   @media (max-width: 560px) { .ask-h { flex-wrap: wrap; } .ask-h small { margin-left: 0; width: 100%; } .hero .hz-what, .hero .hz-act, .hero .ask { margin-top: 16px; } .hero-media figcaption.hv-tag { display: none; } .pc-ic { width: 26px; height: 26px; } }
+  /* duckomo panel: his video and a chat in one card */
+  @media (min-width: 921px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; }
+    .hero .hero-txt { align-self: center; }
+  }
+  .dpanel { grid-area: media; width: 100%; max-width: 420px; justify-self: end; border-radius: 26px; border: 1px solid rgba(94,234,212,.3); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); }
+  .hero .dpanel .hero-media { max-width: none; width: 100%; margin: 0; grid-area: auto; align-self: auto; justify-self: auto; }
+  .dpanel .hero-media::before { display: none; }
+  .dpanel .hero-media video { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 16%; border: 0; border-radius: 0; box-shadow: none; }
+  .dchat { padding: 12px 14px; border-top: 1px solid var(--line); }
+  .dchat-h { display: flex; align-items: center; gap: 10px; }
+  .dchat-av { width: 34px; height: 34px; flex: none; border-radius: 50%; background: rgba(255,196,30,.12); display: grid; place-items: center; } .dchat-av svg { width: 26px; height: 26px; }
+  .dchat-h b { display: block; font-size: .92rem; line-height: 1.2; }
+  .dchat-h small { display: inline-flex; align-items: center; gap: 6px; font-size: .7rem; color: var(--muted); }
+  .dchat-h small i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .dchat-h small.live i { background: #5BE49B; box-shadow: 0 0 8px #5BE49B; animation: pulse 1.6s infinite; } .dchat-h small.rest i { background: var(--yellow); }
+  .dchat-h .ask-try { margin-left: auto; }
+  .dchat-log { list-style: none; margin: 10px 0 0; padding: 0 2px 0 0; display: flex; flex-direction: column; gap: 8px; max-height: 150px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+  .dm { display: flex; flex-direction: column; max-width: 88%; }
+  .dm p { margin: 0; padding: 8px 11px; font-size: .82rem; line-height: 1.45; border-radius: 14px; text-align: left; }
+  .dm.bot { align-self: flex-start; } .dm.bot p { background: rgba(255,196,30,.1); border: 1px solid rgba(255,196,30,.28); border-bottom-left-radius: 4px; }
+  .dm.you { align-self: flex-end; } .dm.you p { background: var(--teal); color: #06201d; font-weight: 500; border-bottom-right-radius: 4px; }
+  .dm.typing p { min-width: 46px; min-height: 30px; } .dm.typing p::after { content: "..."; letter-spacing: 2px; animation: pulse 1s infinite; }
+  .dm-go { align-self: flex-start; margin-top: 5px; font-size: .76rem; font-weight: 600; color: var(--teal-lt); text-decoration: none; } .dm-go:hover { text-decoration: underline; }
+  .dchat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .dchat-chips button { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(94,234,212,.35); background: rgba(94,234,212,.08); color: #CCFBF1; font: 500 .72rem "Poppins", system-ui, sans-serif; cursor: pointer; }
+  .dchat-chips button:hover, .dchat-chips button:focus-visible { background: rgba(94,234,212,.18); border-color: rgba(94,234,212,.7); outline: none; }
+  .dchat-in { display: flex; gap: 8px; margin-top: 10px; padding: 4px 4px 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.25); }
+  .dchat-in:focus-within { border-color: rgba(94,234,212,.6); }
+  .dchat-in input { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); font: 400 .86rem "Poppins", system-ui, sans-serif; outline: none; }
+  .dchat-in input::placeholder { color: var(--muted); }
+  .dchat-in button { width: 34px; height: 34px; flex: none; border: 0; border-radius: 50%; background: var(--teal); color: #06201d; display: grid; place-items: center; cursor: pointer; } .dchat-in button svg { width: 18px; height: 18px; }
+  .dchat-note { margin-top: 8px; font-size: .66rem; color: var(--muted); text-align: center; }
+  @media (max-width: 920px) { .hero { grid-template-areas: "txt" "media"; } .dpanel { justify-self: center; max-width: 480px; } }
+  @media (max-width: 560px) { .dpanel .hero-media video { aspect-ratio: 4 / 3; object-position: 50% 30%; } .hero-media figcaption.hv-tag { display: block; } }
 </style>
 </head>
 <body>
@@ -1454,22 +1489,28 @@
         <a class="ghost" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" rel="noopener" target="_blank">See the code on GitHub</a>
       </div>
     </div>
-      <div class="ask" id="ask" aria-labelledby="ask-h">
-        <div class="ask-h"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b id="ask-h">Ask Duckomo™</b><em class="ask-try">Try it</em><small>answers come from his live data</small></div>
-        <div class="ask-chips" role="group" aria-label="Questions">
-          <button type="button" data-q="stream">Are you streaming now?</button>
-          <button type="button" data-q="frames">How much data have you sent?</button>
-          <button type="button" data-q="gates">Did the pipeline pass?</button>
-          <button type="button" data-q="falls">Did you fall today?</button>
-        </div>
-        <p class="ask-a" id="ask-a" aria-live="polite">Tap a question.</p>
-      </div>
     </div>
-    <figure class="launch hero-media">
-      <video id="hero-video" src="/media/duckomo-hero.mp4?v=2" poster="/media/duckomo-hero-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Duckomo walking and saying: I learned to walk, to talk, and to stream my data into Microsoft Fabric"></video>
-      <button class="hv-sound" id="hv-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="hv-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="hv-w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
-      <figcaption class="hv-tag">Real robot · Jan 1, 2027</figcaption>
-    </figure>
+    <div class="dpanel" id="dpanel">
+      <figure class="launch hero-media">
+        <video id="hero-video" src="/media/duckomo-hero.mp4?v=2" poster="/media/duckomo-hero-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Duckomo walking and saying: I learned to walk, to talk, and to stream my data into Microsoft Fabric"></video>
+        <button class="hv-sound" id="hv-sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="hv-x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="hv-w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
+        <figcaption class="hv-tag">Real robot · Jan 1, 2027</figcaption>
+      </figure>
+      <div class="dchat" id="ask" aria-labelledby="dchat-h">
+        <div class="dchat-h"><span class="dchat-av" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 20a18 18 0 0 1 36 0" fill="none" stroke="#0FA597" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="6" width="32" height="28" rx="12" fill="#F5C518"/><rect x="14" y="12" width="20" height="14" rx="5" fill="#15131b"/><circle cx="24" cy="19" r="3.2" fill="#5EEAD4"/></svg></span><div><b id="dchat-h">Ask Duckomo™</b><small id="dchat-st"><i></i>checking his status</small></div><em class="ask-try">Try it</em></div>
+        <ol class="dchat-log" id="ask-log" aria-live="polite" aria-label="Conversation with Duckomo">
+          <li class="dm bot"><p>Quack! I'm Duckomo™. Ask me about my data, my walks or how I talk.</p></li>
+        </ol>
+        <div class="dchat-chips" id="ask-chips" role="group" aria-label="Suggested questions"></div>
+        <form class="dchat-in" id="ask-form" autocomplete="off">
+          <label class="sr-only" for="ask-q">Ask Duckomo a question</label>
+          <input id="ask-q" type="text" maxlength="120" placeholder="Ask me anything…">
+          <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+        <p class="dchat-note">Answers come from his live pipeline data and project facts.</p>
+      </div>
+
+    </div>
   </section>
 
 
@@ -1806,32 +1847,80 @@ RobotState(1h)
     fill.style.height=seen+'px';
   }
   var t=false; addEventListener('scroll',function(){ if(!t){ t=true; requestAnimationFrame(function(){ upd(); t=false; }); } },{passive:true}); addEventListener('resize',upd); upd();
+})();
+(function(){
   var box=document.getElementById('ask'); if(!box) return;
-  var out=document.getElementById('ask-a'), RAW='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/', st=null, fb=null;
+  var log=document.getElementById('ask-log'), form=document.getElementById('ask-form'), q=document.getElementById('ask-q'), chipsEl=document.getElementById('ask-chips'), stEl=document.getElementById('dchat-st');
+  var RAW='https://raw.githubusercontent.com/SykamVenkata/duckomo-realtime-lakehouse/live-status/', st=null, fb=null;
   function j(u){ return fetch(u+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}) }
-  var ready=Promise.all([j(RAW+'status.json'),j(RAW+'fabric.json')]).then(function(a){ st=a[0]; fb=a[1]; });
   function n(x){ return Number(x).toLocaleString('en-US') }
   function ago(m){ return m<2?'just now':m<60?m+' minutes ago':m<1440?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago' }
-  function answer(q){
-    var s=fb&&fb.stream;
-    if(q==='stream'){ if(!s) return "I can't reach my Fabric workspace right now. Try again in a minute.";
-      if(s.state==='live') return 'Yes! My frames are arriving in Microsoft Fabric right now.';
-      var since=s.minutes_since+Math.max(0,Math.round((Date.now()-new Date(fb.updated))/60000)); return 'Not right now, I\'m resting. My last frame reached Fabric '+ago(since)+'.'; }
-    if(q==='frames'){ if(!s) return "I can't reach my Fabric workspace right now. Try again in a minute.";
-      return n(s.total)+' frames so far, and '+n(s.events_24h)+' in the last 24 hours. Every tick of my controller becomes one frame.'; }
-    if(q==='gates'){ var r=st&&st.run; if(!r) return "I can't find the last pipeline run right now.";
-      var m=Math.round((Date.now()-new Date(st.updated))/60000);
-      return (r.ok?'Yes, all '+r.gates_passed+' of '+r.gates_total+' quality gates passed':'Not this time: a quality gate failed')+'. The last hourly run ('+ago(m)+') pushed '+n(r.frames)+' simulated frames through Bronze, Silver and Gold in '+r.elapsed_s+' seconds.'; }
-    if(q==='falls'){ var a=fb&&fb.alerts_24h; if(!a) return "I can't reach my alert data right now.";
-      return a.fall? 'Fabric logged '+a.fall+' fall alerts and '+a.tilt+' tilt alerts for me in the last 24 hours. Walking on two legs is hard!' : 'No falls in the last 24 hours. Steady on my feet!'; }
-    return '';
-  }
-  box.addEventListener('click',function(e){
-    var b=e.target.closest('button[data-q]'); if(!b) return;
-    [].forEach.call(box.querySelectorAll('button[data-q]'),function(x){ x.setAttribute('aria-pressed',x===b?'true':'false') });
-    out.textContent=''; out.classList.add('typing');
-    Promise.all([ready,new Promise(function(r){setTimeout(r,650)})]).then(function(){ out.classList.remove('typing'); out.textContent=answer(b.getAttribute('data-q')); });
+  function since(){ var s=fb&&fb.stream; return s?s.minutes_since+Math.max(0,Math.round((Date.now()-new Date(fb.updated))/60000)):null }
+  function el(id){ var e=document.getElementById(id); return e?e.textContent:'' }
+  var ready=Promise.all([j(RAW+'status.json'),j(RAW+'fabric.json')]).then(function(a){ st=a[0]; fb=a[1];
+    var s=fb&&fb.stream; if(!stEl) return;
+    if(!s){ stEl.innerHTML='<i></i>status unavailable right now'; return; }
+    stEl.className=s.state==='live'?'live':'rest';
+    stEl.innerHTML='<i></i>'+(s.state==='live'?'streaming into Fabric now':'resting · last frame '+ago(since()));
   });
+  var NOFAB="I can't reach my Fabric workspace right now. Try again in a minute.";
+  var DOCS='https://github.com/SykamVenkata/duckomo-realtime-lakehouse';
+  var K=[
+   {id:'hello', re:/^(hi|hey|hello|yo|hola|namaste|good (morning|evening|afternoon))\b/, a:function(){ return {t:'Hi! Quack! Ask me how much data I have sent, whether my pipeline passed, or how I talk.'} }},
+   {id:'joke', re:/joke|funny|laugh/, q:'Tell me a joke', a:function(){ return {t:'Why did the duck become a data engineer? Because he loves streaming. Quack!'} }},
+   {id:'quality', re:/quality|valid|bad frame|contract|clean/, q:'How clean is your data?', a:function(){ var x=fb&&fb.quality_24h; if(!x) return {t:NOFAB};
+      return {t:x.pass_rate+'% of my frames passed the data contract in the last 24 hours ('+n(x.valid_24h)+' of '+n(x.frames_24h)+'). Bad frames go to quarantine, never silently dropped.', go:{l:'Read the data contract',h:DOCS+'/blob/main/docs/DATA_CONTRACT.md'}} }},
+   {id:'falls', re:/fall|fell|tilt|trip|balance/, q:'Did you fall today?', a:function(){ var a=fb&&fb.alerts_24h; if(!a) return {t:NOFAB};
+      return {t:a.fall?'Fabric logged '+a.fall+' fall alerts and '+a.tilt+' tilt alerts for me in the last 24 hours. Walking on two legs is hard!':'No falls in the last 24 hours. Steady on my feet!', go:{l:'See my alerts',s:'#mission'}} }},
+   {id:'alerts', re:/alert|overheat|\bhot\b|heat|temp|battery|volt|power/, q:'Any overheat or battery alerts?', a:function(){ var a=fb&&fb.alerts_24h; if(!a) return {t:NOFAB};
+      return {t:'In the last 24 hours: '+a.overheat+' overheat, '+a.low_voltage+' low voltage, '+a.tilt+' tilt and '+a.fall+' fall alerts.', go:{l:'See the alerts',s:'#mission'}} }},
+   {id:'when', re:/^when|how long ago|last updated|\bupdated\b/, q:'When did your pipeline last run?', a:function(){ if(!st) return {t:"I can't find the last run right now."}; var m=Math.round((Date.now()-new Date(st.updated))/60000); return {t:'My last pipeline run finished '+ago(m)+'. It runs on a schedule on GitHub Actions, and the results are public.', go:{l:'See the run history',s:'#mission'}} }},
+   {id:'lang', re:/language|telugu|english/, q:'Which languages do you speak?', a:function(){ return {t:'English and Telugu.', go:{l:'Watch me talk',p:'ycZCyDmfRmA'}} }},
+   {id:'talk', re:/talk|speak|voice|hear|mic|listen|\bsay\b/, q:'How do you talk?', a:function(){ return {t:'I hear you through my own microphone, think with an AI model in Azure, and answer in a cartoon duck voice while my beak moves. No laptop needed.', go:{l:'Watch me talk',p:'ycZCyDmfRmA'}} }},
+   {id:'who', re:/who (made|built|created)|creator|your human|narendra|owner|built you|made you/, q:'Who built you?', a:function(){ return {t:'Narendra Sykam, a Senior Data Engineer. He builds streaming lakehouses on Azure Databricks and Microsoft Fabric, and I am his open source project.', go:{l:'Meet my human',s:'#about'}} }},
+   {id:'what', re:/who are you|what are you|your name|^duckomo\W*$/, q:'What are you?', a:function(){ return {t:"I'm Duckomo™, a real robot duck (a Hiwonder WonderDuck). Every step I take becomes data that streams into a real time lakehouse in Microsoft Fabric.", go:{l:'How it works',s:'#pipeline'}} }},
+   {id:'fabric', re:/fabric|eventhouse|eventstream|kql|lakehouse|azure|databricks|spark|stack/, q:'What is your data stack?', a:function(){ return {t:'Microsoft Fabric: Eventstream catches my frames, Eventhouse and KQL watch for alerts, and Spark builds Bronze, Silver and Gold tables in Delta.', go:{l:'See how it works',s:'#pipeline'}} }},
+   {id:'next', re:/next|roadmap|plan|future|camera|learn/, q:'What are you learning next?', a:function(){ return {t:'Next I compare my real walks with my digital twin, then I get a first look through my 8 MP camera.', go:{l:'See my journey',s:'#journey'}} }},
+   {id:'age', re:/how old|born|birthday|\bage\b/, q:'How old are you?', a:function(){ return {t:'I went public on December 10, 2026, and my real body came home on December 21. Still a duckling!'} }},
+   {id:'videos', re:/video|youtube|watch|short/, q:'Where are your videos?', a:function(){ var v=el('hm-vid'); return {t:'My Shorts are on YouTube, and the newest are in What\'s new on this page'+(v?' ('+v+' so far)':'')+'.', go:{l:'See the videos',s:'#updates'}} }},
+   {id:'news', re:/newsletter|duckumentation|\bread\b|linkedin|blog|issue/, q:'Do you have a newsletter?', a:function(){ var i=el('hm-iss'); return {t:'Yes: Duckumentation on LinkedIn, a new issue every Thursday'+(i?' ('+i+' issues so far)':'')+'.', go:{l:'Subscribe on LinkedIn',h:'https://www.linkedin.com/newsletters/7536956762021703681/'}} }},
+   {id:'code', re:/code|github|open source|repo|license|\bmit\b/, q:'Is your code open source?', a:function(){ return {t:'Yes, MIT licensed. You can clone it, run my simulator and watch your own duck stream into a lakehouse.', go:{l:'See the code',h:DOCS}} }},
+   {id:'stream', re:/stream|online|live\b|right now|awake|active|running/, q:'Are you streaming now?', a:function(){ var s=fb&&fb.stream; if(!s) return {t:NOFAB};
+      return s.state==='live'?{t:'Yes! My frames are arriving in Microsoft Fabric right now.', go:{l:'See the live panel',s:'#mission'}}:{t:"Not right now, I'm resting. My last frame reached Fabric "+ago(since())+'.', go:{l:'See the live panel',s:'#mission'}} }},
+   {id:'gates', re:/pipeline|pass|gates?|\brun\b|bronze|silver|gold/, q:'Did the pipeline pass?', a:function(){ var r=st&&st.run; if(!r) return {t:"I can't find the last pipeline run right now."};
+      var m=Math.round((Date.now()-new Date(st.updated))/60000);
+      return {t:(r.ok?'Yes, all '+r.gates_passed+' of '+r.gates_total+' quality gates passed':'Not this time: a quality gate failed')+'. The last hourly run ('+ago(m)+') pushed '+n(r.frames)+' simulated frames through Bronze, Silver and Gold in '+r.elapsed_s+' seconds.', go:{l:'Open the run logs',h:r.url||DOCS+'/actions'}} }},
+   {id:'frames', re:/how much|frames?|\bdata\b|events?|rows?|sent|records/, q:'How much data have you sent?', a:function(){ var s=fb&&fb.stream; if(!s) return {t:NOFAB};
+      return {t:n(s.total)+' frames so far, and '+n(s.events_24h)+' in the last 24 hours. Every tick of my controller becomes one frame.', go:{l:'See it in Mission control',s:'#mission'}} }}
+  ];
+  var asked={}, first=['stream','frames','gates','falls'];
+  function byId(id){ return K.filter(function(k){return k.id===id})[0] }
+  function chips(){
+    var pick;
+    if(!Object.keys(asked).length) pick=first.map(byId);
+    else { var pool=K.filter(function(k){return k.q&&!asked[k.id]}); pool.sort(function(){return Math.random()-.5}); pick=pool.slice(0,3); }
+    chipsEl.innerHTML=''; pick.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.textContent=k.q; b.setAttribute('data-id',k.id); chipsEl.appendChild(b); });
+  }
+  function add(cls,text){ var li=document.createElement('li'); li.className='dm '+cls; var p=document.createElement('p'); p.textContent=text; li.appendChild(p); log.appendChild(li); while(log.children.length>8) log.removeChild(log.firstChild); log.scrollTop=log.scrollHeight; return li; }
+  function match(text){ var t=text.toLowerCase().trim(); for(var i=0;i<K.length;i++){ if(K[i].re.test(t)) return K[i]; } return null; }
+  function reply(k){
+    var li=add('bot typing','');
+    Promise.all([ready,new Promise(function(r){setTimeout(r,650)})]).then(function(){
+      li.classList.remove('typing');
+      var ans=k?k.a():{t:"Quack? I don't know that one yet. I can tell you about my data, my pipeline, my alerts, how I talk and who built me."};
+      li.querySelector('p').textContent=ans.t;
+      if(ans.go){ var a=document.createElement('a'); a.className='dm-go'; a.textContent=ans.go.l+(ans.go.p?' ▶':ans.go.h?' ↗':' ↓');
+        if(ans.go.h){ a.href=ans.go.h; a.target='_blank'; a.rel='noopener'; }
+        else if(ans.go.s){ a.href=ans.go.s; }
+        else if(ans.go.p){ a.href='https://www.youtube.com/shorts/'+ans.go.p; a.target='_blank'; a.rel='noopener'; a.addEventListener('click',function(e){ if(window.__playVideo){ e.preventDefault(); window.__playVideo(ans.go.p,'Duckomo™ the robot duck now speaks'); } }); }
+        li.appendChild(a); }
+      if(k) asked[k.id]=1; chips(); log.scrollTop=log.scrollHeight;
+    });
+  }
+  function ask(text,k){ if(!text) return; add('you',text); reply(k||match(text)); }
+  chipsEl.addEventListener('click',function(e){ var b=e.target.closest('button[data-id]'); if(!b) return; ask(b.textContent, byId(b.getAttribute('data-id'))); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); var v=q.value.trim(); if(!v) return; q.value=''; ask(v); });
+  chips();
 })();
 </script>
 <script>
