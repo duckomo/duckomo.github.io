@@ -792,6 +792,18 @@
   .proof { margin-top: 48px; }
   .pc { min-height: 188px; padding: 18px 18px 16px; }
   .pc b { font-size: clamp(2.2rem, 3.8vw, 3rem); }
+  /* mission control: four numbers, the run history, details on demand */
+  .ov-say { margin-top: 10px; max-width: none; font-size: .95rem; color: var(--text); }
+  .ov-grid { display: block; margin-top: 18px; }
+  #mission .ov-grid > .ov-main { display: none; }
+  #mission .ov-side .ov-wf { flex-direction: column; align-items: flex-start; gap: 3px; }
+  #mission .ov-side .ov-wf .ov-lg { white-space: nowrap; }
+  .ov-side, .ov-side[class] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; gap: 12px; overflow: visible; padding: 0; }
+  .ov-side > .ov-w { flex: none; padding: 14px 16px 12px; }
+  .mc-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 16px; font-size: .84rem; font-weight: 600; }
+  .mc-links a { color: var(--teal-lt); text-decoration: none; }
+  .mc-links a:hover { text-decoration: underline; }
+  @media (max-width: 920px) { .ov-side, .ov-side[class] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .vd-shelf { grid-auto-columns: 176px; gap: 14px; padding-top: 14px; }
   .vd-th { border-radius: 16px; }
   .vd-t { font-size: .84rem; }
@@ -1324,17 +1336,10 @@
 
     <div class="ov">
       <div class="ov-top"><span class="ov-live" id="mc-pill"><i></i><span id="mc-pill-t">Connecting</span></span><span class="ov-note">Hourly runs use simulated telemetry. Real walks join when the duck is switched on.</span></div>
+      <p class="ov-say" id="ov-say">Checking the latest pipeline run.</p>
 
       <div class="ov-grid">
         <div class="ov-main">
-          <h3 class="ov-h">Overview</h3>
-          <p class="ov-say" id="ov-say">Checking the latest pipeline run.</p>
-          <div class="ov-acts">
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">+ Run logs</a>
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">+ Source code</a>
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">+ Data contract</a>
-            <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">+ Roadmap</a>
-          </div>
           <div class="ov-cards">
             <a class="ov-card c1" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
               <span class="ov-ct">Pipeline health</span><span class="ov-go" aria-hidden="true">↗</span>
@@ -1365,6 +1370,10 @@
         </div>
       </div>
 
+      <div class="ov-sec">
+        <div class="ov-sh"><span>Last 48 hourly runs</span><span class="ov-lg"><i class="ok"></i>all gates passed <i class="bad"></i>a gate failed</span></div>
+        <div class="mc-strip" id="mc-strip" role="img" aria-label="Health of recent pipeline runs"></div>
+      </div>
       <div class="ov-sec fab" id="fab" hidden>
         <div class="ov-sh"><span>Microsoft Fabric <small>the real workspace, read every hour</small></span><span class="fab-pill" id="fab-pill"><i></i><span id="fab-pill-t">--</span></span></div>
         <div class="fab-grid">
@@ -1378,10 +1387,6 @@
         <p class="fab-foot" id="fab-foot"></p>
       </div>
 
-      <div class="ov-sec">
-        <div class="ov-sh"><span>Last 48 hourly runs</span><span class="ov-lg"><i class="ok"></i>all gates passed <i class="bad"></i>a gate failed</span></div>
-        <div class="mc-strip" id="mc-strip" role="img" aria-label="Health of recent pipeline runs"></div>
-      </div>
 
       <details class="ov-more">
         <summary><span class="ov-more-o">Show run details</span><span class="ov-more-c">Hide run details</span><small>robot vitals, quality gates, what the contract caught, engineering</small></summary>
@@ -1417,6 +1422,7 @@
       </details>
 
     </div>
+    <p class="mc-links"><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">Run logs ↗</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">Source code ↗</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/DATA_CONTRACT.md" target="_blank" rel="noopener">Data contract ↗</a><a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener">Roadmap ↗</a></p>
     <p class="mc-src">Source: the hourly <a href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">live-status workflow</a>, open for anyone to inspect. Click a bar to open that run.</p>
   </section>
 
