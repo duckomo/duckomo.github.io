@@ -807,6 +807,23 @@
   .how { margin-top: 20px; }
   .b-kql pre { flex: 1; }
   .b-kql p { margin-top: 0; }
+  /* pipeline steps stay readable while one is highlighted */
+  .pf.how-on .pf-node:not(.how-hl) { opacity: .62; filter: saturate(.75); }
+  .pf-node.next { opacity: .72; }
+  /* under the hood: an even grid, one idea per card */
+  @media (min-width: 921px) {
+    .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; grid-auto-flow: row; }
+    .bento > .bt { grid-column: auto; grid-row: auto; }
+  }
+  @media (min-width: 561px) and (max-width: 920px) {
+    .bento > .bt { grid-column: span 2; grid-row: auto; }
+    .bento > .b-ops, .bento > .b-oss { grid-column: span 1; }
+  }
+  .bt .bt-h { font-size: .74rem; }
+  .bt p { font-size: .86rem; line-height: 1.55; color: var(--muted); }
+  .b-kql pre { font-size: .72rem; }
+  .bt-tags span { border-color: rgba(94,234,212,.35); color: #CCFBF1; background: rgba(94,234,212,.08); }
+  .bt p { margin-top: auto; }
   .pf { margin-top: 24px; }
   @media (max-width: 920px) {
     .b-twin { grid-column: span 2; }
@@ -1484,11 +1501,6 @@ RobotState(1h)
           <ul class="bt-checks"><li>Lint</li><li>Unit tests with coverage</li><li>Spark tests</li><li>Simulator smoke run</li><li>QA passed, required on main</li></ul>
           <p>Dev, QA, UAT and prod, like a client project.</p>
         </a>
-        <a class="bt b-medal" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/tree/main/streaming" target="_blank" rel="noopener">
-          <span class="bt-h">Medallion lakehouse</span>
-          <div class="bt-flow"><span class="br">Bronze</span><i></i><span class="sv">Silver</span><i></i><span class="gd">Gold</span></div>
-          <p>Spark and Delta Lake: raw history, clean deduped rows, then walk sessions, alerts and servo health.</p>
-        </a>
         <a class="bt b-twin" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/blob/main/docs/TWIN.md" target="_blank" rel="noopener">
           <span class="bt-h">Digital twin</span>
           <div class="bt-tags"><span>MuJoCo physics</span><span>RL walking policy</span><span>ONNX</span></div>
@@ -1497,10 +1509,12 @@ RobotState(1h)
         <a class="bt b-ops" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse/actions/workflows/live-status.yml" target="_blank" rel="noopener">
           <span class="bt-h">Hourly operations</span>
           <div class="bt-big"><b>24</b><span>runs a day,<br>results public</span></div>
+          <p>Each run pushes an hour of robot data through every gate, and the logs are open to anyone.</p>
         </a>
         <a class="bt b-oss" href="https://github.com/SykamVenkata/duckomo-realtime-lakehouse" target="_blank" rel="noopener">
           <span class="bt-h">Open source</span>
           <div class="bt-big"><b>MIT</b><span>licensed code<br>on GitHub</span></div>
+          <p>Clone it, run the simulator and watch your own duck stream into a lakehouse.</p>
         </a>
       </div>
     </div>
